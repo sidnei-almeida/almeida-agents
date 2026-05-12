@@ -1,0 +1,100 @@
+"use client";
+
+import { motion } from "framer-motion";
+import {
+  BarChart3,
+  Package,
+  Bot,
+  Mail,
+  AlignLeft,
+  ClipboardList,
+} from "lucide-react";
+
+const examples = [
+  {
+    icon: BarChart3,
+    title: "Relatório financeiro automático",
+    description:
+      "Gerado e enviado por e-mail toda semana, sem ninguém tocar em planilha.",
+  },
+  {
+    icon: Package,
+    title: "Dashboard de vendas e estoque",
+    description:
+      "Todos os dados reunidos em um painel único, atualizado em tempo real.",
+  },
+  {
+    icon: Bot,
+    title: "Agente que responde com base nos seus documentos",
+    description:
+      "PDFs, manuais e políticas internas viram uma base de conhecimento que responde perguntas automaticamente.",
+  },
+  {
+    icon: Mail,
+    title: "Follow-up automático de clientes",
+    description:
+      "Sequências de mensagens disparadas no momento certo, sem depender da memória de ninguém.",
+  },
+  {
+    icon: AlignLeft,
+    title: "Consolidação de planilhas em um painel",
+    description:
+      "Várias fontes de dados unificadas em um único lugar, sempre atualizadas e confiáveis.",
+  },
+  {
+    icon: ClipboardList,
+    title: "Resumo diário da operação",
+    description:
+      "Enviado por e-mail ou WhatsApp todo dia antes das 9h, com os números que importam.",
+  },
+];
+
+export function Examples() {
+  return (
+    <section className="py-16 sm:py-24 px-6 bg-surface-soft">
+      <div className="max-w-6xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-12"
+        >
+          <p className="text-accent text-sm font-medium uppercase tracking-widest mb-4">
+            Na prática
+          </p>
+          <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
+            Exemplos do que podemos automatizar
+          </h2>
+          <p className="text-muted max-w-xl mx-auto leading-relaxed">
+            Não teoria — coisas concretas que entregamos e que já funcionam em
+            outros negócios.
+          </p>
+        </motion.div>
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {examples.map((example, i) => (
+            <motion.div
+              key={example.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.08 }}
+              className="bg-surface border border-white/[0.08] rounded-xl p-6 hover:border-accent/25 transition-colors duration-300 group"
+            >
+              <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center mb-4 group-hover:bg-accent/20 transition-colors">
+                <example.icon size={20} className="text-accent" />
+              </div>
+              <h3 className="text-foreground font-semibold text-sm mb-2 leading-snug">
+                {example.title}
+              </h3>
+              <p className="text-muted text-xs leading-relaxed">
+                {example.description}
+              </p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
