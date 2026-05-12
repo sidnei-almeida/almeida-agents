@@ -6,8 +6,8 @@ import { ArrowRight, ChevronDown } from "lucide-react";
 export function Hero() {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_40%,rgba(214,168,79,0.07)_0%,transparent_70%)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(17,24,39,0.6)_0%,transparent_60%)]" />
+      {/* Fade suave para a seção seguinte — sem corte visível ao rolar */}
+      <div className="absolute bottom-0 left-0 right-0 h-[38%] bg-gradient-to-b from-transparent to-background pointer-events-none z-[1]" />
 
       <div className="relative z-10 max-w-5xl mx-auto px-6 py-24 text-center">
         <motion.div
@@ -50,13 +50,10 @@ export function Hero() {
         >
           <a
             href="#contato"
-            className="group flex items-center justify-center gap-2 w-full sm:w-auto bg-accent text-surface font-semibold px-8 py-4 rounded-full hover:bg-accent-soft transition-all duration-200 text-base"
+            className="group flex items-center justify-center gap-2 w-full sm:w-auto bg-accent text-surface font-semibold px-7 py-3 rounded-[12px] hover:bg-accent-soft shadow-[0_2px_12px_rgba(201,162,76,0.18),inset_0_1px_0_rgba(255,255,255,0.10)] hover:shadow-[0_2px_16px_rgba(201,162,76,0.28)] transition-all duration-200 text-base"
           >
             Quero automatizar um processo
-            <ArrowRight
-              size={18}
-              className="group-hover:translate-x-1 transition-transform duration-200"
-            />
+            <ArrowRight size={16} className="group-hover:translate-x-0.5 transition-transform duration-200" />
           </a>
           <a
             href="#exemplos"
@@ -72,7 +69,7 @@ export function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.6, duration: 0.8 }}
-        className="absolute bottom-6 left-0 right-0 flex justify-center pointer-events-none"
+        className="absolute bottom-6 left-0 right-0 flex justify-center pointer-events-none z-[2]"
       >
         <div className="w-px h-10 bg-gradient-to-b from-transparent via-white/8 to-transparent" />
       </motion.div>

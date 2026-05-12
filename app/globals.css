@@ -3,13 +3,20 @@
 @theme inline {
   --font-sans: var(--font-geist-sans);
 
-  --color-background: #080B0F;
-  --color-surface: #111827;
-  --color-surface-soft: #151A23;
+  /* Premium graphite theme
+     To revert to dark navy, restore:
+     --color-background:   #080B0F
+     --color-surface:      #111827
+     --color-surface-soft: #151A23
+     --color-muted:        #A1A1AA
+  */
+  --color-background: #090A0A;
+  --color-surface: #171717;
+  --color-surface-soft: #111212;
   --color-foreground: #F5F5F0;
-  --color-muted: #A1A1AA;
-  --color-accent: #D6A84F;
-  --color-accent-soft: #F3D58A;
+  --color-muted: #9E9E9C;
+  --color-accent: #C9A24C;
+  --color-accent-soft: #F0CE78;
 }
 
 html {
@@ -17,14 +24,15 @@ html {
 }
 
 body {
-  background-color: #080B0F;
+  background-color: #090A0A;
   color: #F5F5F0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
 }
 
+
 ::selection {
-  background-color: #D6A84F;
-  color: #080B0F;
+  background-color: #C9A24C;
+  color: #090A0A;
 }

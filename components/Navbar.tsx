@@ -48,7 +48,7 @@ export function Navbar() {
           ))}
           <a
             href="#contato"
-            className="bg-accent text-surface text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-accent-soft transition-colors"
+            className="bg-accent text-surface text-sm font-semibold px-4 py-2 rounded-[10px] hover:bg-accent-soft shadow-[0_1px_8px_rgba(201,162,76,0.16),inset_0_1px_0_rgba(255,255,255,0.08)] hover:shadow-[0_1px_12px_rgba(201,162,76,0.24)] transition-all duration-200"
           >
             Agendar diagnóstico
           </a>
@@ -79,7 +79,7 @@ export function Navbar() {
           <a
             href="#contato"
             onClick={() => setOpen(false)}
-            className="mt-4 bg-accent text-surface text-sm font-semibold px-5 py-4 rounded-full text-center hover:bg-accent-soft transition-colors"
+            className="mt-4 bg-accent text-surface text-sm font-semibold px-5 py-3.5 rounded-[12px] text-center hover:bg-accent-soft shadow-[0_2px_10px_rgba(201,162,76,0.18),inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-200"
           >
             Agendar diagnóstico
           </a>

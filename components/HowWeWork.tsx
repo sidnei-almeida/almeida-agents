@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 
 const steps = [
@@ -32,62 +33,90 @@ const steps = [
 export function HowWeWork() {
   return (
     <section id="como-funciona" className="relative overflow-hidden py-24 md:py-32">
-      <div className="relative z-10 max-w-3xl mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-12"
-        >
-          <p className="text-accent text-sm font-medium uppercase tracking-widest mb-4">
-            Como trabalhamos
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
-            Simples, transparente, sem enrolação
-          </h2>
-          <p className="text-muted leading-relaxed max-w-md">
-            Um processo em 4 etapas para você saber exatamente o que esperar.
-          </p>
-        </motion.div>
+      <div className="relative z-10 max-w-6xl mx-auto px-6">
 
-        {/* Timeline vertical */}
-        <div className="relative">
-          {/* Linha vertical */}
-          <div className="absolute left-[19px] top-3 bottom-3 w-px bg-gradient-to-b from-accent/40 via-accent/15 to-transparent" />
+        <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-start">
 
-          <div className="flex flex-col gap-10">
-            {steps.map((step, i) => (
-              <motion.div
-                key={step.number}
-                initial={{ opacity: 0, x: -16 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="flex gap-6"
-              >
-                {/* Dot */}
-                <div className="relative shrink-0 w-10 flex flex-col items-center">
-                  <span className="w-[14px] h-[14px] rounded-full border-2 border-accent bg-background mt-1.5" />
-                </div>
+          {/* Timeline */}
+          <div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="mb-10"
+            >
+              <p className="text-accent text-sm font-medium uppercase tracking-widest mb-4">
+                Como trabalhamos
+              </p>
+              <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
+                Simples, transparente, sem enrolação
+              </h2>
+              <p className="text-muted leading-relaxed max-w-md">
+                Um processo em 4 etapas para você saber exatamente o que esperar.
+              </p>
+            </motion.div>
 
-                {/* Conteúdo */}
-                <div className="pb-2">
-                  <div className="flex items-baseline gap-3 mb-1">
-                    <span className="text-accent/40 text-xs font-bold tabular-nums tracking-widest">
-                      {step.number}
-                    </span>
-                    <h3 className="text-foreground font-semibold text-lg">
-                      {step.title}
-                    </h3>
-                  </div>
-                  <p className="text-muted text-sm leading-relaxed">
-                    {step.description}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
+            {/* Steps */}
+            <div className="relative">
+              {/* Linha vertical */}
+              <div className="absolute left-[19px] top-3 bottom-3 w-px bg-gradient-to-b from-accent/40 via-accent/15 to-transparent" />
+
+              <div className="flex flex-col gap-10">
+                {steps.map((step, i) => (
+                  <motion.div
+                    key={step.number}
+                    initial={{ opacity: 0, x: -16 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5, delay: i * 0.1 }}
+                    className="flex gap-6"
+                  >
+                    {/* Dot */}
+                    <div className="relative shrink-0 w-10 flex flex-col items-center">
+                      <span className="w-[14px] h-[14px] rounded-full border-2 border-accent bg-background mt-1.5" />
+                    </div>
+
+                    {/* Conteúdo */}
+                    <div className="pb-2">
+                      <div className="flex items-baseline gap-3 mb-1">
+                        <span className="text-accent/40 text-xs font-bold tabular-nums tracking-widest">
+                          {step.number}
+                        </span>
+                        <h3 className="text-foreground font-semibold text-lg">
+                          {step.title}
+                        </h3>
+                      </div>
+                      <p className="text-muted text-sm leading-relaxed">
+                        {step.description}
+                      </p>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
           </div>
+
+          {/* Foto editorial do time */}
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.15 }}
+            className="relative aspect-square w-full max-w-sm mx-auto md:max-w-none md:sticky md:top-28 overflow-hidden rounded-2xl border border-white/[0.08] shadow-[0_4px_32px_rgba(0,0,0,0.35)]"
+          >
+            <Image
+              src="/photo-consulting.png"
+              alt="Profissional realizando análise consultiva"
+              fill
+              sizes="(max-width: 768px) 90vw, 45vw"
+              className="object-cover"
+              loading="lazy"
+            />
+            {/* Overlay sutil */}
+            <div className="absolute inset-0 bg-gradient-to-t from-background/30 via-transparent to-transparent pointer-events-none" />
+          </motion.div>
+
         </div>
       </div>
     </section>

@@ -61,12 +61,12 @@ export function Services() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="h-full bg-surface border border-white/[0.08] rounded-2xl p-6 hover:border-accent/30 transition-colors duration-300 group"
+              className="h-full bg-surface border border-white/[0.07] rounded-2xl p-6 shadow-[0_1px_16px_rgba(0,0,0,0.18)] hover:border-accent/25 hover:shadow-[0_4px_28px_rgba(0,0,0,0.28)] transition-all duration-300 group"
             >
-              <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center mb-5 group-hover:bg-accent/20 transition-colors duration-300">
-                <service.icon size={20} className="text-accent" />
+              <div className="w-11 h-11 rounded-xl bg-accent/[0.08] flex items-center justify-center mb-5 group-hover:bg-accent/[0.14] transition-colors duration-300">
+                <service.icon size={22} className="text-accent" />
               </div>
-              <h3 className="text-base font-semibold text-foreground mb-2">
+              <h3 className="text-base font-semibold text-foreground mb-2 leading-snug">
                 {service.title}
               </h3>
               <p className="text-muted text-sm leading-relaxed">

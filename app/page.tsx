@@ -16,8 +16,12 @@ export default function Home() {
     <>
       <Navbar />
       <main>
-        <Hero />
-        <DiagnosticOffer />
+        {/* Wrapper compartilhado: glow dourado flui pelo Hero e entra no DiagnosticOffer */}
+        <div className="relative overflow-hidden">
+          <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_90%_40%_at_50%_0%,rgba(201,162,76,0.055)_0%,transparent_58%)]" />
+          <Hero />
+          <DiagnosticOffer />
+        </div>
         <PainPoints />
         <Services />
         <Examples />

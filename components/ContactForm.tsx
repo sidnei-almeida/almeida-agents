@@ -6,8 +6,10 @@ import { submitContact, type ContactFormState } from "@/app/actions/contact";
 
 const initialState: ContactFormState = { status: "idle" };
 
+const labelClass = "block text-xs font-medium text-muted/80 mb-2 tracking-wide";
+
 const inputClass =
-  "w-full bg-[rgba(7,10,15,0.55)] border border-[rgba(255,255,255,0.08)] rounded-xl px-4 py-3.5 text-foreground placeholder:text-muted/40 focus:outline-none focus:border-[rgba(218,176,74,0.35)] transition-colors text-base sm:text-sm";
+  "w-full bg-surface-soft border border-white/[0.08] rounded-xl px-4 py-3.5 text-foreground placeholder:text-muted/45 focus:outline-none focus:border-accent/45 focus:bg-background/60 transition-all duration-200 text-base sm:text-sm";
 
 export function ContactForm() {
   const [state, formAction, pending] = useActionState(
@@ -33,7 +35,7 @@ export function ContactForm() {
     <form action={formAction} className="space-y-5" noValidate>
       <div className="grid sm:grid-cols-2 gap-5">
         <div>
-          <label htmlFor="name" className="block text-xs text-muted mb-2">
+          <label htmlFor="name" className={labelClass}>
             Nome <span className="text-accent">*</span>
           </label>
           <input
@@ -46,7 +48,7 @@ export function ContactForm() {
           />
         </div>
         <div>
-          <label htmlFor="email" className="block text-xs text-muted mb-2">
+          <label htmlFor="email" className={labelClass}>
             Email <span className="text-accent">*</span>
           </label>
           <input
@@ -61,7 +63,7 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="company" className="block text-xs text-muted mb-2">
+        <label htmlFor="company" className={labelClass}>
           Empresa
         </label>
         <input
@@ -74,7 +76,7 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="process" className="block text-xs text-muted mb-2">
+        <label htmlFor="process" className={labelClass}>
           Qual tarefa manual mais toma tempo hoje?{" "}
           <span className="text-accent">*</span>
         </label>
@@ -101,7 +103,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={pending}
-        className="group w-full flex items-center justify-center gap-2 bg-accent text-surface font-semibold px-6 py-4 rounded-full hover:bg-accent-soft transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
+        className="group w-full flex items-center justify-center gap-2 bg-accent text-surface font-semibold px-6 py-3.5 rounded-[12px] hover:bg-accent-soft shadow-[0_2px_12px_rgba(201,162,76,0.18),inset_0_1px_0_rgba(255,255,255,0.10)] hover:shadow-[0_2px_18px_rgba(201,162,76,0.28)] transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed disabled:shadow-none"
       >
         {pending ? (
           "Enviando..."
