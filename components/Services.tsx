@@ -8,7 +8,7 @@ const services = [
     icon: Bot,
     title: "Agentes de IA",
     description:
-      "Agentes que leem documentos, respondem dúvidas, qualificam leads e registram informações — sem depender de ninguém da equipe para funcionar.",
+      "Agentes que leem documentos, respondem dúvidas, qualificam leads e registram informações — liberando o time das tarefas de triagem e resposta repetitiva.",
     tags: ["Atendimento", "Triagem", "Base de conhecimento"],
   },
   {
@@ -36,14 +36,14 @@ const services = [
 
 export function Services() {
   return (
-    <section id="servicos" className="py-16 sm:py-24 px-6">
+    <section id="servicos" className="py-12 sm:py-20 px-6">
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-12"
         >
           <p className="text-accent text-sm font-medium uppercase tracking-widest mb-4">
             Serviços

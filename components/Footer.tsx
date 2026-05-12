@@ -10,8 +10,8 @@ export function Footer() {
               Almeida <span className="text-accent">&</span> Agents
             </p>
             <p className="text-muted text-sm leading-relaxed">
-              Automação e agentes de IA sob medida para PMEs que querem operar
-              melhor e crescer sem travar.
+              Automação e agentes de IA sob medida para pequenas empresas que
+              querem operar melhor e crescer sem travar.
             </p>
           </div>
 

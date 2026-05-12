@@ -1,0 +1,89 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { Check, Mail } from "lucide-react";
+import { ContactForm } from "@/components/ContactForm";
+
+const trustPoints = [
+  "Conversa rápida de 30 minutos",
+  "Sem compromisso",
+  "Resposta em até 24h",
+  "Primeiro passo claro para automatizar seu processo",
+];
+
+export function FinalCTA() {
+  return (
+    <section id="contato" className="py-12 sm:py-20 px-6">
+      <div className="max-w-6xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="text-center mb-12"
+        >
+          <p className="text-accent text-sm font-medium uppercase tracking-widest mb-3">
+            Vamos começar
+          </p>
+          <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
+            Agende um diagnóstico gratuito
+          </h2>
+        </motion.div>
+
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+          {/* Coluna esquerda — trust */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="lg:pt-2"
+          >
+            <p className="text-muted leading-relaxed mb-10">
+              Preencha o formulário e entramos em contato em até 24 horas para
+              agendar uma conversa rápida e entender como podemos ajudar.
+            </p>
+
+            <ul className="space-y-5 mb-10">
+              {trustPoints.map((point, i) => (
+                <motion.li
+                  key={point}
+                  initial={{ opacity: 0, x: -12 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: i * 0.08 }}
+                  className="flex items-start gap-3"
+                >
+                  <span className="mt-0.5 w-5 h-5 rounded-full bg-accent/15 flex items-center justify-center shrink-0">
+                    <Check size={11} className="text-accent" strokeWidth={2.5} />
+                  </span>
+                  <span className="text-foreground text-sm leading-relaxed">
+                    {point}
+                  </span>
+                </motion.li>
+              ))}
+            </ul>
+
+            <div className="flex items-center gap-3 text-muted text-sm">
+              <div className="w-9 h-9 rounded-lg bg-accent/10 flex items-center justify-center shrink-0">
+                <Mail size={15} className="text-accent" />
+              </div>
+              <span>contato@almeidaagents.com.br</span>
+            </div>
+          </motion.div>
+
+          {/* Coluna direita — form */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="bg-surface border border-white/[0.08] rounded-2xl p-5 sm:p-8"
+          >
+            <ContactForm />
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}

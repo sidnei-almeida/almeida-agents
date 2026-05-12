@@ -17,7 +17,7 @@ export function Hero() {
           className="inline-flex items-center gap-2 bg-surface border border-white/[0.08] text-muted text-xs font-medium px-4 py-2 rounded-full mb-5"
         >
           <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-          Automação e IA sob medida para PMEs brasileiras
+          Automação e IA sob medida para pequenas empresas brasileiras
         </motion.div>
 
         <motion.h1
@@ -38,8 +38,8 @@ export function Hero() {
           className="max-w-2xl mx-auto text-base sm:text-lg text-muted leading-relaxed mb-8"
         >
           Criamos agentes de IA, automações, dashboards e integrações sob medida
-          para PMEs reduzirem trabalho manual, organizarem dados e operarem com
-          mais clareza.
+          para pequenas empresas reduzirem trabalho manual, organizarem dados e
+          tomarem decisões com mais clareza.
         </motion.p>
 
         <motion.div

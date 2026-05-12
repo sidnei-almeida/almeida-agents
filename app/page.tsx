@@ -5,9 +5,9 @@ import { Services } from "@/components/Services";
 import { Examples } from "@/components/Examples";
 import { Results } from "@/components/Results";
 import { HowWeWork } from "@/components/HowWeWork";
+import { TrustDelivery } from "@/components/TrustDelivery";
 import { FAQ } from "@/components/FAQ";
-import { CTASection } from "@/components/CTASection";
-import { ContactSection } from "@/components/ContactSection";
+import { FinalCTA } from "@/components/FinalCTA";
 import { Footer } from "@/components/Footer";
 
 export default function Home() {
@@ -21,9 +21,9 @@ export default function Home() {
         <Examples />
         <Results />
         <HowWeWork />
+        <TrustDelivery />
         <FAQ />
-        <CTASection />
-        <ContactSection />
+        <FinalCTA />
       </main>
       <Footer />
     </>

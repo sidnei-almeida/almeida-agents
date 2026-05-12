@@ -39,14 +39,14 @@ const outcomes = [
 
 export function Results() {
   return (
-    <section className="py-16 sm:py-24 px-6 bg-surface-soft">
+    <section className="py-12 sm:py-20 px-6 bg-surface-soft">
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-12"
         >
           <p className="text-accent text-sm font-medium uppercase tracking-widest mb-4">
             Resultados
