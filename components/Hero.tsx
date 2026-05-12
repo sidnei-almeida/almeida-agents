@@ -26,9 +26,9 @@ export function Hero() {
           transition={{ duration: 0.7, delay: 0.1 }}
           className="text-[2rem] sm:text-5xl lg:text-6xl font-bold text-foreground leading-[1.15] sm:leading-[1.1] tracking-tight mb-4"
         >
-          Seu negócio crescendo{" "}
-          <span className="text-accent">sem travar</span>
-          <br className="hidden sm:block" /> em tarefas manuais
+          Automatize tarefas manuais e ganhe{" "}
+          <span className="text-accent">mais clareza</span>
+          <br className="hidden sm:block" /> para operar sua empresa.
         </motion.h1>
 
         <motion.p
@@ -37,9 +37,9 @@ export function Hero() {
           transition={{ duration: 0.7, delay: 0.2 }}
           className="max-w-2xl mx-auto text-base sm:text-lg text-muted leading-relaxed mb-8"
         >
-          Criamos agentes de IA, automações, dashboards e integrações sob medida
-          para pequenas empresas reduzirem trabalho manual, organizarem dados e
-          tomarem decisões com mais clareza.
+          Criamos agentes de IA, automações e dashboards sob medida para reduzir
+          retrabalho, organizar informações e transformar processos repetitivos
+          em fluxos simples de acompanhar.
         </motion.p>
 
         <motion.div
@@ -52,17 +52,17 @@ export function Hero() {
             href="#contato"
             className="group flex items-center justify-center gap-2 w-full sm:w-auto bg-accent text-surface font-semibold px-8 py-4 rounded-full hover:bg-accent-soft transition-all duration-200 text-base"
           >
-            Pedir diagnóstico gratuito
+            Quero automatizar um processo
             <ArrowRight
               size={18}
               className="group-hover:translate-x-1 transition-transform duration-200"
             />
           </a>
           <a
-            href="#servicos"
+            href="#exemplos"
             className="flex items-center gap-2 text-muted hover:text-foreground transition-colors text-base"
           >
-            Ver como funciona
+            Ver exemplos práticos
             <ChevronDown size={18} />
           </a>
         </motion.div>

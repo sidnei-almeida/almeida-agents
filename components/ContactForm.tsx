@@ -75,7 +75,7 @@ export function ContactForm() {
 
       <div>
         <label htmlFor="process" className="block text-xs text-muted mb-2">
-          Qual tarefa ou processo você quer automatizar?{" "}
+          Qual tarefa manual mais toma tempo hoje?{" "}
           <span className="text-accent">*</span>
         </label>
         <textarea

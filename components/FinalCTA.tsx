@@ -21,13 +21,13 @@ export function FinalCTA() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-12"
+          className="text-center mb-12 max-w-3xl mx-auto"
         >
           <p className="text-accent text-sm font-medium uppercase tracking-widest mb-3">
             Vamos começar
           </p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
-            Agende um diagnóstico gratuito
+          <h2 className="text-3xl sm:text-4xl font-bold text-foreground leading-tight">
+            Vamos encontrar uma automação viável para sua empresa?
           </h2>
         </motion.div>
 
@@ -41,8 +41,9 @@ export function FinalCTA() {
             className="lg:pt-2"
           >
             <p className="text-muted leading-relaxed mb-10">
-              Preencha o formulário e entramos em contato em até 24 horas para
-              agendar uma conversa rápida e entender como podemos ajudar.
+              Conte qual tarefa manual mais toma tempo hoje. Nós avaliamos se
+              ela pode ser automatizada e indicamos o melhor caminho para
+              começar pequeno.
             </p>
 
             <ul className="space-y-5 mb-10">

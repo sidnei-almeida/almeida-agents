@@ -1,8 +1,10 @@
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
+import { DiagnosticOffer } from "@/components/DiagnosticOffer";
 import { PainPoints } from "@/components/PainPoints";
 import { Services } from "@/components/Services";
 import { Examples } from "@/components/Examples";
+import { BeforeAfter } from "@/components/BeforeAfter";
 import { Results } from "@/components/Results";
 import { HowWeWork } from "@/components/HowWeWork";
 import { TrustDelivery } from "@/components/TrustDelivery";
@@ -16,9 +18,11 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <DiagnosticOffer />
         <PainPoints />
         <Services />
         <Examples />
+        <BeforeAfter />
         <Results />
         <HowWeWork />
         <TrustDelivery />
