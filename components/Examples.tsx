@@ -67,8 +67,8 @@ export function Examples() {
             Exemplos do que podemos automatizar
           </h2>
           <p className="text-muted max-w-xl mx-auto leading-relaxed">
-            Não teoria — coisas concretas que entregamos e que já funcionam em
-            outros negócios.
+            Não teoria — exemplos concretos de soluções que podem ser aplicadas
+            em operações reais.
           </p>
         </motion.div>
 

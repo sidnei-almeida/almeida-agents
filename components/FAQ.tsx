@@ -45,11 +45,13 @@ const faqs = [
 function FAQItem({
   faq,
   index,
+  defaultOpen = false,
 }: {
   faq: (typeof faqs)[0];
   index: number;
+  defaultOpen?: boolean;
 }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
 
   return (
     <motion.div
@@ -115,7 +117,7 @@ export function FAQ() {
 
         <div>
           {faqs.map((faq, i) => (
-            <FAQItem key={faq.question} faq={faq} index={i} />
+            <FAQItem key={faq.question} faq={faq} index={i} defaultOpen={i === 0} />
           ))}
         </div>
       </div>

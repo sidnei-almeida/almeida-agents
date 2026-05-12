@@ -1,8 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Check, Mail } from "lucide-react";
+import { Check, Mail, MessageCircle } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
+import { CONTACT_EMAIL, WHATSAPP_URL } from "@/lib/constants";
 
 const trustPoints = [
   "Conversa rápida de 30 minutos",
@@ -64,11 +65,39 @@ export function FinalCTA() {
               ))}
             </ul>
 
-            <div className="flex items-center gap-3 text-muted text-sm">
-              <div className="w-9 h-9 rounded-lg bg-accent/10 flex items-center justify-center shrink-0">
-                <Mail size={15} className="text-accent" />
-              </div>
-              <span>contato@almeidaagents.com.br</span>
+            <div className="space-y-3">
+              {CONTACT_EMAIL && (
+                <div className="flex items-center gap-3 text-muted text-sm">
+                  <div className="w-9 h-9 rounded-lg bg-accent/10 flex items-center justify-center shrink-0">
+                    <Mail size={15} className="text-accent" />
+                  </div>
+                  <a
+                    href={`mailto:${CONTACT_EMAIL}`}
+                    className="hover:text-foreground transition-colors"
+                  >
+                    {CONTACT_EMAIL}
+                  </a>
+                </div>
+              )}
+
+              {WHATSAPP_URL && (
+                <div className="flex items-center gap-3 text-sm">
+                  <div className="w-9 h-9 rounded-lg bg-accent/10 flex items-center justify-center shrink-0">
+                    <MessageCircle size={15} className="text-accent" />
+                  </div>
+                  <a
+                    href={WHATSAPP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-muted hover:text-foreground transition-colors"
+                  >
+                    Preferir WhatsApp?{" "}
+                    <span className="text-accent underline underline-offset-4">
+                      Fale direto conosco.
+                    </span>
+                  </a>
+                </div>
+              )}
             </div>
           </motion.div>
 

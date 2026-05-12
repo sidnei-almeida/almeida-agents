@@ -17,7 +17,7 @@ const steps = [
   },
   {
     number: "03",
-    title: "Implementação",
+    title: "Desenvolvimento",
     description:
       "Construímos, testamos e entregamos. Você acompanha o progresso e valida cada etapa antes do go-live.",
   },
