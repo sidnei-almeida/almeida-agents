@@ -1,65 +1,58 @@
 "use client";
 
 import { motion } from "framer-motion";
-import {
-  BarChart3,
-  Package,
-  Bot,
-  Mail,
-  AlignLeft,
-  ClipboardList,
-  Tags,
-  Search,
-} from "lucide-react";
 
-const examples = [
+const categories = [
   {
-    icon: BarChart3,
-    title: "Relatório financeiro automático",
-    description:
-      "Pare de montar relatórios mensais copiando dados entre planilhas.",
+    label: "Operação",
+    items: [
+      {
+        title: "Resumo diário da operação",
+        detail: "Receba os principais acontecimentos do dia por e-mail ou WhatsApp.",
+      },
+      {
+        title: "Follow-up automático",
+        detail: "Evite oportunidades esquecidas com lembretes e mensagens automatizadas.",
+      },
+      {
+        title: "Classificação de pedidos, mensagens ou chamados",
+        detail: "Organize solicitações automaticamente e reduza triagem manual.",
+      },
+    ],
   },
   {
-    icon: Package,
-    title: "Dashboard de vendas e estoque",
-    description:
-      "Veja seus números principais em um só painel, sem abrir vários arquivos.",
+    label: "Dados",
+    items: [
+      {
+        title: "Relatório financeiro automático",
+        detail: "Pare de montar relatórios copiando dados entre planilhas.",
+      },
+      {
+        title: "Consolidação de planilhas",
+        detail: "Vários arquivos espalhados em uma visão única e confiável.",
+      },
+      {
+        title: "Dashboard de vendas, estoque ou atendimento",
+        detail: "Seus números principais em um só painel, sempre atualizados.",
+      },
+    ],
   },
   {
-    icon: Bot,
-    title: "Agente para documentos internos",
-    description:
-      "Faça perguntas sobre PDFs, contratos, propostas ou manuais e encontre respostas mais rápido.",
-  },
-  {
-    icon: ClipboardList,
-    title: "Resumo diário da operação",
-    description:
-      "Receba os principais acontecimentos do dia por e-mail ou WhatsApp.",
-  },
-  {
-    icon: Tags,
-    title: "Classificação de leads, pedidos ou chamados",
-    description:
-      "Organize solicitações automaticamente e reduza triagem manual.",
-  },
-  {
-    icon: AlignLeft,
-    title: "Consolidação de planilhas",
-    description:
-      "Transforme vários arquivos espalhados em uma visão única e confiável.",
-  },
-  {
-    icon: Mail,
-    title: "Follow-up automático",
-    description:
-      "Evite oportunidades esquecidas com lembretes e mensagens automatizadas.",
-  },
-  {
-    icon: Search,
-    title: "Busca inteligente em arquivos",
-    description:
-      "Encontre informações importantes sem procurar manualmente documento por documento.",
+    label: "IA",
+    items: [
+      {
+        title: "Agente para documentos internos",
+        detail: "Pergunte sobre PDFs, contratos, propostas ou manuais e encontre respostas rápido.",
+      },
+      {
+        title: "Resumos automáticos",
+        detail: "De mensagens, arquivos ou relatórios — sem precisar ler tudo.",
+      },
+      {
+        title: "Busca inteligente em arquivos",
+        detail: "Encontre informações importantes sem procurar documento por documento.",
+      },
+    ],
   },
 ];
 
@@ -72,39 +65,44 @@ export function Examples() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-12"
+          className="mb-12"
         >
           <p className="text-accent text-sm font-medium uppercase tracking-widest mb-4">
             Na prática
           </p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
+          <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4 max-w-lg">
             Exemplos do que podemos automatizar
           </h2>
-          <p className="text-muted max-w-xl mx-auto leading-relaxed">
-            Não teoria — exemplos concretos de soluções que podem ser aplicadas
-            em operações reais.
+          <p className="text-muted leading-relaxed max-w-md">
+            Não teoria — exemplos concretos que podem ser aplicados em operações
+            reais.
           </p>
         </motion.div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
-          {examples.map((example, i) => (
+        <div className="grid md:grid-cols-3 gap-8 md:gap-10">
+          {categories.map((cat, ci) => (
             <motion.div
-              key={example.title}
+              key={cat.label}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.05 }}
-              className="h-full bg-surface border border-white/[0.08] rounded-xl p-6 hover:border-accent/25 transition-colors duration-300 group"
+              transition={{ duration: 0.5, delay: ci * 0.1 }}
             >
-              <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center mb-4 group-hover:bg-accent/20 transition-colors">
-                <example.icon size={20} className="text-accent" />
-              </div>
-              <h3 className="text-foreground font-semibold text-sm mb-2 leading-snug">
-                {example.title}
-              </h3>
-              <p className="text-muted text-xs leading-relaxed">
-                {example.description}
+              <p className="text-xs font-semibold uppercase tracking-widest text-accent mb-5">
+                {cat.label}
               </p>
+              <ul className="flex flex-col gap-5">
+                {cat.items.map((item) => (
+                  <li key={item.title} className="flex flex-col gap-1">
+                    <span className="text-foreground text-sm font-medium leading-snug">
+                      {item.title}
+                    </span>
+                    <span className="text-muted/70 text-xs leading-relaxed">
+                      {item.detail}
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </motion.div>
           ))}
         </div>

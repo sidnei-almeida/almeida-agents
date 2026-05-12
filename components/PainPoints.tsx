@@ -1,92 +1,75 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { FileText, Layers, Copy, BellOff, AlertCircle, MessageCircle } from "lucide-react";
 
-const painPoints = [
-  {
-    icon: FileText,
-    text: "Relatórios feitos manualmente",
-    detail: "toda semana, do zero, por alguém da equipe",
-  },
-  {
-    icon: Layers,
-    text: "Planilhas espalhadas",
-    detail: "sem uma fonte única de verdade na empresa",
-  },
-  {
-    icon: Copy,
-    text: "Copiar e colar entre sistemas",
-    detail: "informações que deveriam estar integradas",
-  },
-  {
-    icon: BellOff,
-    text: "Follow-ups esquecidos",
-    detail: "clientes sem retorno por falta de acompanhamento",
-  },
-  {
-    icon: AlertCircle,
-    text: "Dados difíceis de confiar",
-    detail: "sempre desatualizados ou inconsistentes",
-  },
-  {
-    icon: MessageCircle,
-    text: "Perguntas repetitivas",
-    detail: "da equipe ou de clientes, todo dia, sem fim",
-  },
+const pains = [
+  "Relatórios montados à mão",
+  "Planilhas espalhadas",
+  "Copiar e colar entre sistemas",
+  "Follow-ups esquecidos",
+  "Dados difíceis de confiar",
+  "Perguntas repetitivas para a equipe",
 ];
 
 export function PainPoints() {
   return (
     <section className="relative overflow-hidden py-24 md:py-32 bg-surface-soft">
-      <div className="relative z-10 max-w-6xl mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
+      <div className="relative z-10 max-w-4xl mx-auto px-6">
+        <motion.p
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
+          transition={{ duration: 0.5 }}
+          className="text-accent text-sm font-medium uppercase tracking-widest mb-8"
         >
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
-            Você ainda perde tempo com isso?
-          </h2>
-          <p className="text-muted max-w-lg mx-auto leading-relaxed">
-            Se você se reconhece em qualquer um desses pontos, existe solução —
-            e ela não exige equipe de TI nem meses de projeto.
-          </p>
-        </motion.div>
+          O problema
+        </motion.p>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          {painPoints.map((point, i) => (
-            <motion.div
-              key={point.text}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.07 }}
-              className="flex items-start gap-4 bg-background border border-white/[0.07] rounded-xl p-5 group hover:border-white/[0.14] transition-colors duration-200"
-            >
-              <div className="w-9 h-9 rounded-lg bg-accent/[0.08] flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-accent/[0.14] transition-colors">
-                <point.icon size={17} className="text-accent/70" />
-              </div>
-              <div>
-                <p className="text-foreground text-sm font-medium leading-snug">
-                  {point.text}
-                </p>
-                <p className="text-muted/70 text-xs mt-1 leading-relaxed">
-                  {point.detail}
-                </p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+        <motion.h2
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.05 }}
+          className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-6"
+        >
+          O problema geralmente não é{" "}
+          <span className="text-muted font-normal">falta de ferramenta.</span>
+          <br />É o excesso de trabalho manual entre elas.
+        </motion.h2>
 
         <motion.p
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.5, duration: 0.6 }}
-          className="text-center mt-10 text-muted text-sm"
+          transition={{ duration: 0.5, delay: 0.15 }}
+          className="text-muted text-lg leading-relaxed mb-10"
+        >
+          Se você reconhece algum desses no dia a dia, automação pode ajudar:
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="flex flex-wrap gap-3"
+        >
+          {pains.map((pain) => (
+            <span
+              key={pain}
+              className="px-4 py-2 rounded-full border border-white/[0.10] bg-background text-muted text-sm"
+            >
+              {pain}
+            </span>
+          ))}
+        </motion.div>
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.4, duration: 0.5 }}
+          className="mt-10 text-muted text-sm"
         >
           Isso é exatamente o que a gente resolve.{" "}
           <a

@@ -36,6 +36,11 @@ const faqs = [
       "Sim. Integramos com as principais ferramentas de negócio: Google Workspace, Notion, Slack, WhatsApp, HubSpot, Pipedrive, sistemas ERP e muitas outras. Se a ferramenta tem API ou webhook, conseguimos trabalhar com ela. E mesmo quando não tem, existem alternativas viáveis.",
   },
   {
+    question: "Como funciona a entrega?",
+    answer:
+      "Trabalhamos por etapas: diagnóstico, proposta, desenvolvimento, validação e entrega acompanhada. O escopo é definido antes de começar — sem surpresas no meio do projeto. Você acompanha e aprova cada parte antes de avançar, e nada vai para produção sem sua confirmação. Quando há IA envolvida em pontos críticos, a automação alerta em vez de decidir sozinha.",
+  },
+  {
     question: "E se a solução não funcionar para o meu negócio?",
     answer:
       "Por isso fazemos o diagnóstico antes de qualquer proposta. Se depois da análise entendermos que não somos o fit certo para o seu caso, dizemos isso com clareza. Preferimos honestidade a um projeto mal feito.",

@@ -7,38 +7,38 @@ const steps = [
     number: "01",
     title: "Diagnóstico",
     description:
-      "Entendemos seus processos, gargalos e objetivos. Uma conversa de 30 minutos já traz clareza sobre os próximos passos.",
+      "Entendemos onde o trabalho manual mais consome tempo da sua operação.",
   },
   {
     number: "02",
-    title: "Proposta",
+    title: "Desenho da solução",
     description:
-      "Desenhamos a solução sob medida: escopo definido, prazo realista e entregáveis claros. Sem surpresas no meio do caminho.",
+      "Mapeamos o fluxo ideal e definimos escopo, prazo e entregáveis antes de implementar.",
   },
   {
     number: "03",
     title: "Desenvolvimento",
     description:
-      "Construímos, testamos e entregamos. Você acompanha o progresso e valida cada etapa antes do go-live.",
+      "Criamos automações, agentes ou dashboards conforme a necessidade. Você acompanha cada etapa.",
   },
   {
     number: "04",
-    title: "Acompanhamento",
+    title: "Validação e entrega",
     description:
-      "Suporte contínuo após a entrega. Ajustamos, evoluímos e garantimos que a solução funciona para o seu negócio.",
+      "Você testa, ajusta e aprova antes do go-live. Nada vai para produção sem sua confirmação.",
   },
 ];
 
 export function HowWeWork() {
   return (
     <section id="como-funciona" className="relative overflow-hidden py-24 md:py-32">
-      <div className="relative z-10 max-w-6xl mx-auto px-6">
+      <div className="relative z-10 max-w-3xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-12"
+          className="mb-12"
         >
           <p className="text-accent text-sm font-medium uppercase tracking-widest mb-4">
             Como trabalhamos
@@ -46,45 +46,48 @@ export function HowWeWork() {
           <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
             Simples, transparente, sem enrolação
           </h2>
-          <p className="text-muted max-w-xl mx-auto leading-relaxed">
-            Um processo em 4 etapas para você saber exatamente o que esperar
-            desde o primeiro contato até a solução em produção.
+          <p className="text-muted leading-relaxed max-w-md">
+            Um processo em 4 etapas para você saber exatamente o que esperar.
           </p>
         </motion.div>
 
-        <div className="relative grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {/* Linha vertical timeline só no mobile */}
-          <div className="md:hidden absolute left-[27px] top-8 bottom-8 w-px bg-gradient-to-b from-accent/30 via-accent/10 to-transparent" />
+        {/* Timeline vertical */}
+        <div className="relative">
+          {/* Linha vertical */}
+          <div className="absolute left-[19px] top-3 bottom-3 w-px bg-gradient-to-b from-accent/40 via-accent/15 to-transparent" />
 
-          {steps.map((step, i) => (
-            <motion.div
-              key={step.number}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="relative"
-            >
-              {/* Connector horizontal no desktop */}
-              {i < steps.length - 1 && (
-                <div className="hidden lg:block absolute top-7 left-full w-6 h-px bg-gradient-to-r from-accent/25 to-transparent" />
-              )}
-              {/* Dot da timeline no mobile */}
-              <div className="md:hidden absolute left-0 top-7 w-[14px] h-[14px] rounded-full border-2 border-accent/60 bg-background" />
+          <div className="flex flex-col gap-10">
+            {steps.map((step, i) => (
+              <motion.div
+                key={step.number}
+                initial={{ opacity: 0, x: -16 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+                className="flex gap-6"
+              >
+                {/* Dot */}
+                <div className="relative shrink-0 w-10 flex flex-col items-center">
+                  <span className="w-[14px] h-[14px] rounded-full border-2 border-accent bg-background mt-1.5" />
+                </div>
 
-              <div className="bg-surface border border-white/[0.08] rounded-2xl p-6 h-full md:ml-0 ml-8">
-                <span className="text-3xl font-bold text-accent/30 tabular-nums">
-                  {step.number}
-                </span>
-                <h3 className="text-lg font-semibold text-foreground mt-3 mb-3">
-                  {step.title}
-                </h3>
-                <p className="text-muted text-sm leading-relaxed">
-                  {step.description}
-                </p>
-              </div>
-            </motion.div>
-          ))}
+                {/* Conteúdo */}
+                <div className="pb-2">
+                  <div className="flex items-baseline gap-3 mb-1">
+                    <span className="text-accent/40 text-xs font-bold tabular-nums tracking-widest">
+                      {step.number}
+                    </span>
+                    <h3 className="text-foreground font-semibold text-lg">
+                      {step.title}
+                    </h3>
+                  </div>
+                  <p className="text-muted text-sm leading-relaxed">
+                    {step.description}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

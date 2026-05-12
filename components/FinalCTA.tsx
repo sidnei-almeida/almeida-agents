@@ -108,7 +108,7 @@ export function FinalCTA() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="bg-surface border border-white/[0.08] rounded-2xl p-5 sm:p-8"
+            className="[background:rgba(16,20,28,0.88)] border border-[rgba(218,176,74,0.14)] rounded-2xl p-5 sm:p-8 shadow-[0_4px_40px_rgba(0,0,0,0.45)]"
           >
             <ContactForm />
           </motion.div>

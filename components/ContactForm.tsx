@@ -7,7 +7,7 @@ import { submitContact, type ContactFormState } from "@/app/actions/contact";
 const initialState: ContactFormState = { status: "idle" };
 
 const inputClass =
-  "w-full bg-surface-soft border border-white/[0.08] rounded-xl px-4 py-3.5 text-foreground placeholder:text-muted/40 focus:outline-none focus:border-accent/40 transition-colors text-base sm:text-sm";
+  "w-full bg-[rgba(7,10,15,0.55)] border border-[rgba(255,255,255,0.08)] rounded-xl px-4 py-3.5 text-foreground placeholder:text-muted/40 focus:outline-none focus:border-[rgba(218,176,74,0.35)] transition-colors text-base sm:text-sm";
 
 export function ContactForm() {
   const [state, formAction, pending] = useActionState(

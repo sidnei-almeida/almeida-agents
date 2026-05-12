@@ -7,7 +7,6 @@ import { Examples } from "@/components/Examples";
 import { BeforeAfter } from "@/components/BeforeAfter";
 import { Results } from "@/components/Results";
 import { HowWeWork } from "@/components/HowWeWork";
-import { TrustDelivery } from "@/components/TrustDelivery";
 import { FAQ } from "@/components/FAQ";
 import { FinalCTA } from "@/components/FinalCTA";
 import { Footer } from "@/components/Footer";
@@ -25,7 +24,6 @@ export default function Home() {
         <BeforeAfter />
         <Results />
         <HowWeWork />
-        <TrustDelivery />
         <FAQ />
       </main>
 
