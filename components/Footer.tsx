@@ -3,7 +3,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-white/[0.08] bg-background">
-      <div className="max-w-6xl mx-auto px-6 py-12 sm:py-16">
+      <div className="max-w-6xl mx-auto px-6 py-16 md:py-20">
         <div className="flex flex-col md:flex-row items-start justify-between gap-10 md:gap-12">
           <div className="max-w-xs">
             <p className="text-foreground font-semibold text-lg mb-3">

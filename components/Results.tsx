@@ -39,8 +39,8 @@ const outcomes = [
 
 export function Results() {
   return (
-    <section className="py-12 sm:py-20 px-6 bg-surface-soft">
-      <div className="max-w-6xl mx-auto">
+    <section className="relative overflow-hidden py-24 md:py-32 bg-surface-soft">
+      <div className="relative z-10 max-w-6xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -61,7 +61,7 @@ export function Results() {
           </p>
         </motion.div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {outcomes.map((outcome, i) => (
             <motion.div
               key={outcome.text}
@@ -69,7 +69,7 @@ export function Results() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="flex items-start gap-4 bg-surface border border-white/[0.08] rounded-xl p-6"
+              className="h-full flex items-start gap-4 bg-surface border border-white/[0.08] rounded-xl p-6"
             >
               <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center shrink-0 mt-0.5">
                 <outcome.icon size={20} className="text-accent" />

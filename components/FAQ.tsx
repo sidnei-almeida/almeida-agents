@@ -95,8 +95,8 @@ function FAQItem({
 
 export function FAQ() {
   return (
-    <section id="faq" className="py-12 sm:py-20 px-6 bg-surface-soft">
-      <div className="max-w-3xl mx-auto">
+    <section id="faq" className="relative overflow-hidden py-24 md:py-32 bg-surface-soft">
+      <div className="relative z-10 max-w-3xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

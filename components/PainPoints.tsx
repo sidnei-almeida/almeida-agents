@@ -38,8 +38,8 @@ const painPoints = [
 
 export function PainPoints() {
   return (
-    <section className="py-12 sm:py-20 px-6 bg-surface-soft">
-      <div className="max-w-6xl mx-auto">
+    <section className="relative overflow-hidden py-24 md:py-32 bg-surface-soft">
+      <div className="relative z-10 max-w-6xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -56,7 +56,7 @@ export function PainPoints() {
           </p>
         </motion.div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {painPoints.map((point, i) => (
             <motion.div
               key={point.text}

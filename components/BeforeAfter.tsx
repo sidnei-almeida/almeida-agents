@@ -24,8 +24,8 @@ const comparisons = [
 
 export function BeforeAfter() {
   return (
-    <section className="py-12 sm:py-20 px-6">
-      <div className="max-w-6xl mx-auto">
+    <section className="relative overflow-hidden py-24 md:py-32">
+      <div className="relative z-10 max-w-6xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -45,7 +45,7 @@ export function BeforeAfter() {
           </p>
         </motion.div>
 
-        <div className="grid sm:grid-cols-2 gap-5">
+        <div className="grid sm:grid-cols-2 gap-6 md:gap-8">
           {comparisons.map((item, i) => (
             <motion.div
               key={item.before}
@@ -53,7 +53,7 @@ export function BeforeAfter() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="bg-surface border border-white/[0.08] rounded-2xl p-6 sm:p-7"
+              className="h-full bg-surface border border-white/[0.08] rounded-2xl p-6 sm:p-7"
             >
               {/* Antes */}
               <div className="flex items-start gap-3 mb-5">

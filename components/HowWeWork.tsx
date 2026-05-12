@@ -31,8 +31,8 @@ const steps = [
 
 export function HowWeWork() {
   return (
-    <section id="como-funciona" className="py-12 sm:py-20 px-6">
-      <div className="max-w-6xl mx-auto">
+    <section id="como-funciona" className="relative overflow-hidden py-24 md:py-32">
+      <div className="relative z-10 max-w-6xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -67,7 +67,7 @@ export function HowWeWork() {
             >
               {/* Connector horizontal no desktop */}
               {i < steps.length - 1 && (
-                <div className="hidden lg:block absolute top-7 left-[calc(100%+12px)] right-0 h-px bg-gradient-to-r from-accent/25 to-transparent w-full" />
+                <div className="hidden lg:block absolute top-7 left-full w-6 h-px bg-gradient-to-r from-accent/25 to-transparent" />
               )}
               {/* Dot da timeline no mobile */}
               <div className="md:hidden absolute left-0 top-7 w-[14px] h-[14px] rounded-full border-2 border-accent/60 bg-background" />

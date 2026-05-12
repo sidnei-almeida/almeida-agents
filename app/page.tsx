@@ -27,9 +27,13 @@ export default function Home() {
         <HowWeWork />
         <TrustDelivery />
         <FAQ />
-        <FinalCTA />
       </main>
-      <Footer />
+
+      {/* CTA final + Footer: juntos em uma tela */}
+      <div className="min-h-screen flex flex-col">
+        <FinalCTA />
+        <Footer />
+      </div>
     </>
   );
 }

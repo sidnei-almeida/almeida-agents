@@ -26,8 +26,8 @@ const cards = [
 
 export function TrustDelivery() {
   return (
-    <section className="py-12 sm:py-20 px-6">
-      <div className="max-w-6xl mx-auto">
+    <section className="relative overflow-hidden py-24 md:py-32">
+      <div className="relative z-10 max-w-6xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -47,7 +47,7 @@ export function TrustDelivery() {
           </p>
         </motion.div>
 
-        <div className="grid sm:grid-cols-3 gap-6">
+        <div className="grid sm:grid-cols-3 gap-6 md:gap-8">
           {cards.map((card, i) => (
             <motion.div
               key={card.title}
@@ -55,7 +55,7 @@ export function TrustDelivery() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="bg-surface border border-white/[0.08] rounded-2xl p-6 sm:p-7"
+              className="h-full bg-surface border border-white/[0.08] rounded-2xl p-6 sm:p-7"
             >
               <div className="w-11 h-11 rounded-xl bg-accent/10 flex items-center justify-center mb-5">
                 <card.icon size={22} className="text-accent" />

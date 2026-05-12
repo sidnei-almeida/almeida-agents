@@ -14,8 +14,8 @@ const trustPoints = [
 
 export function FinalCTA() {
   return (
-    <section id="contato" className="py-12 sm:py-20 px-6">
-      <div className="max-w-6xl mx-auto">
+    <section id="contato" className="relative grow overflow-hidden flex items-center">
+      <div className="relative z-10 w-full max-w-6xl mx-auto px-6 py-24">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -31,7 +31,7 @@ export function FinalCTA() {
           </h2>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-start">
           {/* Coluna esquerda — trust */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}

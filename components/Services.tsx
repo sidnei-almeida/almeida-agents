@@ -36,8 +36,8 @@ const services = [
 
 export function Services() {
   return (
-    <section id="servicos" className="py-12 sm:py-20 px-6">
-      <div className="max-w-6xl mx-auto">
+    <section id="servicos" className="relative overflow-hidden py-24 md:py-32">
+      <div className="relative z-10 max-w-6xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -57,7 +57,7 @@ export function Services() {
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid md:grid-cols-2 gap-6 md:gap-8">
           {services.map((service, i) => (
             <motion.div
               key={service.title}
@@ -65,7 +65,7 @@ export function Services() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="bg-surface border border-white/[0.08] rounded-2xl p-6 sm:p-8 hover:border-accent/30 transition-colors duration-300 group"
+              className="h-full bg-surface border border-white/[0.08] rounded-2xl p-6 sm:p-8 hover:border-accent/30 transition-colors duration-300 group"
             >
               <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-6 group-hover:bg-accent/20 transition-colors duration-300">
                 <service.icon size={24} className="text-accent" />

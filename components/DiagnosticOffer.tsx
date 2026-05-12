@@ -11,8 +11,8 @@ const points = [
 
 export function DiagnosticOffer() {
   return (
-    <section className="pt-2 pb-12 sm:pb-20 px-6">
-      <div className="max-w-4xl mx-auto">
+    <section className="relative overflow-hidden py-24 md:py-32">
+      <div className="relative z-10 max-w-4xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

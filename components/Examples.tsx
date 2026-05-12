@@ -65,8 +65,8 @@ const examples = [
 
 export function Examples() {
   return (
-    <section id="exemplos" className="py-12 sm:py-20 px-6 bg-surface-soft">
-      <div className="max-w-6xl mx-auto">
+    <section id="exemplos" className="relative overflow-hidden py-24 md:py-32 bg-surface-soft">
+      <div className="relative z-10 max-w-6xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -86,7 +86,7 @@ export function Examples() {
           </p>
         </motion.div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
           {examples.map((example, i) => (
             <motion.div
               key={example.title}
@@ -94,7 +94,7 @@ export function Examples() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.05 }}
-              className="bg-surface border border-white/[0.08] rounded-xl p-6 hover:border-accent/25 transition-colors duration-300 group"
+              className="h-full bg-surface border border-white/[0.08] rounded-xl p-6 hover:border-accent/25 transition-colors duration-300 group"
             >
               <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center mb-4 group-hover:bg-accent/20 transition-colors">
                 <example.icon size={20} className="text-accent" />
