@@ -1,11 +1,13 @@
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
+import { TrustBar } from "@/components/TrustBar";
 import { PainPoints } from "@/components/PainPoints";
 import { ForWhom } from "@/components/ForWhom";
 import { Services } from "@/components/Services";
 import { Examples } from "@/components/Examples";
 import { BeforeAfter } from "@/components/BeforeAfter";
 import { Authority } from "@/components/Authority";
+import { Credentials } from "@/components/Credentials";
 import { HowWeWork } from "@/components/HowWeWork";
 import { TrustDelivery } from "@/components/TrustDelivery";
 import { FAQ } from "@/components/FAQ";
@@ -22,12 +24,14 @@ export default function Home() {
           <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_90%_40%_at_50%_0%,rgba(201,162,76,0.055)_0%,transparent_58%)]" />
           <Hero />
         </div>
+        <TrustBar />
         <PainPoints />
         <ForWhom />
         <Services />
         <Examples />
         <BeforeAfter />
         <Authority />
+        <Credentials />
         <HowWeWork />
         <TrustDelivery />
         <FAQ />

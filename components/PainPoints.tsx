@@ -23,9 +23,8 @@ const mainPains = [
 
 export function PainPoints() {
   return (
-    <section className="relative overflow-hidden py-20 md:py-28 bg-surface-soft">
+    <section className="relative overflow-hidden border-t border-white/[0.07] bg-surface-soft pt-20 pb-20 md:pt-28 md:pb-28">
       <div className="relative z-10 max-w-6xl mx-auto px-6">
-
         <div className="grid md:grid-cols-[1fr_1fr] lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-16 items-start">
 
           {/* Coluna esquerda — contexto */}

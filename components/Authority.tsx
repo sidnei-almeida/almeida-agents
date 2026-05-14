@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { BrainCircuit, Database, Workflow, ExternalLink } from "lucide-react";
+import { BrainCircuit, Database, Workflow } from "lucide-react";
 
 const cards = [
   {
@@ -21,21 +21,6 @@ const cards = [
   },
 ];
 
-const links = [
-  {
-    label: "GitHub",
-    href: "https://github.com/sidnei-almeida",
-  },
-  {
-    label: "LinkedIn",
-    href: "https://linkedin.com/in/sidnei-almeida",
-  },
-  {
-    label: "Portfólio",
-    href: "#",
-  },
-];
-
 export function Authority() {
   return (
     <section className="relative overflow-hidden py-24 md:py-32">
@@ -50,39 +35,21 @@ export function Authority() {
             transition={{ duration: 0.6 }}
           >
             <p className="text-accent text-sm font-medium uppercase tracking-widest mb-4">
-              Quem está por trás
+              Base técnica
             </p>
             <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-5 leading-tight">
               IA aplicada com visão prática de negócio
             </h2>
             <p className="text-muted leading-relaxed mb-6">
-              A Almeida & Agents é conduzida por{" "}
-              <span className="text-foreground font-medium">Sidnei Almeida</span>,
-              desenvolvedor Python com experiência em projetos de Machine Learning,
-              visão computacional, dashboards, APIs, automações e sistemas
-              aplicados a problemas reais de operação.
+              A Almeida & Agents reúne profissionais com experiência em projetos
+              de machine learning, visão computacional, dashboards, APIs,
+              automações e sistemas aplicados a problemas reais de operação.
             </p>
-            <p className="text-muted leading-relaxed mb-8">
+            <p className="text-muted leading-relaxed">
               A proposta não é usar tecnologia pela tecnologia. Cada solução
               nasce de uma dor operacional específica e é construída para
               gerar clareza, reduzir trabalho repetitivo e facilitar decisões.
             </p>
-
-            {/* Links de credibilidade */}
-            <div className="flex flex-wrap gap-3">
-              {links.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-[10px] border border-white/[0.10] bg-surface text-muted text-sm hover:border-accent/30 hover:text-foreground transition-all duration-200"
-                >
-                  <ExternalLink size={13} className="text-accent" />
-                  {link.label}
-                </a>
-              ))}
-            </div>
           </motion.div>
 
           {/* Coluna direita — cards de autoridade */}

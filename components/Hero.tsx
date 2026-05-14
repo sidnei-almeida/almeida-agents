@@ -4,8 +4,6 @@ import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, ChevronDown } from "lucide-react";
 
-const stack = ["Python", "IA aplicada", "Dashboards", "Integrações", "Automação"];
-
 /* ─── Rede neural animada em canvas ──────────────────────────────────────── */
 /*
    Nós (neurônios) flutuam suavemente. Conexões aparecem entre nós próximos.
@@ -166,7 +164,7 @@ function NeuralNetwork() {
           const dy = a.y - b.y;
           const d = Math.sqrt(dx * dx + dy * dy);
           if (d >= lim) continue;
-          const base = (1 - d / lim) * 0.11;
+          const base = (1 - d / lim) * 0.125;
           const boost = Math.max(a.activation, b.activation) * 0.32;
           ctx.strokeStyle = `rgba(201,162,76,${base + boost})`;
           ctx.beginPath();
@@ -283,10 +281,217 @@ function NeuralNetwork() {
   );
 }
 
+/* ─── Camada lateral: “chrome” abstrato (sem texto/números) ─────────────── */
+function HeroAmbientChrome() {
+  return (
+    <div
+      className="absolute inset-0 pointer-events-none z-[1] overflow-hidden"
+      aria-hidden="true"
+    >
+      {/* Esquerda */}
+      <div
+        className="absolute -left-2 top-[8%] h-[78%] w-[min(46vw,360px)] opacity-[0.14] sm:opacity-[0.17] lg:opacity-[0.2]"
+        style={{
+          maskImage:
+            "linear-gradient(100deg, black 0%, rgba(0,0,0,0.55) 45%, transparent 88%)",
+          WebkitMaskImage:
+            "linear-gradient(100deg, black 0%, rgba(0,0,0,0.55) 45%, transparent 88%)",
+        }}
+      >
+        <svg
+          className="h-full w-full"
+          viewBox="0 0 240 520"
+          preserveAspectRatio="xMinYMid meet"
+          fill="none"
+        >
+          <defs>
+            <linearGradient id="hero-chrome-a" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="rgba(201,162,76,0.35)" />
+              <stop offset="100%" stopColor="rgba(201,162,76,0.06)" />
+            </linearGradient>
+          </defs>
+          <rect
+            x="18"
+            y="36"
+            width="132"
+            height="86"
+            rx="10"
+            stroke="rgba(255,255,255,0.09)"
+            strokeWidth="1"
+            fill="rgba(255,255,255,0.02)"
+          />
+          <line
+            x1="34"
+            y1="58"
+            x2="134"
+            y2="58"
+            stroke="rgba(255,255,255,0.06)"
+            strokeWidth="1"
+            strokeLinecap="round"
+          />
+          <rect
+            x="34"
+            y="68"
+            width="72"
+            height="6"
+            rx="3"
+            fill="rgba(255,255,255,0.05)"
+          />
+          <rect
+            x="34"
+            y="80"
+            width="48"
+            height="6"
+            rx="3"
+            fill="rgba(255,255,255,0.035)"
+          />
+          <circle cx="46" cy="118" r="4" fill="url(#hero-chrome-a)" opacity="0.5" />
+          <circle cx="100" cy="142" r="3.5" fill="rgba(201,162,76,0.25)" />
+          <circle cx="154" cy="128" r="3" fill="rgba(255,255,255,0.08)" />
+          <path
+            d="M46 118 L100 142 L154 128"
+            stroke="rgba(201,162,76,0.18)"
+            strokeWidth="1"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <rect
+            x="22"
+            y="168"
+            width="118"
+            height="72"
+            rx="8"
+            stroke="rgba(255,255,255,0.07)"
+            strokeWidth="1"
+            fill="rgba(255,255,255,0.015)"
+          />
+          <path
+            d="M38 218 L58 198 L78 208 L98 188 L118 202"
+            stroke="rgba(201,162,76,0.22)"
+            strokeWidth="1.25"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            fill="none"
+          />
+          <path
+            d="M38 228 L118 228"
+            stroke="rgba(255,255,255,0.05)"
+            strokeWidth="1"
+            strokeDasharray="4 6"
+          />
+          <rect x="40" y="268" width="10" height="36" rx="2" fill="rgba(201,162,76,0.12)" />
+          <rect x="58" y="252" width="10" height="52" rx="2" fill="rgba(201,162,76,0.08)" />
+          <rect x="76" y="260" width="10" height="44" rx="2" fill="rgba(201,162,76,0.1)" />
+          <rect x="94" y="244" width="10" height="60" rx="2" fill="rgba(201,162,76,0.14)" />
+          <rect x="112" y="272" width="10" height="32" rx="2" fill="rgba(201,162,76,0.07)" />
+        </svg>
+      </div>
+
+      {/* Direita */}
+      <div
+        className="absolute -right-2 top-[10%] h-[76%] w-[min(46vw,360px)] opacity-[0.14] sm:opacity-[0.17] lg:opacity-[0.2]"
+        style={{
+          maskImage:
+            "linear-gradient(260deg, black 0%, rgba(0,0,0,0.55) 45%, transparent 88%)",
+          WebkitMaskImage:
+            "linear-gradient(260deg, black 0%, rgba(0,0,0,0.55) 45%, transparent 88%)",
+        }}
+      >
+        <svg
+          className="h-full w-full"
+          viewBox="0 0 240 520"
+          preserveAspectRatio="xMaxYMid meet"
+          fill="none"
+        >
+          <rect
+            x="90"
+            y="44"
+            width="128"
+            height="52"
+            rx="8"
+            stroke="rgba(255,255,255,0.08)"
+            strokeWidth="1"
+            fill="rgba(255,255,255,0.02)"
+          />
+          <rect
+            x="106"
+            y="60"
+            width="36"
+            height="8"
+            rx="4"
+            fill="rgba(201,162,76,0.12)"
+          />
+          <rect
+            x="150"
+            y="62"
+            width="52"
+            height="6"
+            rx="3"
+            fill="rgba(255,255,255,0.04)"
+          />
+          <line
+            x1="98"
+            y1="118"
+            x2="210"
+            y2="118"
+            stroke="rgba(255,255,255,0.06)"
+            strokeWidth="1"
+          />
+          <rect
+            x="98"
+            y="128"
+            width="56"
+            height="40"
+            rx="6"
+            stroke="rgba(255,255,255,0.06)"
+            fill="rgba(255,255,255,0.02)"
+          />
+          <rect
+            x="164"
+            y="128"
+            width="46"
+            height="40"
+            rx="6"
+            stroke="rgba(255,255,255,0.05)"
+            fill="rgba(255,255,255,0.015)"
+          />
+          <path
+            d="M108 188 H198 M108 204 H188 M108 220 H202"
+            stroke="rgba(201,162,76,0.15)"
+            strokeWidth="1"
+            strokeLinecap="round"
+          />
+          <circle cx="124" cy="256" r="5" stroke="rgba(201,162,76,0.28)" strokeWidth="1" fill="none" />
+          <circle cx="168" cy="248" r="4" stroke="rgba(255,255,255,0.1)" strokeWidth="1" fill="none" />
+          <circle cx="196" cy="272" r="3.5" stroke="rgba(201,162,76,0.2)" strokeWidth="1" fill="none" />
+          <path
+            d="M124 256 L168 248 M168 248 L196 272"
+            stroke="rgba(201,162,76,0.16)"
+            strokeWidth="1"
+          />
+          <rect
+            x="88"
+            y="300"
+            width="136"
+            height="88"
+            rx="10"
+            stroke="rgba(255,255,255,0.07)"
+            strokeWidth="1"
+            fill="rgba(255,255,255,0.018)"
+          />
+          <rect x="104" y="322" width="72" height="4" rx="2" fill="rgba(255,255,255,0.05)" />
+          <rect x="104" y="334" width="52" height="4" rx="2" fill="rgba(255,255,255,0.035)" />
+          <rect x="104" y="354" width="100" height="22" rx="4" fill="rgba(201,162,76,0.06)" />
+        </svg>
+      </div>
+    </div>
+  );
+}
+
 /* ─── Hero ───────────────────────────────────────────────────────────────── */
 export function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background">
+    <section className="relative min-h-screen flex flex-col overflow-hidden bg-background">
       {/* Background ─ camadas atmosféricas */}
       <div className="absolute inset-0 z-0" aria-hidden="true">
         {/* Brain wave: glow central pulsando lentamente */}
@@ -301,12 +506,14 @@ export function Hero() {
         {/* Rede neural */}
         <NeuralNetwork />
 
+        <HeroAmbientChrome />
+
         {/* Proteção do centro — leitura do texto */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 48% 58% at 50% 48%, rgba(9,10,10,0.55) 0%, transparent 70%)",
+              "radial-gradient(ellipse 48% 58% at 50% 48%, rgba(9,10,10,0.52) 0%, transparent 72%)",
           }}
         />
 
@@ -323,13 +530,14 @@ export function Hero() {
         <div className="absolute bottom-0 left-0 right-0 h-[35%] bg-gradient-to-b from-transparent to-background" />
       </div>
 
-      {/* Conteúdo */}
-      <div className="relative z-10 max-w-2xl mx-auto px-6 py-28 text-center">
+      {/* Conteúdo principal */}
+      <div className="relative z-10 flex flex-1 flex-col items-center justify-center w-full min-h-0 px-6 py-24 sm:py-28">
+        <div className="max-w-2xl mx-auto w-full text-center">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2 bg-surface/80 border border-white/[0.08] text-muted text-xs font-medium px-4 py-2 rounded-full mb-6 backdrop-blur-sm"
+          className="inline-flex items-center gap-2 bg-surface/80 border border-white/[0.08] text-muted text-xs font-medium px-4 py-2 rounded-full mb-8 backdrop-blur-sm"
         >
           <span className="w-1.5 h-1.5 rounded-full bg-accent hero-pulse" />
           Automação e IA sob medida para pequenas empresas
@@ -339,11 +547,9 @@ export function Hero() {
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.1 }}
-          className="text-[2rem] sm:text-5xl lg:text-[3.2rem] font-bold text-foreground leading-[1.12] tracking-tight mb-5 drop-shadow-[0_2px_24px_rgba(0,0,0,0.5)]"
+          className="text-[2rem] sm:text-5xl lg:text-[3.14rem] font-bold text-foreground leading-[1.14] sm:leading-[1.15] lg:leading-[1.17] tracking-tight mb-7 sm:mb-8 drop-shadow-[0_2px_24px_rgba(0,0,0,0.5)]"
         >
-          Automatize tarefas manuais
-          <br className="hidden sm:block" />
-          e tenha mais{" "}
+          Automatize tarefas manuais e tenha mais{" "}
           <span className="relative inline-block">
             <span className="relative z-10 text-accent">controle</span>
             <span
@@ -363,24 +569,24 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
-          className="max-w-xl mx-auto text-base sm:text-lg text-foreground/85 leading-relaxed mb-8 drop-shadow-[0_1px_12px_rgba(0,0,0,0.45)]"
+          className="max-w-xl mx-auto text-base sm:text-lg text-foreground/85 leading-relaxed mb-10 sm:mb-12 drop-shadow-[0_1px_12px_rgba(0,0,0,0.45)]"
         >
-          Criamos automações, agentes de IA e dashboards sob medida para
-          reduzir retrabalho, organizar informações e transformar processos
-          repetitivos em fluxos simples de acompanhar.
+          Criamos automações, agentes de IA e dashboards para reduzir
+          retrabalho, organizar informações e simplificar processos
+          repetitivos.
         </motion.p>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.3 }}
-          className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center mb-5"
+          className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center mb-7"
         >
           <a
             href="#contato"
             className="group flex items-center justify-center gap-2 w-full sm:w-auto bg-accent text-surface font-semibold px-7 py-3 rounded-[12px] hover:bg-accent-soft shadow-[0_4px_22px_rgba(201,162,76,0.38),inset_0_1px_0_rgba(255,255,255,0.14)] hover:shadow-[0_4px_30px_rgba(201,162,76,0.52)] transition-all duration-200 text-base"
           >
-            Avaliar minha automação
+            Avaliar automação gratuita
             <ArrowRight
               size={16}
               className="group-hover:translate-x-0.5 transition-transform duration-200"
@@ -399,33 +605,18 @@ export function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.45 }}
-          className="text-muted/65 text-sm mb-10"
+          className="text-muted/70 text-sm"
         >
-          Diagnóstico inicial sem compromisso. Você descreve o processo —&nbsp;nós avaliamos se vale automatizar.
+          Diagnóstico inicial sem compromisso.
         </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.55 }}
-          className="flex flex-wrap justify-center gap-2"
-        >
-          {stack.map((item) => (
-            <span
-              key={item}
-              className="px-3 py-1 rounded-full border border-white/[0.10] bg-background/50 text-muted/75 text-xs backdrop-blur-sm"
-            >
-              {item}
-            </span>
-          ))}
-        </motion.div>
+        </div>
       </div>
 
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.6, duration: 0.8 }}
-        className="absolute bottom-6 left-0 right-0 flex justify-center pointer-events-none z-[2]"
+        className="absolute bottom-6 left-0 right-0 flex justify-center pointer-events-none z-[12]"
       >
         <div className="w-px h-10 bg-gradient-to-b from-transparent via-white/8 to-transparent" />
       </motion.div>
