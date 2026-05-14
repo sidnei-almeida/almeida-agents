@@ -48,45 +48,58 @@ export function ContactForm() {
           />
         </div>
         <div>
-          <label htmlFor="email" className={labelClass}>
-            Email <span className="text-accent">*</span>
+          <label htmlFor="company" className={labelClass}>
+            Empresa
           </label>
           <input
-            id="email"
-            name="email"
-            type="email"
-            required
-            placeholder="seu@email.com"
+            id="company"
+            name="company"
+            type="text"
+            placeholder="Nome da empresa"
             className={inputClass}
           />
         </div>
       </div>
 
       <div>
-        <label htmlFor="company" className={labelClass}>
-          Empresa
+        <label htmlFor="email" className={labelClass}>
+          E-mail ou WhatsApp <span className="text-accent">*</span>
         </label>
         <input
-          id="company"
-          name="company"
-          type="text"
-          placeholder="Nome da empresa"
+          id="email"
+          name="email"
+          type="email"
+          required
+          placeholder="seu@email.com"
           className={inputClass}
         />
       </div>
 
       <div>
         <label htmlFor="process" className={labelClass}>
-          Qual tarefa manual mais toma tempo hoje?{" "}
-          <span className="text-accent">*</span>
+          Qual processo você quer automatizar? <span className="text-accent">*</span>
         </label>
         <textarea
           id="process"
           name="process"
           required
           rows={4}
-          placeholder="Ex.: Preenchimento manual de relatórios, triagem de emails, integração entre sistemas..."
+          placeholder="Ex.: toda sexta preciso juntar dados de vendas de várias planilhas e mandar um resumo para o gestor."
           className={`${inputClass} resize-none`}
+        />
+      </div>
+
+      <div>
+        <label htmlFor="tools" className={labelClass}>
+          Ferramentas que você usa hoje{" "}
+          <span className="text-muted/50">(opcional)</span>
+        </label>
+        <input
+          id="tools"
+          name="tools"
+          type="text"
+          placeholder="Ex.: Excel, Google Sheets, WhatsApp, sistema interno..."
+          className={inputClass}
         />
       </div>
 
@@ -109,7 +122,7 @@ export function ContactForm() {
           "Enviando..."
         ) : (
           <>
-            Enviar — respondemos em até 24h
+            Avaliar minha automação
             <Send
               size={16}
               className="group-hover:translate-x-0.5 transition-transform duration-200"
@@ -117,6 +130,10 @@ export function ContactForm() {
           </>
         )}
       </button>
+
+      <p className="text-center text-xs text-muted/50">
+        Diagnóstico inicial sem compromisso. Resposta em até 24h.
+      </p>
     </form>
   );
 }

@@ -1,0 +1,282 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+.hero{
+  position:relative;
+  width:100%;
+  min-height:480px;
+  background:#09090b;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  padding:56px 48px;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(ellipse 60% 80% at 70% 50%, rgba(134,239,172,0.055) 0%, transparent 70%),
+             radial-gradient(ellipse 40% 60% at 30% 20%, rgba(255,255,255,0.018) 0%, transparent 60%);
+}
+
+.hero-copy{
+  position:relative;
+  z-index:10;
+  max-width:340px;
+  flex-shrink:0;
+}
+
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:rgba(255,255,255,0.06);
+  border:.5px solid rgba(255,255,255,0.12);
+  border-radius:999px;
+  padding:4px 12px;
+  font-size:11px;
+  color:rgba(255,255,255,0.5);
+  margin-bottom:20px;
+  letter-spacing:.04em;
+}
+.badge-dot{width:5px;height:5px;border-radius:50%;background:#4ade80}
+
+h1{
+  font-size:36px;
+  font-weight:600;
+  line-height:1.15;
+  color:#fff;
+  letter-spacing:-.02em;
+  margin-bottom:16px;
+}
+
+h1 em{
+  font-style:normal;
+  color:rgba(255,255,255,0.38);
+}
+
+.sub{
+  font-size:14px;
+  line-height:1.65;
+  color:rgba(255,255,255,0.42);
+  margin-bottom:28px;
+  max-width:280px;
+}
+
+.cta-row{display:flex;gap:10px;align-items:center}
+
+.btn-primary{
+  background:#fff;
+  color:#09090b;
+  border:none;
+  border-radius:8px;
+  padding:9px 18px;
+  font-size:13px;
+  font-weight:500;
+  cursor:pointer;
+}
+
+.btn-ghost{
+  background:transparent;
+  color:rgba(255,255,255,0.45);
+  border:.5px solid rgba(255,255,255,0.14);
+  border-radius:8px;
+  padding:9px 18px;
+  font-size:13px;
+  cursor:pointer;
+  display:flex;align-items:center;gap:6px;
+}
+
+.db-wrap{
+  position:absolute;
+  right:-40px;
+  top:50%;
+  width:540px;
+  transform:perspective(1200px) rotateY(-18deg) rotateX(4deg) rotateZ(-4deg) translateY(-50%);
+  transform-origin:center right;
+  animation:float 8s ease-in-out infinite;
+  mask-image:linear-gradient(to right, transparent 0%, black 8%, black 88%, transparent 100%),
+             linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%);
+  mask-composite:intersect;
+}
+
+@keyframes float{
+  0%,100%{transform:perspective(1200px) rotateY(-18deg) rotateX(4deg) rotateZ(-4deg) translateY(-50%) translateY(0px)}
+  50%{transform:perspective(1200px) rotateY(-20deg) rotateX(5deg) rotateZ(-5deg) translateY(-50%) translateY(-10px)}
+}
+
+.db-shell{
+  background:#111113;
+  border:.5px solid rgba(255,255,255,0.1);
+  border-radius:20px;
+  padding:18px;
+  position:relative;
+  overflow:hidden;
+}
+
+.db-shell::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),
+             linear-gradient(90deg,rgba(255,255,255,0.018) 1px,transparent 1px);
+  background-size:32px 32px;
+  opacity:.5;
+  pointer-events:none;
+  border-radius:20px;
+}
+
+.db-header{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:14px;position:relative;z-index:1;
+}
+.db-header span{font-size:11px;color:rgba(255,255,255,0.35);letter-spacing:.05em;text-transform:uppercase}
+.db-live{display:flex;align-items:center;gap:5px;font-size:11px;color:rgba(255,255,255,0.3)}
+.dot-green{width:5px;height:5px;border-radius:50%;background:#4ade80}
+
+.db-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;position:relative;z-index:1;margin-bottom:10px}
+.mc{
+  background:rgba(255,255,255,0.04);
+  border:.5px solid rgba(255,255,255,0.07);
+  border-radius:12px;
+  padding:11px 12px;
+}
+.mc-l{font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:rgba(255,255,255,0.3);margin-bottom:7px}
+.mc-v{font-size:22px;font-weight:500;color:rgba(255,255,255,0.88);line-height:1}
+.mc-d{font-size:10px;color:#4ade80;margin-top:5px}
+.mc-d.w{color:#fbbf24}
+
+.db-main{display:grid;grid-template-columns:1.3fr .8fr;gap:8px;position:relative;z-index:1}
+
+.panel{
+  background:rgba(255,255,255,0.03);
+  border:.5px solid rgba(255,255,255,0.065);
+  border-radius:14px;
+  padding:13px;
+}
+.panel-t{font-size:10px;color:rgba(255,255,255,0.4);margin-bottom:10px;display:flex;justify-content:space-between}
+.panel-t small{color:rgba(255,255,255,0.22)}
+
+.arow{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:.5px solid rgba(255,255,255,0.05)}
+.arow:first-of-type{border-top:none;padding-top:0}
+.arow-ic{width:22px;height:22px;border-radius:6px;background:rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;color:rgba(255,255,255,0.4)}
+.arow-n{font-size:10px;font-weight:500;color:rgba(255,255,255,0.68)}
+.arow-s{font-size:9px;color:rgba(255,255,255,0.28);margin-top:1px}
+.arow-dot{width:5px;height:5px;border-radius:50%;margin-left:auto;flex-shrink:0}
+
+.db-foot{
+  margin-top:10px;padding-top:10px;
+  border-top:.5px solid rgba(255,255,255,0.06);
+  display:flex;align-items:center;gap:6px;
+  position:relative;z-index:1;
+}
+.db-foot span{font-size:10px;color:rgba(255,255,255,0.25)}
+.db-foot span:last-child{margin-left:auto}
+</style>
+
+<div class="hero">
+  <div class="hero-copy">
+    <div class="badge"><span class="badge-dot"></span>Node.js automation platform</div>
+    <h1>Automatize<br><em>qualquer</em><br>fluxo de trabalho</h1>
+    <p class="sub">Conecte APIs, bancos de dados e serviços em minutos. Sem configuração manual.</p>
+    <div class="cta-row">
+      <button class="btn-primary">Começar grátis</button>
+      <button class="btn-ghost">
+        <i class="ti ti-player-play" style="font-size:12px" aria-hidden="true"></i>
+        Ver demo
+      </button>
+    </div>
+  </div>
+
+  <div class="db-wrap">
+    <div class="db-shell">
+      <div class="db-header">
+        <span>Visão geral</span>
+        <div class="db-live"><span class="dot-green"></span>Ao vivo</div>
+      </div>
+
+      <div class="db-metrics">
+        <div class="mc">
+          <div class="mc-l">Processos</div>
+          <div class="mc-v">26</div>
+          <div class="mc-d">↑ 14%</div>
+        </div>
+        <div class="mc">
+          <div class="mc-l">Horas salvas</div>
+          <div class="mc-v">128</div>
+          <div class="mc-d">↑ 35%</div>
+        </div>
+        <div class="mc">
+          <div class="mc-l">Execuções</div>
+          <div class="mc-v">1.842</div>
+          <div class="mc-d">↑ 22%</div>
+        </div>
+        <div class="mc">
+          <div class="mc-l">Sucesso</div>
+          <div class="mc-v">98%</div>
+          <div class="mc-d w">↑ 4%</div>
+        </div>
+      </div>
+
+      <div class="db-main">
+        <div class="panel">
+          <div class="panel-t"><span>Execuções ao longo do tempo</span><small>Mai–Out</small></div>
+          <svg width="100%" viewBox="0 0 280 100" preserveAspectRatio="none" style="display:block">
+            <defs>
+              <linearGradient id="lg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#4ade80" stop-opacity=".18"/>
+                <stop offset="100%" stop-color="#4ade80" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <line x1="0" y1="20" x2="280" y2="20" stroke="rgba(255,255,255,0.05)" stroke-width=".5"/>
+            <line x1="0" y1="50" x2="280" y2="50" stroke="rgba(255,255,255,0.05)" stroke-width=".5"/>
+            <line x1="0" y1="80" x2="280" y2="80" stroke="rgba(255,255,255,0.05)" stroke-width=".5"/>
+            <path d="M0,78 C20,72 40,65 65,60 C90,55 110,50 140,44 C160,40 190,32 220,22 L280,12 L280,95 L0,95Z" fill="url(#lg)"/>
+            <path d="M0,78 C20,72 40,65 65,60 C90,55 110,50 140,44 C160,40 190,32 220,22 L280,12" fill="none" stroke="#4ade80" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="280" cy="12" r="2.5" fill="#4ade80"/>
+            <circle cx="280" cy="12" r="5" fill="#4ade80" opacity=".2"/>
+            <text x="0"   y="96" fill="rgba(255,255,255,0.22)" font-size="8" font-family="sans-serif">Mai</text>
+            <text x="50"  y="96" fill="rgba(255,255,255,0.22)" font-size="8" font-family="sans-serif">Jun</text>
+            <text x="100" y="96" fill="rgba(255,255,255,0.22)" font-size="8" font-family="sans-serif">Jul</text>
+            <text x="150" y="96" fill="rgba(255,255,255,0.22)" font-size="8" font-family="sans-serif">Ago</text>
+            <text x="200" y="96" fill="rgba(255,255,255,0.22)" font-size="8" font-family="sans-serif">Set</text>
+            <text x="248" y="96" fill="rgba(255,255,255,0.22)" font-size="8" font-family="sans-serif">Out</text>
+          </svg>
+        </div>
+
+        <div class="panel">
+          <div class="panel-t"><span>Automações ativas</span></div>
+          <div class="arow">
+            <div class="arow-ic"><i class="ti ti-user-check" aria-hidden="true"></i></div>
+            <div><div class="arow-n">Onboarding</div><div class="arow-s">Diário</div></div>
+            <div class="arow-dot" style="background:#4ade80"></div>
+          </div>
+          <div class="arow">
+            <div class="arow-ic"><i class="ti ti-file-text" aria-hidden="true"></i></div>
+            <div><div class="arow-n">Relatórios</div><div class="arow-s">Semanal</div></div>
+            <div class="arow-dot" style="background:#fbbf24"></div>
+          </div>
+          <div class="arow">
+            <div class="arow-ic"><i class="ti ti-filter" aria-hidden="true"></i></div>
+            <div><div class="arow-n">Qualif. leads</div><div class="arow-s">Tempo real</div></div>
+            <div class="arow-dot" style="background:#4ade80"></div>
+          </div>
+          <div class="arow">
+            <div class="arow-ic"><i class="ti ti-send" aria-hidden="true"></i></div>
+            <div><div class="arow-n">Follow-up</div><div class="arow-s">Diário</div></div>
+            <div class="arow-dot" style="background:#4ade80"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="db-foot">
+        <span class="dot-green"></span>
+        <span>Dados sincronizados</span>
+        <span>Hoje, 09:41</span>
+      </div>
+    </div>
+  </div>
+</div>

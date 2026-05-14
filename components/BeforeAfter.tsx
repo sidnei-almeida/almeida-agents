@@ -5,20 +5,28 @@ import { X, Check } from "lucide-react";
 
 const rows = [
   {
-    before: "Relatórios montados à mão toda semana",
+    before: "Planilhas atualizadas manualmente",
+    after: "Fluxos automatizados e recorrentes",
+  },
+  {
+    before: "Informações espalhadas em sistemas diferentes",
+    after: "Dados centralizados em um único painel",
+  },
+  {
+    before: "Relatórios demorados e propensos a erro",
     after: "Relatórios gerados automaticamente",
   },
   {
-    before: "Dados espalhados em planilhas",
-    after: "Indicadores reunidos em um painel",
-  },
-  {
     before: "Follow-ups esquecidos",
-    after: "Lembretes e mensagens automatizadas",
+    after: "Alertas e acompanhamentos automáticos",
   },
   {
-    before: "Decisão no achismo",
-    after: "Decisão baseada em dados atualizados",
+    before: "Decisões sem visibilidade clara",
+    after: "Dashboards com indicadores em tempo real",
+  },
+  {
+    before: "Dependência de uma pessoa específica",
+    after: "Processo documentado e escalável",
   },
 ];
 
@@ -26,25 +34,29 @@ export function BeforeAfter() {
   const reduced = useReducedMotion();
 
   return (
-    <section className="relative overflow-hidden py-24 md:py-32">
+    <section className="relative overflow-hidden py-24 md:py-32 bg-surface-soft">
       <div className="relative z-10 max-w-4xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mb-10"
+          className="mb-4"
         >
           <p className="text-accent text-sm font-medium uppercase tracking-widest mb-4">
             A diferença na prática
           </p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
+          <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-3">
             Antes manual. Depois automatizado.
           </h2>
+          <p className="text-muted leading-relaxed max-w-xl">
+            Não se trata de substituir sua operação. A ideia é tirar peso das tarefas
+            repetitivas e dar mais clareza para quem precisa decidir.
+          </p>
         </motion.div>
 
-        {/* Cabeçalho */}
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 mb-4 px-3 sm:px-4">
+        {/* Cabeçalho da tabela */}
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 mt-10 mb-4 px-3 sm:px-4">
           <p className="text-xs font-semibold uppercase tracking-widest text-muted/60">
             Antes
           </p>
@@ -60,7 +72,7 @@ export function BeforeAfter() {
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.07 }}
+              transition={{ duration: 0.4, delay: i * 0.06 }}
               className="grid grid-cols-2 gap-3 sm:gap-4 py-4 sm:py-5 px-3 sm:px-4 rounded-xl hover:bg-surface/60 transition-colors duration-200"
             >
               <div className="flex items-start gap-2 sm:gap-3">
@@ -96,7 +108,6 @@ export function BeforeAfter() {
           </p>
 
           <div className="flex flex-col gap-5">
-            {/* Antes */}
             <div>
               <div className="flex items-center justify-between mb-2">
                 <span className="text-sm text-muted">Antes manual</span>
@@ -113,7 +124,6 @@ export function BeforeAfter() {
               </div>
             </div>
 
-            {/* Depois */}
             <div>
               <div className="flex items-center justify-between mb-2">
                 <span className="text-sm text-foreground font-medium">Com automação</span>
@@ -131,7 +141,6 @@ export function BeforeAfter() {
             </div>
           </div>
 
-          {/* Destaque da economia */}
           <div className="mt-6 flex items-center gap-3">
             <div className="h-px flex-1 bg-white/[0.06]" />
             <span className="text-xs font-semibold text-accent bg-accent/[0.08] border border-accent/[0.14] rounded-full px-3 py-1 whitespace-nowrap">
@@ -144,7 +153,6 @@ export function BeforeAfter() {
             Exemplo baseado em benchmark. O impacto real depende do processo e do volume de trabalho.
           </p>
         </motion.div>
-
       </div>
     </section>
   );

@@ -1,84 +1,135 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 
-const pains = [
-  "Relatórios montados à mão",
-  "Planilhas espalhadas",
-  "Copiar e colar entre sistemas",
-  "Follow-ups esquecidos",
-  "Dados difíceis de confiar",
-  "Perguntas repetitivas para a equipe",
+const mainPains = [
+  {
+    n: "01",
+    title: "Relatórios feitos à mão",
+    desc: "Toda semana alguém coleta dados de lugares diferentes e monta o mesmo relatório novamente.",
+  },
+  {
+    n: "02",
+    title: "Dados espalhados",
+    desc: "Informações divididas entre planilhas, WhatsApp, e-mail e sistemas que não se falam.",
+  },
+  {
+    n: "03",
+    title: "Follow-ups esquecidos",
+    desc: "Clientes, leads e tarefas ficam sem retorno porque tudo depende de controle manual.",
+  },
 ];
 
 export function PainPoints() {
   return (
-    <section className="relative overflow-hidden py-24 md:py-32 bg-surface-soft">
-      <div className="relative z-10 max-w-4xl mx-auto px-6">
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-accent text-sm font-medium uppercase tracking-widest mb-8"
-        >
-          O problema
-        </motion.p>
+    <section className="relative overflow-hidden py-20 md:py-28 bg-surface-soft">
+      <div className="relative z-10 max-w-6xl mx-auto px-6">
 
-        <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.05 }}
-          className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-6"
-        >
-          O problema geralmente não é{" "}
-          <span className="text-muted font-normal">falta de ferramenta.</span>
-          <br />É o excesso de trabalho manual entre elas.
-        </motion.h2>
+        <div className="grid md:grid-cols-[1fr_1fr] lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-16 items-start">
 
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.15 }}
-          className="text-muted text-lg leading-relaxed mb-10"
-        >
-          Se você reconhece algum desses no dia a dia, automação pode ajudar:
-        </motion.p>
+          {/* Coluna esquerda — contexto */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <p className="text-accent text-xs font-semibold uppercase tracking-[0.18em] mb-5">
+              O problema
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-bold leading-[1.2] tracking-tight mb-5">
+              Sua equipe ainda perde tempo{" "}
+              <span className="text-muted font-normal">
+                com tarefas que poderiam ser automáticas?
+              </span>
+            </h2>
+            <p className="text-muted leading-relaxed max-w-sm mb-8">
+              Quando dados, planilhas e relatórios dependem de trabalho manual,
+              a empresa perde tempo, controle e previsibilidade.
+            </p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="flex flex-wrap gap-3"
-        >
-          {pains.map((pain) => (
-            <span
-              key={pain}
-              className="px-4 py-2 rounded-full border border-white/[0.10] bg-background text-muted text-sm"
+            {/* Bridge + CTA — visíveis só em desktop abaixo do texto */}
+            <div className="hidden md:block">
+              <p className="text-muted/60 text-sm leading-relaxed mb-5 max-w-xs">
+                Se isso se repete toda semana, provavelmente dá para simplificar.
+              </p>
+              <a
+                href="#solucoes"
+                className="inline-flex items-center gap-2 text-accent hover:text-accent-soft text-sm font-medium transition-colors group"
+              >
+                Ver soluções possíveis
+                <ArrowRight
+                  size={14}
+                  className="group-hover:translate-x-0.5 transition-transform duration-200"
+                />
+              </a>
+            </div>
+          </motion.div>
+
+          {/* Coluna direita — lista editorial */}
+          <div className="flex flex-col">
+            {mainPains.map((pain, i) => (
+              <motion.div
+                key={pain.n}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: i * 0.08 }}
+                className="flex gap-5 py-5 border-t border-white/[0.07]"
+              >
+                <span className="text-[0.65rem] font-bold tabular-nums text-accent/35 tracking-widest shrink-0 pt-[3px]">
+                  {pain.n}
+                </span>
+                <div>
+                  <p className="text-foreground text-sm font-semibold leading-snug mb-1">
+                    {pain.title}
+                  </p>
+                  <p className="text-muted/70 text-sm leading-relaxed">
+                    {pain.desc}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+
+            {/* Linha de resumo dos outros problemas */}
+            <motion.p
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              className="pt-5 border-t border-white/[0.07] text-muted/50 text-xs leading-relaxed"
             >
-              {pain}
-            </span>
-          ))}
+              Também são comuns: retrabalho constante, falta de visibilidade
+              e dependência de uma única pessoa para tocar a rotina.
+            </motion.p>
+          </div>
+
+        </div>
+
+        {/* Bridge + CTA — visíveis só em mobile abaixo do grid */}
+        <motion.div
+          initial={{ opacity: 0, y: 8 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.35 }}
+          className="md:hidden mt-10 pt-8 border-t border-white/[0.07]"
+        >
+          <p className="text-muted/60 text-sm leading-relaxed mb-4">
+            Se isso se repete toda semana, provavelmente dá para simplificar.
+          </p>
+          <a
+            href="#solucoes"
+            className="inline-flex items-center gap-2 text-accent hover:text-accent-soft text-sm font-medium transition-colors group"
+          >
+            Ver soluções possíveis
+            <ArrowRight
+              size={14}
+              className="group-hover:translate-x-0.5 transition-transform duration-200"
+            />
+          </a>
         </motion.div>
 
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.4, duration: 0.5 }}
-          className="mt-10 text-muted text-sm"
-        >
-          Isso é exatamente o que a gente resolve.{" "}
-          <a
-            href="#contato"
-            className="text-accent hover:text-accent-soft underline underline-offset-4 transition-colors"
-          >
-            Fale com a gente →
-          </a>
-        </motion.p>
       </div>
     </section>
   );

@@ -1,5 +1,17 @@
 "use server";
 
+const DEFAULT_FORMSPREE_URL = "https://formspree.io/f/xlgzyerd";
+
+function resolveFormspreeEndpoint(): string {
+  const raw =
+    process.env.FORMSPREE_VALUE?.trim() ||
+    process.env.FORMSPREE_FORM_URL?.trim();
+  if (!raw) return DEFAULT_FORMSPREE_URL;
+  if (raw.startsWith("http://") || raw.startsWith("https://")) return raw;
+  const id = raw.replace(/^\/?f\/?/i, "").replace(/^\/+/, "");
+  return `https://formspree.io/f/${id}`;
+}
+
 export type ContactFormState = {
   status: "idle" | "success" | "error";
   message?: string;
@@ -13,8 +25,8 @@ export async function submitContact(
   const email = (formData.get("email") as string)?.trim();
   const company = (formData.get("company") as string)?.trim();
   const task = (formData.get("process") as string)?.trim();
+  const tools = (formData.get("tools") as string)?.trim();
 
-  // Validação básica
   if (!name || !email || !task) {
     return {
       status: "error",
@@ -27,39 +39,53 @@ export async function submitContact(
     return { status: "error", message: "Informe um email válido." };
   }
 
-  const accessKey = process.env.WEB3FORMS_ACCESS_KEY;
-  if (!accessKey) {
-    console.error("WEB3FORMS_ACCESS_KEY não configurada.");
-    return {
-      status: "error",
-      message: "Erro de configuração. Tente novamente mais tarde.",
-    };
-  }
+  const endpoint = resolveFormspreeEndpoint();
 
   try {
-    const payload = {
-      access_key: accessKey,
+    const body = {
       name,
       email,
-      company: company || "Não informado",
-      message: task,
-      subject: `Novo diagnóstico: ${name}`,
-      from_name: "Almeida & Agents — Site",
+      company: company || "—",
+      tools: tools || "—",
+      processo: task,
+      _subject: `Novo diagnóstico — ${name}`,
+      _replyto: email,
     };
 
-    const res = await fetch("https://api.web3forms.com/submit", {
+    const res = await fetch(endpoint, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(payload),
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify(body),
     });
 
-    const data = await res.json();
+    const data = (await res.json().catch(() => ({}))) as {
+      ok?: boolean;
+      error?: string;
+      errors?: Record<string, string>;
+    };
 
-    if (!res.ok || !data.success) {
-      console.error("Web3Forms error:", data);
+    if (!res.ok) {
+      console.error("Formspree error:", res.status, data);
+      const firstError =
+        data.errors && Object.values(data.errors)[0]
+          ? String(Object.values(data.errors)[0])
+          : data.error;
       return {
         status: "error",
-        message: "Não foi possível enviar. Tente novamente ou use o WhatsApp.",
+        message:
+          firstError ||
+          "Não foi possível enviar. Tente novamente ou use o WhatsApp.",
+      };
+    }
+
+    if (data.ok === false) {
+      return {
+        status: "error",
+        message:
+          "Não foi possível enviar. Tente novamente ou use o WhatsApp.",
       };
     }
 

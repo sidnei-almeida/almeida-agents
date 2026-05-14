@@ -5,7 +5,8 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { href: "#servicos", label: "Serviços" },
+  { href: "#solucoes", label: "Soluções" },
+  { href: "#exemplos", label: "Exemplos" },
   { href: "#como-funciona", label: "Como funciona" },
   { href: "#faq", label: "FAQ" },
 ];
@@ -50,7 +51,7 @@ export function Navbar() {
             href="#contato"
             className="bg-accent text-surface text-sm font-semibold px-4 py-2 rounded-[10px] hover:bg-accent-soft shadow-[0_1px_8px_rgba(201,162,76,0.16),inset_0_1px_0_rgba(255,255,255,0.08)] hover:shadow-[0_1px_12px_rgba(201,162,76,0.24)] transition-all duration-200"
           >
-            Agendar diagnóstico
+            Avaliar automação
           </a>
         </div>
 
@@ -81,7 +82,7 @@ export function Navbar() {
             onClick={() => setOpen(false)}
             className="mt-4 bg-accent text-surface text-sm font-semibold px-5 py-3.5 rounded-[12px] text-center hover:bg-accent-soft shadow-[0_2px_10px_rgba(201,162,76,0.18),inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-200"
           >
-            Agendar diagnóstico
+            Avaliar automação
           </a>
         </div>
       )}

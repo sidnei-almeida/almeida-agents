@@ -6,33 +6,33 @@ import { motion } from "framer-motion";
 const steps = [
   {
     number: "01",
-    title: "Diagnóstico",
+    title: "Mapeamos o processo",
     description:
-      "Entendemos onde o trabalho manual mais consome tempo da sua operação.",
+      "Entendemos como a tarefa é feita hoje, quais ferramentas são usadas e onde ocorre o retrabalho ou a perda de tempo.",
   },
   {
     number: "02",
-    title: "Desenho da solução",
+    title: "Identificamos o que vale automatizar",
     description:
-      "Mapeamos o fluxo ideal e definimos escopo, prazo e entregáveis antes de implementar.",
+      "Nem tudo precisa de IA. Às vezes uma automação simples ou um dashboard bem estruturado resolve melhor e mais rápido.",
   },
   {
     number: "03",
-    title: "Desenvolvimento",
+    title: "Construímos uma primeira versão",
     description:
-      "Criamos automações, agentes ou dashboards conforme a necessidade. Você acompanha cada etapa.",
+      "Criamos um fluxo funcional, validamos com dados reais e ajustamos conforme a rotina da empresa.",
   },
   {
     number: "04",
-    title: "Validação e entrega",
+    title: "Entregamos com clareza",
     description:
-      "Você testa, ajusta e aprova antes do go-live. Nada vai para produção sem sua confirmação.",
+      "Você recebe uma solução documentada, simples de acompanhar e alinhada ao processo da equipe. Sem caixa-preta.",
   },
 ];
 
 export function HowWeWork() {
   return (
-    <section id="como-funciona" className="relative overflow-hidden py-24 md:py-32">
+    <section id="como-funciona" className="relative overflow-hidden py-24 md:py-32 bg-surface-soft">
       <div className="relative z-10 max-w-6xl mx-auto px-6">
 
         <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-start">
@@ -53,13 +53,12 @@ export function HowWeWork() {
                 Simples, transparente, sem enrolação
               </h2>
               <p className="text-muted leading-relaxed max-w-md">
-                Um processo em 4 etapas para você saber exatamente o que esperar.
+                Um processo em 4 etapas para você saber exatamente o que esperar —
+                e não ter surpresas no meio do projeto.
               </p>
             </motion.div>
 
-            {/* Steps */}
             <div className="relative">
-              {/* Linha vertical */}
               <div className="absolute left-[19px] top-3 bottom-3 w-px bg-gradient-to-b from-accent/40 via-accent/15 to-transparent" />
 
               <div className="flex flex-col gap-10">
@@ -72,12 +71,10 @@ export function HowWeWork() {
                     transition={{ duration: 0.5, delay: i * 0.1 }}
                     className="flex gap-6"
                   >
-                    {/* Dot */}
                     <div className="relative shrink-0 w-10 flex flex-col items-center">
-                      <span className="w-[14px] h-[14px] rounded-full border-2 border-accent bg-background mt-1.5" />
+                      <span className="w-[14px] h-[14px] rounded-full border-2 border-accent bg-surface-soft mt-1.5" />
                     </div>
 
-                    {/* Conteúdo */}
                     <div className="pb-2">
                       <div className="flex items-baseline gap-3 mb-1">
                         <span className="text-accent/40 text-xs font-bold tabular-nums tracking-widest">
@@ -97,7 +94,7 @@ export function HowWeWork() {
             </div>
           </div>
 
-          {/* Foto editorial do time */}
+          {/* Foto editorial */}
           <motion.div
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -113,7 +110,6 @@ export function HowWeWork() {
               className="object-cover"
               loading="lazy"
             />
-            {/* Overlay sutil */}
             <div className="absolute inset-0 bg-gradient-to-t from-background/30 via-transparent to-transparent pointer-events-none" />
           </motion.div>
 

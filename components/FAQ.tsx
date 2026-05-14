@@ -6,44 +6,44 @@ import { Plus, Minus } from "lucide-react";
 
 const faqs = [
   {
-    question: "Preciso saber de tecnologia para trabalhar com vocês?",
+    question: "Preciso saber exatamente o que quero automatizar?",
     answer:
-      "Não. Cuidamos de toda a parte técnica. O que precisamos de você é entender seus processos, objetivos e o que trava o seu negócio hoje. Você foca no negócio, a gente cuida da tecnologia.",
+      "Não. Basta descrever uma tarefa manual ou um problema recorrente. A partir disso, avaliamos se faz sentido usar automação, dashboard, IA ou uma solução mais simples. O diagnóstico inicial ajuda a identificar o melhor caminho.",
   },
   {
-    question: "Isso vai substituir minha equipe?",
+    question: "Minha empresa precisa ter sistemas avançados?",
     answer:
-      "Não. Nosso objetivo é liberar o seu time das tarefas repetitivas e mecânicas para que possam focar no que realmente importa. Automação elimina retrabalho, não pessoas.",
+      "Não necessariamente. Muitas soluções começam com planilhas, arquivos, e-mails, formulários ou ferramentas que a empresa já usa. Integramos com o que você tem — e só adicionamos novas ferramentas quando isso fizer sentido.",
   },
   {
-    question: "Quanto tempo leva para ter a solução pronta?",
+    question: "Toda automação precisa de IA?",
     answer:
-      "Depende do escopo. Projetos menores — automações simples, dashboards — ficam prontos em 2 a 4 semanas. Soluções mais complexas podem levar de 6 a 12 semanas. Definimos o prazo junto com você antes de começar.",
+      "Não. Em muitos casos, uma automação tradicional ou um dashboard bem estruturado resolve melhor e com mais previsibilidade. A IA é usada quando realmente agrega valor — não como padrão.",
+  },
+  {
+    question: "Vocês trabalham com projetos pequenos?",
+    answer:
+      "Sim. A recomendação é começar por um processo específico, validar o ganho e evoluir depois. Pequenas automações podem liberar horas toda semana e já justificam o investimento.",
   },
   {
     question: "Quanto custa?",
     answer:
-      "Cada projeto é orçado de forma personalizada. Trabalhamos tanto com projetos pontuais quanto com contratos de retainer para suporte contínuo. O diagnóstico inicial é gratuito — é onde entendemos o que você precisa e apresentamos uma proposta com valores claros.",
+      "O valor depende do escopo, integrações e complexidade. O primeiro passo é entender o processo e indicar uma solução viável. O diagnóstico inicial é gratuito — é onde apresentamos uma proposta com valores claros, sem surpresas.",
   },
   {
-    question: "Vocês atendem qual porte de empresa?",
+    question: "Os dados da empresa ficam seguros?",
     answer:
-      "Focamos em PMEs com 10 a 500 funcionários. Empresas que já têm operação rodando mas precisam ganhar eficiência, organizar dados ou automatizar processos que ainda são feitos na mão.",
+      "Cada projeto é desenhado considerando acessos, permissões, ferramentas usadas e necessidade de privacidade. A proposta é criar soluções controladas, com escopo claro e adequadas à operação. Quando há IA envolvida em decisões críticas, ela alerta em vez de decidir sozinha.",
   },
   {
-    question: "Vocês integram com as ferramentas que já usamos?",
+    question: "Quanto tempo leva?",
     answer:
-      "Sim. Integramos com as principais ferramentas de negócio: Google Workspace, Notion, Slack, WhatsApp, HubSpot, Pipedrive, sistemas ERP e muitas outras. Se a ferramenta tem API ou webhook, conseguimos trabalhar com ela. E mesmo quando não tem, existem alternativas viáveis.",
+      "Depende do escopo. Automações simples podem ser planejadas e entregues em 2 a 4 semanas. Dashboards e agentes mais completos exigem mais etapas de validação e podem levar de 6 a 12 semanas. O prazo é definido antes de começar.",
   },
   {
-    question: "Como funciona a entrega?",
+    question: "O que acontece depois que a solução é entregue?",
     answer:
-      "Trabalhamos por etapas: diagnóstico, proposta, desenvolvimento, validação e entrega acompanhada. O escopo é definido antes de começar — sem surpresas no meio do projeto. Você acompanha e aprova cada parte antes de avançar, e nada vai para produção sem sua confirmação. Quando há IA envolvida em pontos críticos, a automação alerta em vez de decidir sozinha.",
-  },
-  {
-    question: "E se a solução não funcionar para o meu negócio?",
-    answer:
-      "Por isso fazemos o diagnóstico antes de qualquer proposta. Se depois da análise entendermos que não somos o fit certo para o seu caso, dizemos isso com clareza. Preferimos honestidade a um projeto mal feito.",
+      "A entrega inclui explicação do funcionamento, documentação básica e possibilidade de ajustes conforme o uso real. Trabalhamos tanto com entregas pontuais quanto com contratos de suporte contínuo.",
   },
 ];
 

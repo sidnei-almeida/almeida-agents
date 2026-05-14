@@ -6,10 +6,10 @@ import { ContactForm } from "@/components/ContactForm";
 import { CONTACT_EMAIL, WHATSAPP_URL } from "@/lib/constants";
 
 const trustPoints = [
-  "Conversa rápida de 30 minutos",
-  "Sem compromisso",
-  "Resposta em até 24h",
-  "Primeiro passo claro para automatizar seu processo",
+  "Diagnóstico inicial sem compromisso",
+  "Você não precisa saber qual tecnologia usar",
+  "Avaliamos se a automação faz sentido antes de qualquer proposta",
+  "Projetos podem começar pequenos, por um processo específico",
 ];
 
 export function FinalCTA() {
@@ -26,9 +26,14 @@ export function FinalCTA() {
           <p className="text-accent text-sm font-medium uppercase tracking-widest mb-3">
             Vamos começar
           </p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground leading-tight">
-            Vamos encontrar uma automação viável para sua empresa?
+          <h2 className="text-3xl sm:text-4xl font-bold text-foreground leading-tight mb-4">
+            Descreva uma tarefa manual.{" "}
+            <span className="text-muted font-normal">Nós avaliamos se vale automatizar.</span>
           </h2>
+          <p className="text-muted leading-relaxed max-w-xl mx-auto">
+            Pode ser um relatório, uma planilha, uma rotina de follow-up, uma busca
+            recorrente em documentos ou qualquer processo que consome tempo toda semana.
+          </p>
         </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-start">
@@ -41,9 +46,8 @@ export function FinalCTA() {
             className="lg:pt-2"
           >
             <p className="text-muted leading-relaxed mb-10">
-              Conte qual tarefa manual mais toma tempo hoje. Nós avaliamos se
-              ela pode ser automatizada e indicamos o melhor caminho para
-              começar pequeno.
+              Envie um processo que toma tempo na sua empresa. Nós avaliamos o que é
+              viável e qual seria o melhor caminho para começar pequeno.
             </p>
 
             <ul className="space-y-5 mb-10">
@@ -92,7 +96,7 @@ export function FinalCTA() {
                     rel="noopener noreferrer"
                     className="text-muted hover:text-foreground transition-colors"
                   >
-                    Preferir WhatsApp?{" "}
+                    Prefere WhatsApp?{" "}
                     <span className="text-accent underline underline-offset-4">
                       Fale direto conosco.
                     </span>
