@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-brand: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
 
   /* Premium graphite theme
      To revert to dark navy, restore:
@@ -24,11 +25,19 @@ html {
 }
 
 body {
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   background-color: #090A0A;
   color: #F5F5F0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+}
+
+/* Eyebrows: Manrope, uppercase, tracking aberto, dourado nos componentes (text-accent) */
+@utility type-eyebrow {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
 }
 
 

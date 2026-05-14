@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Check, Mail, MessageCircle } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
@@ -23,7 +25,7 @@ export function FinalCTA() {
           transition={{ duration: 0.5 }}
           className="text-center mb-12 max-w-3xl mx-auto"
         >
-          <p className="text-accent text-sm font-medium uppercase tracking-widest mb-3">
+          <p className="text-accent text-sm type-eyebrow mb-3">
             Vamos começar
           </p>
           <h2 className="text-3xl sm:text-4xl font-bold text-foreground leading-tight mb-4">
@@ -45,6 +47,19 @@ export function FinalCTA() {
             transition={{ duration: 0.6 }}
             className="lg:pt-2"
           >
+            <Link
+              href="/"
+              className="inline-block mb-8 w-[min(100%,13.5rem)] sm:w-56 md:w-60 lg:w-[15rem]"
+            >
+              <Image
+                src="/logo_horizontal.png"
+                alt="Almeida & Nunes Tech"
+                width={2172}
+                height={226}
+                sizes="(max-width: 640px) 220px, 280px"
+                className="h-auto w-full object-contain object-left"
+              />
+            </Link>
             <p className="text-muted leading-relaxed mb-10">
               Envie um processo que toma tempo na sua empresa. Nós avaliamos o que é
               viável e qual seria o melhor caminho para começar pequeno.

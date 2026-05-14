@@ -43,7 +43,7 @@ export function BeforeAfter() {
           transition={{ duration: 0.6 }}
           className="mb-4"
         >
-          <p className="text-accent text-sm font-medium uppercase tracking-widest mb-4">
+          <p className="text-accent text-sm type-eyebrow mb-4">
             A diferença na prática
           </p>
           <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-3">
@@ -57,10 +57,10 @@ export function BeforeAfter() {
 
         {/* Cabeçalho da tabela */}
         <div className="grid grid-cols-2 gap-3 sm:gap-4 mt-10 mb-4 px-3 sm:px-4">
-          <p className="text-xs font-semibold uppercase tracking-widest text-muted/60">
+          <p className="text-xs type-eyebrow text-muted/60">
             Antes
           </p>
-          <p className="text-xs font-semibold uppercase tracking-widest text-accent">
+          <p className="text-xs type-eyebrow text-accent">
             Depois
           </p>
         </div>
@@ -103,7 +103,7 @@ export function BeforeAfter() {
           transition={reduced ? { duration: 0 } : { duration: 0.6, delay: 0.2 }}
           className="mt-8 bg-surface border border-white/[0.07] rounded-2xl p-6 sm:p-8 shadow-[0_2px_20px_rgba(0,0,0,0.20)]"
         >
-          <p className="text-xs font-semibold uppercase tracking-widest text-muted/70 mb-6">
+          <p className="text-xs type-eyebrow text-muted/70 mb-6">
             Exemplo de rotina operacional
           </p>
 

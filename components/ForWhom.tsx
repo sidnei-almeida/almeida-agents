@@ -25,7 +25,7 @@ export function ForWhom() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <p className="text-accent text-xs font-semibold uppercase tracking-[0.18em] mb-5">
+            <p className="text-accent text-xs type-eyebrow mb-5">
               Para quem é
             </p>
             <h2 className="text-3xl sm:text-4xl font-bold leading-[1.2] tracking-tight mb-5">

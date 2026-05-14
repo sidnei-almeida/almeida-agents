@@ -23,7 +23,7 @@ export function TrustBar() {
     >
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/[0.1] to-transparent" />
 
-      <div className="relative max-w-6xl mx-auto px-6 pt-14 pb-6 md:pt-18 md:pb-8 lg:pt-20 lg:pb-10">
+      <div className="relative max-w-6xl mx-auto px-6 pt-14 pb-8 md:pt-18 md:pb-10 lg:pt-20 lg:pb-12">
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.22fr)_minmax(0,1fr)] gap-12 lg:gap-14 xl:gap-16 items-start lg:items-center">
           {/* Coluna esquerda */}
           <motion.div
@@ -33,7 +33,7 @@ export function TrustBar() {
             transition={{ duration: 0.5 }}
             className="text-left lg:pr-2"
           >
-            <p className="text-accent text-xs font-semibold uppercase tracking-[0.22em] mb-4">
+            <p className="text-accent text-xs type-eyebrow mb-4">
               Confiança
             </p>
             <h2
@@ -82,8 +82,8 @@ export function TrustBar() {
               "
             >
               <Image
-                src="/photo-consulting.png"
-                alt="Profissional em ambiente de escritório, análise consultiva"
+                src="/photo-team.png"
+                alt="Equipe em ambiente de trabalho colaborativo"
                 fill
                 sizes="(max-width: 1024px) 92vw, 38vw"
                 className="object-cover object-center"
@@ -99,14 +99,6 @@ export function TrustBar() {
             </figcaption>
           </motion.figure>
         </div>
-      </div>
-
-      {/* Divisor + respiro antes de “O problema” */}
-      <div className="max-w-6xl mx-auto px-6 pb-14 md:pb-18 lg:pb-20">
-        <div
-          className="h-px w-full bg-gradient-to-r from-transparent via-white/[0.12] to-transparent"
-          aria-hidden
-        />
       </div>
     </section>
   );

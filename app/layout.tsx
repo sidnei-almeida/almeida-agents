@@ -1,10 +1,20 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Manrope, Montserrat } from "next/font/google";
+import { PreDiagnosticoAgent } from "@/components/PreDiagnosticoAgent";
 import "./globals.css";
 
-const geist = Geist({
+const manrope = Manrope({
   subsets: ["latin"],
-  variable: "--font-geist-sans",
+  variable: "--font-manrope",
+  display: "swap",
+  weight: ["400", "500", "600", "700", "800"],
+});
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  variable: "--font-montserrat",
+  display: "swap",
+  weight: ["500", "600", "700", "800"],
 });
 
 const SITE_URL = "https://almeidaagents.com.br";
@@ -12,8 +22,8 @@ const SITE_URL = "https://almeidaagents.com.br";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Almeida & Agents — Automação e Agentes de IA para PMEs",
-    template: "%s | Almeida & Agents",
+    default: "Almeida & Nunes Tech — Automação e Agentes de IA para PMEs",
+    template: "%s | Almeida & Nunes Tech",
   },
   description:
     "Criamos agentes de IA, automações, dashboards e integrações sob medida para PMEs reduzirem trabalho manual e operarem melhor.",
@@ -27,22 +37,38 @@ export const metadata: Metadata = {
     "inteligência artificial para negócios",
     "automação de workflows",
   ],
-  authors: [{ name: "Almeida & Agents" }],
-  creator: "Almeida & Agents",
+  authors: [{ name: "Almeida & Nunes Tech" }],
+  creator: "Almeida & Nunes Tech",
   openGraph: {
     type: "website",
     locale: "pt_BR",
     url: SITE_URL,
-    siteName: "Almeida & Agents",
-    title: "Almeida & Agents — Automação e Agentes de IA para PMEs",
+    siteName: "Almeida & Nunes Tech",
+    title: "Almeida & Nunes Tech — Automação e Agentes de IA para PMEs",
     description:
       "Criamos agentes de IA, automações, dashboards e integrações sob medida para PMEs reduzirem trabalho manual e operarem melhor.",
+    images: [
+      {
+        url: "/logo_horizontal.png",
+        width: 2172,
+        height: 226,
+        alt: "Almeida & Nunes Tech",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Almeida & Agents — Automação e Agentes de IA para PMEs",
+    title: "Almeida & Nunes Tech — Automação e Agentes de IA para PMEs",
     description:
       "Criamos agentes de IA, automações, dashboards e integrações sob medida para PMEs reduzirem trabalho manual e operarem melhor.",
+    images: [
+      {
+        url: "/logomagro.png",
+        width: 1254,
+        height: 1254,
+        alt: "Almeida & Nunes Tech",
+      },
+    ],
   },
   robots: {
     index: true,
@@ -63,7 +89,7 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  name: "Almeida & Agents",
+  name: "Almeida & Nunes Tech",
   description:
     "Estúdio premium de automação de negócios e agentes de IA sob medida para PMEs brasileiras.",
   url: SITE_URL,
@@ -83,7 +109,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className={geist.variable}>
+    <html
+      lang="pt-BR"
+      className={`${manrope.variable} ${montserrat.variable}`}
+    >
       <body className="bg-background text-foreground font-sans antialiased">
         <script
           type="application/ld+json"
@@ -92,6 +121,7 @@ export default function RootLayout({
           }}
         />
         {children}
+        <PreDiagnosticoAgent />
       </body>
     </html>
   );

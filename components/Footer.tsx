@@ -1,78 +1,61 @@
+import Image from "next/image";
+import Link from "next/link";
+
+const footerLinks = [
+  { href: "#solucoes", label: "Soluções" },
+  { href: "#exemplos", label: "Exemplos" },
+  { href: "#como-funciona", label: "Como funciona" },
+  { href: "#faq", label: "FAQ" },
+  { href: "#contato", label: "Contato" },
+  { href: "/privacidade", label: "Privacidade" },
+] as const;
+
+const linkClass =
+  "text-muted/88 hover:text-accent transition-colors duration-200 text-[0.8125rem] sm:text-sm whitespace-nowrap";
+
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/[0.08] bg-background">
-      <div className="max-w-6xl mx-auto px-6 py-16 md:py-20">
-        <div className="flex flex-col md:flex-row items-start justify-between gap-10 md:gap-12">
-          <div className="max-w-xs">
-            <p className="text-foreground font-semibold text-lg mb-3">
-              Almeida <span className="text-accent">&</span> Agents
-            </p>
-            <p className="text-muted text-sm leading-relaxed">
-              Automação e agentes de IA sob medida para pequenas empresas que
-              querem operar melhor e crescer sem travar.
+    <footer className="border-t border-white/[0.07] bg-background">
+      <div className="max-w-6xl mx-auto px-6 py-7 md:py-8">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-x-8 lg:gap-y-0">
+          <div className="min-w-0 lg:max-w-[min(100%,24rem)] xl:max-w-lg">
+            <Link
+              href="/"
+              className="inline-block w-[min(100%,11.25rem)] sm:w-48 md:w-52 lg:w-[13.25rem]"
+            >
+              <Image
+                src="/logo_horizontal.png"
+                alt="Almeida & Nunes Tech"
+                width={2172}
+                height={226}
+                sizes="(max-width: 640px) 200px, (max-width: 1024px) 240px, 280px"
+                className="h-auto w-full object-contain object-left"
+              />
+            </Link>
+            <p className="mt-2.5 max-w-md text-sm leading-relaxed text-foreground/[0.68]">
+              Automação, dados e IA aplicada para pequenas empresas que querem
+              operar com mais clareza.
             </p>
           </div>
 
-          <div className="grid grid-cols-3 gap-6 sm:gap-10 text-sm w-full md:w-auto">
-            <div>
-              <p className="text-foreground font-medium mb-4">Serviços</p>
-              <ul className="flex flex-col text-muted">
-                {["Agentes de IA", "Automações", "Dashboards", "Integrações"].map(
-                  (item) => (
-                    <li key={item}>
-                      <a
-                        href="#servicos"
-                        className="block py-1.5 hover:text-foreground transition-colors"
-                      >
-                        {item}
-                      </a>
-                    </li>
-                  )
-                )}
-              </ul>
-            </div>
-
-            <div>
-              <p className="text-foreground font-medium mb-4">Empresa</p>
-              <ul className="flex flex-col text-muted">
-                {[
-                  { href: "#como-funciona", label: "Como funciona" },
-                  { href: "#faq", label: "FAQ" },
-                  { href: "#contato", label: "Contato" },
-                ].map((item) => (
-                  <li key={item.href}>
-                    <a
-                      href={item.href}
-                      className="block py-1.5 hover:text-foreground transition-colors"
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <p className="text-foreground font-medium mb-4">Legal</p>
-              <ul className="flex flex-col text-muted">
-                <li>
-                  <a
-                    href="/privacidade"
-                    className="block py-1.5 hover:text-foreground transition-colors"
-                  >
-                    Privacidade
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
+          <nav
+            aria-label="Rodapé"
+            className="flex flex-wrap items-start justify-start gap-x-4 gap-y-2 sm:gap-x-5 lg:flex-nowrap lg:items-center lg:justify-end lg:gap-x-4 xl:gap-x-5 lg:shrink-0 lg:pb-px"
+          >
+            {footerLinks.map((item) => (
+              <a key={item.href} href={item.href} className={linkClass}>
+                {item.label}
+              </a>
+            ))}
+          </nav>
         </div>
 
-        <div className="mt-10 sm:mt-12 pt-8 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted">
-          <p>© {year} Almeida & Agents. Todos os direitos reservados.</p>
-          <p>Feito com cuidado no Brasil 🇧🇷</p>
+        <div className="mt-5 border-t border-white/[0.06] pt-4 md:mt-5 md:pt-4">
+          <p className="text-[11px] sm:text-xs text-muted/68 tracking-wide">
+            © {year} Almeida &amp; Nunes Tech. Todos os direitos reservados.
+          </p>
         </div>
       </div>
     </footer>

@@ -46,7 +46,7 @@ export function HowWeWork() {
               transition={{ duration: 0.6 }}
               className="mb-10"
             >
-              <p className="text-accent text-sm font-medium uppercase tracking-widest mb-4">
+              <p className="text-accent text-sm type-eyebrow mb-4">
                 Como trabalhamos
               </p>
               <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">

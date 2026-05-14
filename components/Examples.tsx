@@ -47,7 +47,7 @@ export function Examples() {
           transition={{ duration: 0.6 }}
           className="mb-12"
         >
-          <p className="text-accent text-sm font-medium uppercase tracking-widest mb-4">
+          <p className="text-accent text-sm type-eyebrow mb-4">
             Na prática
           </p>
           <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4 max-w-xl leading-tight">

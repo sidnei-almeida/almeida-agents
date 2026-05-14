@@ -537,7 +537,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2 bg-surface/80 border border-white/[0.08] text-muted text-xs font-medium px-4 py-2 rounded-full mb-8 backdrop-blur-sm"
+          className="type-eyebrow inline-flex items-center gap-2 bg-surface/80 border border-white/[0.08] text-muted text-xs px-4 py-2 rounded-full mb-8 backdrop-blur-sm"
         >
           <span className="w-1.5 h-1.5 rounded-full bg-accent hero-pulse" />
           Automação e IA sob medida para pequenas empresas
@@ -547,7 +547,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.1 }}
-          className="text-[2rem] sm:text-5xl lg:text-[3.14rem] font-bold text-foreground leading-[1.14] sm:leading-[1.15] lg:leading-[1.17] tracking-tight mb-7 sm:mb-8 drop-shadow-[0_2px_24px_rgba(0,0,0,0.5)]"
+          className="text-[2rem] sm:text-5xl lg:text-[3.14rem] font-extrabold text-foreground leading-[1.1] sm:leading-[1.11] lg:leading-[1.12] tracking-[-0.03em] sm:tracking-[-0.035em] mb-7 sm:mb-8 drop-shadow-[0_2px_24px_rgba(0,0,0,0.5)]"
         >
           Automatize tarefas manuais e tenha mais{" "}
           <span className="relative inline-block">
@@ -584,7 +584,7 @@ export function Hero() {
         >
           <a
             href="#contato"
-            className="group flex items-center justify-center gap-2 w-full sm:w-auto bg-accent text-surface font-semibold px-7 py-3 rounded-[12px] hover:bg-accent-soft shadow-[0_4px_22px_rgba(201,162,76,0.38),inset_0_1px_0_rgba(255,255,255,0.14)] hover:shadow-[0_4px_30px_rgba(201,162,76,0.52)] transition-all duration-200 text-base"
+            className="group flex items-center justify-center gap-2 w-full sm:w-auto bg-accent text-surface font-bold px-7 py-3 rounded-[12px] hover:bg-accent-soft shadow-[0_4px_22px_rgba(201,162,76,0.38),inset_0_1px_0_rgba(255,255,255,0.14)] hover:shadow-[0_4px_30px_rgba(201,162,76,0.52)] transition-all duration-200 text-base"
           >
             Avaliar automação gratuita
             <ArrowRight

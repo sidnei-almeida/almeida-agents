@@ -109,7 +109,7 @@ export function FAQ() {
           transition={{ duration: 0.6 }}
           className="text-center mb-12"
         >
-          <p className="text-accent text-sm font-medium uppercase tracking-widest mb-4">
+          <p className="text-accent text-sm type-eyebrow mb-4">
             Dúvidas frequentes
           </p>
           <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">

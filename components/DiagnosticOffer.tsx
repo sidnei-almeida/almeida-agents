@@ -31,7 +31,7 @@ export function DiagnosticOffer() {
                 <div className="w-9 h-9 rounded-lg bg-accent/10 flex items-center justify-center shrink-0">
                   <Compass size={18} className="text-accent" />
                 </div>
-                <p className="text-accent text-xs font-medium uppercase tracking-widest">
+                <p className="text-accent text-xs type-eyebrow">
                   Oferta inicial
                 </p>
               </div>

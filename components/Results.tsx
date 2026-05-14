@@ -16,7 +16,7 @@ export function Results() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-accent text-sm font-medium uppercase tracking-widest mb-8"
+          className="text-accent text-sm type-eyebrow mb-8"
         >
           Resultados
         </motion.p>
@@ -64,7 +64,7 @@ export function Results() {
           transition={{ duration: 0.6, delay: 0.35 }}
           className="mt-14 bg-surface border border-white/[0.07] rounded-2xl p-6 sm:p-8 text-left shadow-[0_2px_20px_rgba(0,0,0,0.22)]"
         >
-          <p className="text-xs font-semibold uppercase tracking-widest text-accent mb-7">
+          <p className="text-xs type-eyebrow text-accent mb-7">
             Benchmarks de automação
           </p>
 

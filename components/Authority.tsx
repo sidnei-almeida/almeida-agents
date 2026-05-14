@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { BrainCircuit, Database, Workflow } from "lucide-react";
 
@@ -34,14 +35,24 @@ export function Authority() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <p className="text-accent text-sm font-medium uppercase tracking-widest mb-4">
-              Base técnica
-            </p>
+            <div className="flex items-center gap-3 mb-4">
+              <Image
+                src="/logomagro.png"
+                alt=""
+                width={1254}
+                height={1254}
+                className="h-9 w-9 object-contain shrink-0 opacity-90"
+                aria-hidden
+              />
+              <p className="text-accent text-sm type-eyebrow mb-0">
+                Base técnica
+              </p>
+            </div>
             <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-5 leading-tight">
               IA aplicada com visão prática de negócio
             </h2>
             <p className="text-muted leading-relaxed mb-6">
-              A Almeida & Agents reúne profissionais com experiência em projetos
+              A Almeida & Nunes Tech reúne profissionais com experiência em projetos
               de machine learning, visão computacional, dashboards, APIs,
               automações e sistemas aplicados a problemas reais de operação.
             </p>

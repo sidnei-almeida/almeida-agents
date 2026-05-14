@@ -1,8 +1,13 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import { Send, CheckCircle2, AlertCircle } from "lucide-react";
 import { submitContact, type ContactFormState } from "@/app/actions/contact";
+import {
+  PREDIAG_PREFILL_EVENT,
+  PREDIAG_STORAGE_KEY,
+  type PreDiagnosticoPrefill,
+} from "@/lib/pre-diagnostico-storage";
 
 const initialState: ContactFormState = { status: "idle" };
 
@@ -16,6 +21,46 @@ export function ContactForm() {
     submitContact,
     initialState
   );
+  const processRef = useRef<HTMLTextAreaElement>(null);
+  const toolsRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    function apply(d: PreDiagnosticoPrefill) {
+      if (processRef.current && d.process) {
+        processRef.current.value = d.process;
+        processRef.current.focus();
+      }
+      if (toolsRef.current && d.tools) {
+        toolsRef.current.value = d.tools;
+      }
+      try {
+        sessionStorage.removeItem(PREDIAG_STORAGE_KEY);
+      } catch {
+        /* ignore */
+      }
+    }
+
+    function onPrefill(ev: Event) {
+      const e = ev as CustomEvent<PreDiagnosticoPrefill>;
+      if (e.detail?.process) apply(e.detail);
+    }
+
+    window.addEventListener(PREDIAG_PREFILL_EVENT, onPrefill);
+
+    try {
+      const raw = sessionStorage.getItem(PREDIAG_STORAGE_KEY);
+      if (raw) {
+        const d = JSON.parse(raw) as PreDiagnosticoPrefill;
+        if (d?.process) apply(d);
+        sessionStorage.removeItem(PREDIAG_STORAGE_KEY);
+      }
+    } catch {
+      /* ignore */
+    }
+
+    return () =>
+      window.removeEventListener(PREDIAG_PREFILL_EVENT, onPrefill);
+  }, []);
 
   if (state.status === "success") {
     return (
@@ -82,6 +127,7 @@ export function ContactForm() {
         <textarea
           id="process"
           name="process"
+          ref={processRef}
           required
           rows={4}
           placeholder="Ex.: toda sexta preciso juntar dados de vendas de várias planilhas e mandar um resumo para o gestor."
@@ -97,6 +143,7 @@ export function ContactForm() {
         <input
           id="tools"
           name="tools"
+          ref={toolsRef}
           type="text"
           placeholder="Ex.: Excel, Google Sheets, WhatsApp, sistema interno..."
           className={inputClass}
@@ -116,7 +163,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={pending}
-        className="group w-full flex items-center justify-center gap-2 bg-accent text-surface font-semibold px-6 py-3.5 rounded-[12px] hover:bg-accent-soft shadow-[0_2px_12px_rgba(201,162,76,0.18),inset_0_1px_0_rgba(255,255,255,0.10)] hover:shadow-[0_2px_18px_rgba(201,162,76,0.28)] transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed disabled:shadow-none"
+        className="group w-full flex items-center justify-center gap-2 bg-accent text-surface font-bold px-6 py-3.5 rounded-[12px] hover:bg-accent-soft shadow-[0_2px_12px_rgba(201,162,76,0.18),inset_0_1px_0_rgba(255,255,255,0.10)] hover:shadow-[0_2px_18px_rgba(201,162,76,0.28)] transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed disabled:shadow-none"
       >
         {pending ? (
           "Enviando..."

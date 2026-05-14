@@ -1,10 +1,10 @@
-# Almeida & Agents — Website Development Brief
+# Almeida & Nunes Tech — Website Development Brief
 
 ## Project Overview
 
-Build the official landing page for **Almeida & Agents**, a premium business automation and AI agents studio.
+Build the official landing page for **Almeida & Nunes Tech**, a premium business automation and AI agents studio.
 
-The website should present the company clearly and quickly: the visitor must understand what Almeida & Agents does within the first few seconds.
+The website should present the company clearly and quickly: the visitor must understand what Almeida & Nunes Tech does within the first few seconds.
 
 The company offers:
 
@@ -20,7 +20,7 @@ The goal of the website is conversion: get potential clients to click the main C
 
 ## Brand Positioning
 
-**Almeida & Agents** helps businesses automate repetitive tasks, organize operational data, and create custom AI agents that work with their real processes.
+**Almeida & Nunes Tech** helps businesses automate repetitive tasks, organize operational data, and create custom AI agents that work with their real processes.
 
 The brand should feel:
 
@@ -194,7 +194,7 @@ Atualmente o repositório contém apenas este brief (`data.md`), `README.md` e `
 
 Planejar páginas alinhadas a intenções, por exemplo:
 
-- Marca (`Almeida & Agents`)
+- Marca (`Almeida & Nunes Tech`)
 - Serviços: automação para PMEs, integração ferramentas, dashboards empresariais, agentes de IA sob medida *(ajustar à linguagem real do cliente brasileiro)*
 - Informacional (blog/guides): apenas se houver **cadência real** (“como automatizar planilhas e aprovações”, “ERP + CRM integrados”) — páginas esquecidas prejudicam percepção e crawl budget.
 

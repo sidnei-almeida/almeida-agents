@@ -1,0 +1,575 @@
+"use client";
+
+import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { AnimatePresence, motion } from "framer-motion";
+import { Sparkles, X, Loader2, Send, RotateCcw } from "lucide-react";
+import {
+  PREDIAG_PREFILL_EVENT,
+  PREDIAG_STORAGE_KEY,
+  type PreDiagnosticoPrefill,
+} from "@/lib/pre-diagnostico-storage";
+import type { ChatDiagnosis } from "@/lib/pre-diagnostico-types";
+
+type ChatMsg = { id: string; role: "user" | "assistant"; content: string };
+
+const MIN_ASSISTANT_MS = 980;
+const GREETING_FOLLOW =
+  "Sou a assistente de pré-diagnóstico da Almeida & Nunes Tech. Estou aqui para entender, em poucas trocas de mensagem, se faz sentido pensar em automação, dados ou IA para o que você faz hoje na mão.\n\nPara começar: qual tarefa manual ou repetitiva mais consome tempo (ou gera erro) na sua rotina? Pode ser em uma ou duas frases.";
+
+function genId(): string {
+  if (typeof crypto !== "undefined" && crypto.randomUUID)
+    return crypto.randomUUID();
+  return `m-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
+}
+
+function potencialLabel(p: ChatDiagnosis["potencial"]): string {
+  if (p === "baixo") return "Baixo";
+  if (p === "medio") return "Médio";
+  return "Alto";
+}
+
+function buildProcessFromChat(
+  messages: ChatMsg[],
+  d: ChatDiagnosis
+): string {
+  const userBlocks = messages
+    .filter((m) => m.role === "user")
+    .map((m, i) => `**Mensagem ${i + 1}:**\n${m.content}`)
+    .join("\n\n");
+  const lines = [
+    "## Pré-diagnóstico de automação (IA — análise inicial, não vinculante)",
+    "",
+    "Conversa registrada pelo assistente no site. A validação técnica final depende de processo, ferramentas, dados e permissões reais.",
+    "",
+    "### Transcrição resumida (visitante)",
+    userBlocks || "_(sem mensagens do visitante)_",
+    "",
+    "### Leitura sugerida (pré-diagnóstico)",
+    `**Potencial de automação (estimativa):** ${potencialLabel(d.potencial)}`,
+    `**Tipo de solução indicada:** ${d.tipo_solucao}`,
+    "",
+    `**Por que pode fazer sentido:** ${d.por_que_faz_sentido}`,
+    "",
+    "**Pontos que precisam ser validados:**",
+    ...d.pontos_validar.map((x) => `- ${x}`),
+    "",
+    `**Próximo passo sugerido:** ${d.proximo_passo}`,
+  ];
+  return lines.join("\n");
+}
+
+function sleep(ms: number) {
+  return new Promise<void>((r) => setTimeout(r, ms));
+}
+
+function TypingIndicator() {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 6 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: 4 }}
+      transition={{ duration: 0.22 }}
+      className="mr-8 flex max-w-[92%] flex-col gap-2"
+      aria-live="polite"
+      aria-label="Assistente está respondendo"
+    >
+      <div className="rounded-2xl rounded-bl-md border border-white/[0.07] bg-surface-soft/90 px-3.5 py-3">
+        <p className="text-[11px] font-medium tracking-wide text-muted/55 mb-2">
+          Lendo o que você enviou…
+        </p>
+        <div className="flex items-center gap-1">
+          {[0, 1, 2].map((i) => (
+            <motion.span
+              key={i}
+              className="h-1.5 w-1.5 rounded-full bg-accent/55"
+              animate={{ opacity: [0.25, 1, 0.25], scale: [0.92, 1, 0.92] }}
+              transition={{
+                duration: 1.05,
+                repeat: Infinity,
+                delay: i * 0.16,
+                ease: "easeInOut",
+              }}
+            />
+          ))}
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
+const textareaClass =
+  "min-h-[2.75rem] max-h-28 w-full resize-none rounded-xl border border-white/[0.10] bg-surface-soft/90 px-3 py-2.5 text-sm text-foreground placeholder:text-muted/40 focus:outline-none focus:border-accent/35 focus:bg-background/40 transition-colors";
+
+export function PreDiagnosticoAgent() {
+  const panelId = useId();
+  const [mounted, setMounted] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [messages, setMessages] = useState<ChatMsg[]>([]);
+  const [draft, setDraft] = useState("");
+  const [awaiting, setAwaiting] = useState(false);
+  const [diagnosis, setDiagnosis] = useState<ChatDiagnosis | null>(null);
+  const [errorBanner, setErrorBanner] = useState<string | null>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const prevOpen = useRef(false);
+  const greetingTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
+
+  const scrollToBottom = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    requestAnimationFrame(() => {
+      el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
+    });
+  }, []);
+
+  useEffect(() => setMounted(true), []);
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages, awaiting, diagnosis, scrollToBottom]);
+
+  const clearGreetingTimers = () => {
+    greetingTimers.current.forEach(clearTimeout);
+    greetingTimers.current = [];
+  };
+
+  const playOpeningGreeting = useCallback(() => {
+    clearGreetingTimers();
+    setMessages([]);
+    const t1 = setTimeout(() => {
+      setMessages([{ id: genId(), role: "assistant", content: "Olá!" }]);
+    }, 100);
+    const t2 = setTimeout(() => {
+      setMessages((prev) => [
+        ...prev,
+        { id: genId(), role: "assistant", content: GREETING_FOLLOW },
+      ]);
+    }, 480);
+    greetingTimers.current.push(t1, t2);
+  }, []);
+
+  useEffect(() => {
+    if (open && !prevOpen.current) {
+      setDiagnosis(null);
+      setErrorBanner(null);
+      setDraft("");
+      playOpeningGreeting();
+    }
+    if (!open) clearGreetingTimers();
+    prevOpen.current = open;
+  }, [open, playOpeningGreeting]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  const resetConversation = useCallback(() => {
+    setDiagnosis(null);
+    setErrorBanner(null);
+    setDraft("");
+    setAwaiting(false);
+    playOpeningGreeting();
+  }, [playOpeningGreeting]);
+
+  const close = useCallback(() => {
+    setOpen(false);
+    setTimeout(() => {
+      clearGreetingTimers();
+      setMessages([]);
+      setDiagnosis(null);
+      setDraft("");
+      setAwaiting(false);
+      setErrorBanner(null);
+    }, 280);
+  }, []);
+
+  const sendChat = async () => {
+    const text = draft.trim();
+    if (!text || awaiting || diagnosis) return;
+    if (text.length > 3500) {
+      setErrorBanner("Mensagem longa demais. Resuma em partes menores.");
+      return;
+    }
+    setErrorBanner(null);
+    const userMsg: ChatMsg = { id: genId(), role: "user", content: text };
+    setDraft("");
+    setMessages((prev) => [...prev, userMsg]);
+
+    const apiPayload = [...messages, userMsg].map(({ role, content }) => ({
+      role,
+      content,
+    }));
+
+    setAwaiting(true);
+    try {
+      const [res] = await Promise.all([
+        fetch("/api/pre-diagnostico/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ messages: apiPayload }),
+        }),
+        sleep(MIN_ASSISTANT_MS),
+      ]);
+
+      const data = (await res.json()) as {
+        reply?: string;
+        ready?: boolean;
+        diagnosis?: ChatDiagnosis | null;
+        error?: string;
+      };
+
+      const replyText =
+        typeof data.reply === "string" ? data.reply.trim() : "";
+      if (!res.ok || !replyText) {
+        const err =
+          data.error ||
+          "Não consegui processar agora. Pode tentar de novo em instantes?";
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: genId(),
+            role: "assistant",
+            content: err,
+          },
+        ]);
+        return;
+      }
+
+      setMessages((prev) => [
+        ...prev,
+        { id: genId(), role: "assistant", content: replyText },
+      ]);
+
+      if (data.ready && data.diagnosis) {
+        setDiagnosis(data.diagnosis);
+      }
+    } catch {
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: genId(),
+          role: "assistant",
+          content:
+            "Parece que houve um problema de conexão. Verifique a internet e envie de novo.",
+        },
+      ]);
+    } finally {
+      setAwaiting(false);
+    }
+  };
+
+  const sendToForm = () => {
+    if (!diagnosis) return;
+    const process = buildProcessFromChat(messages, diagnosis);
+    const tools = (diagnosis.ferramentas_resumo ?? "").slice(0, 800);
+    const payload: PreDiagnosticoPrefill = { process, tools };
+    try {
+      sessionStorage.setItem(PREDIAG_STORAGE_KEY, JSON.stringify(payload));
+    } catch {
+      /* ignore */
+    }
+    window.dispatchEvent(
+      new CustomEvent(PREDIAG_PREFILL_EVENT, { detail: payload })
+    );
+    close();
+    const el = document.getElementById("contato");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    else window.location.assign("/#contato");
+  };
+
+  const potencialTone =
+    diagnosis?.potencial === "alto"
+      ? "text-accent border-accent/35 bg-accent/[0.08]"
+      : diagnosis?.potencial === "medio"
+        ? "text-accent-soft border-accent/25 bg-accent/[0.06]"
+        : "text-muted border-white/[0.12] bg-surface-soft";
+
+  const canSend =
+    draft.trim().length > 0 && !awaiting && !diagnosis && draft.length <= 3500;
+
+  const ui = (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className={`
+          group fixed bottom-5 right-5 z-[60]
+          flex w-[min(calc(100vw-2rem),17.75rem)] min-h-[4.75rem] max-h-[5.5rem] items-center gap-3
+          rounded-xl border border-white/[0.07]
+          bg-[#0e0e0e]/90 backdrop-blur-sm
+          px-3.5 py-2.5 text-left
+          shadow-[0_2px_16px_rgba(0,0,0,0.28)]
+          transition-[border-color,box-shadow,background-color] duration-200 ease-out
+          hover:border-accent/22 hover:bg-[#111]/92
+          hover:shadow-[0_6px_22px_rgba(0,0,0,0.38)]
+          focus:outline-none focus-visible:ring-1 focus-visible:ring-accent/25
+          focus-visible:ring-offset-2 focus-visible:ring-offset-background
+        `}
+        aria-expanded={open}
+        aria-controls={panelId}
+      >
+        <span
+          className="
+            flex h-10 w-10 shrink-0 items-center justify-center rounded-lg
+            border border-accent/15 bg-accent/[0.04]
+            transition-[border-color,background-color] duration-200
+            group-hover:border-accent/25 group-hover:bg-accent/[0.07]
+          "
+          aria-hidden
+        >
+          <Sparkles
+            className="h-[18px] w-[18px] text-accent/85 group-hover:text-accent transition-colors duration-200"
+            strokeWidth={1.65}
+          />
+        </span>
+        <span className="flex min-w-0 flex-1 flex-col justify-center gap-0.5">
+          <span className="text-[13px] font-semibold leading-tight tracking-tight text-foreground sm:text-sm">
+            Fazer pré-diagnóstico
+          </span>
+          <span className="text-[11px] font-medium leading-snug text-muted/72 sm:text-[12px] sm:leading-snug">
+            com IA
+          </span>
+        </span>
+      </button>
+
+      <AnimatePresence>
+        {open && (
+          <>
+            <motion.button
+              type="button"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="fixed inset-0 z-[65] bg-black/55 backdrop-blur-[2px]"
+              aria-label="Fechar fundo"
+              onClick={close}
+            />
+            <motion.div
+              id={panelId}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby={`${panelId}-title`}
+              initial={{ opacity: 0, y: 14, scale: 0.985 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 10, scale: 0.985 }}
+              transition={{ type: "spring", stiffness: 420, damping: 34 }}
+              className={`
+                fixed z-[70] flex flex-col overflow-hidden
+                inset-3 sm:inset-auto sm:bottom-5 sm:right-5 sm:top-auto sm:left-auto
+                sm:h-[min(580px,calc(100vh-2.5rem))] sm:w-[min(100vw-2rem,26rem)]
+                rounded-2xl border border-white/[0.10] bg-background
+                shadow-[0_20px_50px_-14px_rgba(0,0,0,0.62)]
+              `}
+            >
+              <header className="flex shrink-0 items-center justify-between gap-3 border-b border-white/[0.06] px-4 py-3">
+                <div className="min-w-0">
+                  <p className="type-eyebrow text-accent text-[10px] mb-1">
+                    Almeida &amp; Nunes Tech
+                  </p>
+                  <h2
+                    id={`${panelId}-title`}
+                    className="truncate text-[0.95rem] font-bold text-foreground tracking-tight"
+                  >
+                    Pré-diagnóstico de automação
+                  </h2>
+                </div>
+                <div className="flex shrink-0 items-center gap-1">
+                  {messages.length > 0 && !diagnosis && (
+                    <button
+                      type="button"
+                      onClick={resetConversation}
+                      className="flex items-center gap-1 rounded-lg px-2 py-1.5 text-[11px] font-medium text-muted hover:bg-white/[0.06] hover:text-foreground transition-colors"
+                      title="Recomeçar conversa"
+                    >
+                      <RotateCcw size={13} />
+                      <span className="hidden sm:inline">Recomeçar</span>
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={close}
+                    className="rounded-lg p-1.5 text-muted hover:text-foreground hover:bg-white/[0.06] transition-colors"
+                    aria-label="Fechar"
+                  >
+                    <X size={18} />
+                  </button>
+                </div>
+              </header>
+
+              <div
+                ref={scrollRef}
+                className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3.5 py-3 space-y-3"
+              >
+                {errorBanner && (
+                  <p
+                    role="alert"
+                    className="rounded-lg border border-red-500/20 bg-red-500/10 px-3 py-2 text-xs text-red-300/95"
+                  >
+                    {errorBanner}
+                  </p>
+                )}
+
+                <AnimatePresence initial={false}>
+                  {messages.map((m) => (
+                    <motion.div
+                      key={m.id}
+                      layout
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                      className={
+                        m.role === "user"
+                          ? "ml-7 flex justify-end"
+                          : "mr-5 flex justify-start"
+                      }
+                    >
+                      <div
+                        className={
+                          m.role === "user"
+                            ? "max-w-[92%] rounded-2xl rounded-br-md border border-accent/22 bg-accent/[0.09] px-3.5 py-2.5 text-sm leading-relaxed text-foreground"
+                            : "max-w-[92%] rounded-2xl rounded-bl-md border border-white/[0.08] bg-surface-soft/85 px-3.5 py-2.5 text-sm leading-relaxed text-muted/90"
+                        }
+                      >
+                        <p className="whitespace-pre-wrap break-words">{m.content}</p>
+                      </div>
+                    </motion.div>
+                  ))}
+                </AnimatePresence>
+
+                <AnimatePresence>
+                  {awaiting && <TypingIndicator key="typing" />}
+                </AnimatePresence>
+
+                {diagnosis && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.28 }}
+                    className="space-y-3 rounded-xl border border-accent/15 bg-surface-soft/40 p-3.5"
+                  >
+                    <p className="text-[10px] font-semibold uppercase tracking-wider text-accent/80">
+                      Leitura inicial
+                    </p>
+                    <div
+                      className={`inline-flex rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${potencialTone}`}
+                    >
+                      Potencial estimado: {potencialLabel(diagnosis.potencial)}
+                    </div>
+                    <div>
+                      <p className="text-[10px] uppercase tracking-wider text-muted/50 mb-0.5">
+                        Tipo de solução indicada
+                      </p>
+                      <p className="text-sm font-medium text-foreground leading-snug">
+                        {diagnosis.tipo_solucao}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-[10px] uppercase tracking-wider text-muted/50 mb-0.5">
+                        Por que pode fazer sentido
+                      </p>
+                      <p className="text-sm leading-relaxed text-muted/88">
+                        {diagnosis.por_que_faz_sentido}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-[10px] uppercase tracking-wider text-muted/50 mb-1">
+                        Validar depois
+                      </p>
+                      <ul className="list-disc space-y-1 pl-4 text-[13px] text-muted/85">
+                        {diagnosis.pontos_validar.map((p) => (
+                          <li key={p}>{p}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="rounded-lg border border-white/[0.06] bg-background/40 px-3 py-2">
+                      <p className="text-[10px] uppercase tracking-wider text-muted/50 mb-0.5">
+                        Próximo passo sugerido
+                      </p>
+                      <p className="text-sm text-foreground/90 leading-relaxed">
+                        {diagnosis.proximo_passo}
+                      </p>
+                    </div>
+                    <p className="text-[11px] leading-relaxed text-muted/58 border-t border-white/[0.06] pt-2.5">
+                      Esta leitura é preliminar e não substitui avaliação técnica com
+                      acesso a sistemas e dados reais.
+                    </p>
+                  </motion.div>
+                )}
+              </div>
+
+              {!diagnosis ? (
+                <div className="shrink-0 border-t border-white/[0.06] bg-background/95 p-3">
+                  <div className="flex items-end gap-2">
+                    <textarea
+                      rows={2}
+                      className={textareaClass}
+                      placeholder="Escreva sua mensagem…"
+                      value={draft}
+                      disabled={awaiting}
+                      onChange={(e) => setDraft(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" && !e.shiftKey) {
+                          e.preventDefault();
+                          void sendChat();
+                        }
+                      }}
+                      aria-label="Mensagem para o assistente"
+                    />
+                    <button
+                      type="button"
+                      disabled={!canSend}
+                      onClick={() => void sendChat()}
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent text-surface shadow-[0_1px_10px_rgba(201,162,76,0.2)] transition-all duration-200 hover:bg-accent-soft disabled:opacity-35 disabled:shadow-none"
+                      aria-label="Enviar mensagem"
+                    >
+                      {awaiting ? (
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                      ) : (
+                        <Send className="h-4 w-4" strokeWidth={2.2} />
+                      )}
+                    </button>
+                  </div>
+                  <p className="mt-2 text-center text-[10px] text-muted/45">
+                    Enter envia · Shift+Enter nova linha
+                  </p>
+                </div>
+              ) : (
+                <motion.div
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="shrink-0 border-t border-white/[0.07] bg-background/95 px-3 py-3 space-y-2"
+                >
+                  <button
+                    type="button"
+                    onClick={sendToForm}
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent py-3 text-sm font-bold text-surface shadow-[0_2px_14px_rgba(201,162,76,0.18)] transition-all duration-200 hover:bg-accent-soft hover:shadow-[0_4px_18px_rgba(201,162,76,0.22)] active:scale-[0.99]"
+                  >
+                    Enviar diagnóstico para análise
+                    <Send className="h-4 w-4" strokeWidth={2.2} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={resetConversation}
+                    className="w-full rounded-xl border border-white/[0.08] py-2.5 text-xs font-medium text-muted/90 transition-colors hover:border-white/[0.14] hover:bg-white/[0.04] hover:text-foreground"
+                  >
+                    Nova conversa
+                  </button>
+                </motion.div>
+              )}
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+    </>
+  );
+
+  if (!mounted) return null;
+  return createPortal(ui, document.body);
+}

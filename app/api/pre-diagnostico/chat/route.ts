@@ -1,0 +1,186 @@
+import { NextResponse } from "next/server";
+import { PRE_DIAGNOSTICO_CHAT_SYSTEM } from "@/lib/pre-diagnostico-chat-prompt";
+import type { ChatDiagnosis } from "@/lib/pre-diagnostico-types";
+
+export const runtime = "nodejs";
+
+const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
+
+type ChatMessage = { role: "user" | "assistant"; content: string };
+
+const MAX_MSG = 4000;
+const MAX_TURNS = 28;
+
+function clamp(s: string, max: number): string {
+  const t = s.trim();
+  return t.length <= max ? t : t.slice(0, max);
+}
+
+function validateMessages(body: unknown): ChatMessage[] | null {
+  if (!body || typeof body !== "object") return null;
+  const raw = (body as { messages?: unknown }).messages;
+  if (!Array.isArray(raw) || raw.length === 0) return null;
+  if (raw.length > MAX_TURNS) return null;
+  const out: ChatMessage[] = [];
+  for (const m of raw) {
+    if (!m || typeof m !== "object") return null;
+    const role = (m as { role?: string }).role;
+    const content = (m as { content?: string }).content;
+    if (role !== "user" && role !== "assistant") return null;
+    if (typeof content !== "string" || !content.trim()) return null;
+    out.push({ role, content: clamp(content, MAX_MSG) });
+  }
+  if (out[out.length - 1]?.role !== "user") return null;
+  return out;
+}
+
+function extractJsonObject(raw: string): string | null {
+  const t = raw.trim();
+  const fence = /^```(?:json)?\s*([\s\S]*?)```$/m.exec(t);
+  if (fence) return fence[1].trim();
+  const i = t.indexOf("{");
+  const j = t.lastIndexOf("}");
+  if (i >= 0 && j > i) return t.slice(i, j + 1);
+  return null;
+}
+
+function parseChatPayload(raw: string): {
+  reply: string;
+  ready: boolean;
+  diagnosis: ChatDiagnosis | null;
+} | null {
+  const jsonStr = extractJsonObject(raw);
+  if (!jsonStr) return null;
+  try {
+    const o = JSON.parse(jsonStr) as Record<string, unknown>;
+    if (typeof o.reply !== "string" || !o.reply.trim()) return null;
+    if (typeof o.ready !== "boolean") return null;
+    const reply = o.reply.trim();
+    const ready = o.ready;
+    if (!ready) {
+      if (o.diagnosis != null) return null;
+      return { reply, ready: false, diagnosis: null };
+    }
+    const d = o.diagnosis;
+    if (!d || typeof d !== "object") return null;
+    const rec = d as Record<string, unknown>;
+    const pot = rec.potencial;
+    if (pot !== "baixo" && pot !== "medio" && pot !== "alto") return null;
+    if (typeof rec.tipo_solucao !== "string" || !rec.tipo_solucao.trim())
+      return null;
+    if (typeof rec.por_que_faz_sentido !== "string") return null;
+    if (!Array.isArray(rec.pontos_validar)) return null;
+    const pts = rec.pontos_validar.filter((x) => typeof x === "string") as string[];
+    if (pts.length < 2) return null;
+    if (typeof rec.proximo_passo !== "string") return null;
+    const ferr =
+      typeof rec.ferramentas_resumo === "string"
+        ? rec.ferramentas_resumo.trim()
+        : "";
+    return {
+      reply,
+      ready: true,
+      diagnosis: {
+        potencial: pot,
+        tipo_solucao: rec.tipo_solucao.trim(),
+        por_que_faz_sentido: rec.por_que_faz_sentido.trim(),
+        pontos_validar: pts.map((s) => s.trim()).filter(Boolean),
+        proximo_passo: rec.proximo_passo.trim(),
+        ferramentas_resumo: ferr,
+      },
+    };
+  } catch {
+    return null;
+  }
+}
+
+export async function POST(req: Request) {
+  const apiKey =
+    process.env.GROQ?.trim() || process.env.GROQ_API_KEY?.trim();
+  if (!apiKey) {
+    return NextResponse.json(
+      {
+        error:
+          "Serviço de pré-diagnóstico indisponível. Configure a chave no servidor.",
+      },
+      { status: 503 }
+    );
+  }
+
+  let body: unknown;
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "JSON inválido." }, { status: 400 });
+  }
+
+  const messages = validateMessages(body);
+  if (!messages) {
+    return NextResponse.json(
+      { error: "Mensagens inválidas ou incompletas." },
+      { status: 400 }
+    );
+  }
+
+  const apiMessages: { role: string; content: string }[] = [
+    { role: "system", content: PRE_DIAGNOSTICO_CHAT_SYSTEM },
+    ...messages.map((m) => ({ role: m.role, content: m.content })),
+  ];
+
+  try {
+    const res = await fetch(GROQ_URL, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model: "llama-3.3-70b-versatile",
+        temperature: 0.38,
+        max_tokens: 1400,
+        response_format: { type: "json_object" },
+        messages: apiMessages,
+      }),
+    });
+
+    if (!res.ok) {
+      const errText = await res.text().catch(() => "");
+      console.error("Groq chat error:", res.status, errText.slice(0, 400));
+      return NextResponse.json(
+        {
+          error:
+            "Não foi possível obter resposta agora. Tente novamente em instantes.",
+        },
+        { status: 502 }
+      );
+    }
+
+    const data = (await res.json()) as {
+      choices?: Array<{ message?: { content?: string } }>;
+    };
+    const content = data.choices?.[0]?.message?.content?.trim();
+    if (!content) {
+      return NextResponse.json(
+        { error: "Resposta vazia do modelo." },
+        { status: 502 }
+      );
+    }
+
+    const parsed = parseChatPayload(content);
+    if (!parsed) {
+      console.error("Groq chat parse failed:", content.slice(0, 500));
+      return NextResponse.json(
+        { error: "Não foi possível interpretar a resposta. Envie novamente." },
+        { status: 502 }
+      );
+    }
+
+    return NextResponse.json(parsed);
+  } catch (e) {
+    console.error("pre-diagnostico chat:", e);
+    return NextResponse.json(
+      { error: "Erro ao contatar o serviço." },
+      { status: 500 }
+    );
+  }
+}

@@ -42,13 +42,16 @@ export async function submitContact(
   const endpoint = resolveFormspreeEndpoint();
 
   try {
+    const isPrediag = task.includes("## Pré-diagnóstico de automação");
     const body = {
       name,
       email,
       company: company || "—",
       tools: tools || "—",
       processo: task,
-      _subject: `Novo diagnóstico — ${name}`,
+      _subject: isPrediag
+        ? `Pré-diagnóstico (site) — ${name}`
+        : `Novo diagnóstico — ${name}`,
       _replyto: email,
     };
 

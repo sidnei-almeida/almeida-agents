@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 
@@ -29,12 +30,20 @@ export function Navbar() {
           : ""
       }`}
     >
-      <nav className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <nav className="max-w-6xl mx-auto px-6 py-2.5 md:py-3 flex items-center justify-between gap-3">
         <Link
           href="/"
-          className="text-foreground font-semibold text-lg tracking-tight"
+          className="relative flex shrink-0 items-center min-w-0"
         >
-          Almeida <span className="text-accent">&</span> Agents
+          <Image
+            src="/logo_horizontal.png"
+            alt="Almeida & Nunes Tech"
+            width={2172}
+            height={226}
+            priority
+            sizes="(max-width: 640px) 75vw, (max-width: 1024px) 300px, 360px"
+            className="h-auto w-[min(78vw,18rem)] sm:w-64 md:w-72 lg:w-80 xl:w-[22rem] object-contain object-left"
+          />
         </Link>
 
         <div className="hidden md:flex items-center gap-8">
@@ -49,7 +58,7 @@ export function Navbar() {
           ))}
           <a
             href="#contato"
-            className="bg-accent text-surface text-sm font-semibold px-4 py-2 rounded-[10px] hover:bg-accent-soft shadow-[0_1px_8px_rgba(201,162,76,0.16),inset_0_1px_0_rgba(255,255,255,0.08)] hover:shadow-[0_1px_12px_rgba(201,162,76,0.24)] transition-all duration-200"
+            className="bg-accent text-surface text-sm font-bold px-4 py-1.5 rounded-[10px] hover:bg-accent-soft shadow-[0_1px_8px_rgba(201,162,76,0.16),inset_0_1px_0_rgba(255,255,255,0.08)] hover:shadow-[0_1px_12px_rgba(201,162,76,0.24)] transition-all duration-200"
           >
             Avaliar automação
           </a>
@@ -66,7 +75,20 @@ export function Navbar() {
       </nav>
 
       {open && (
-        <div className="md:hidden bg-surface border-b border-white/[0.08] px-6 pb-6 pt-2 flex flex-col">
+        <div className="md:hidden bg-surface border-b border-white/[0.08] px-6 pb-6 pt-4 flex flex-col">
+          <Link
+            href="/"
+            onClick={() => setOpen(false)}
+            className="flex justify-center mb-5"
+          >
+            <Image
+              src="/logomagro.png"
+              alt="Almeida & Nunes Tech"
+              width={1254}
+              height={1254}
+              className="h-12 w-12 object-contain opacity-95"
+            />
+          </Link>
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -80,7 +102,7 @@ export function Navbar() {
           <a
             href="#contato"
             onClick={() => setOpen(false)}
-            className="mt-4 bg-accent text-surface text-sm font-semibold px-5 py-3.5 rounded-[12px] text-center hover:bg-accent-soft shadow-[0_2px_10px_rgba(201,162,76,0.18),inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-200"
+            className="mt-4 bg-accent text-surface text-sm font-bold px-5 py-3.5 rounded-[12px] text-center hover:bg-accent-soft shadow-[0_2px_10px_rgba(201,162,76,0.18),inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-200"
           >
             Avaliar automação
           </a>

@@ -1,6 +1,6 @@
-# Almeida & Agents — site
+# Almeida & Nunes Tech — site
 
-Landing e site institucional da **Almeida & Agents** (automação, agentes de IA sob medida, dashboards e integrações para PMEs).
+Landing e site institucional da **Almeida & Nunes Tech** (automação, agentes de IA sob medida, dashboards e integrações para PMEs).
 
 O brief de marca, objetivos de conversão, SEO e stack está em **[`data.md`](./data.md)**.
 
