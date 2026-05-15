@@ -29,7 +29,7 @@ export function Results() {
           className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground leading-tight mb-6"
         >
           Menos retrabalho.{" "}
-          <span className="text-accent">Menos erro operacional.</span>
+          <span className="text-accent">Menos erros evitáveis.</span>
           <br />
           Mais clareza para decidir.
         </motion.h2>
@@ -53,7 +53,7 @@ export function Results() {
           transition={{ duration: 0.5, delay: 0.3 }}
           className="inline-flex items-center gap-2 text-accent font-medium text-sm hover:text-accent-soft transition-colors underline underline-offset-4"
         >
-          Agendar diagnóstico gratuito →
+          Agendar diagnóstico inicial gratuito →
         </motion.a>
 
         {/* Card de benchmarks */}

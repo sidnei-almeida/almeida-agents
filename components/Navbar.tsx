@@ -60,7 +60,7 @@ export function Navbar() {
             href="#contato"
             className="bg-accent text-surface text-sm font-bold px-4 py-1.5 rounded-[10px] hover:bg-accent-soft shadow-[0_1px_8px_rgba(201,162,76,0.16),inset_0_1px_0_rgba(255,255,255,0.08)] hover:shadow-[0_1px_12px_rgba(201,162,76,0.24)] transition-all duration-200"
           >
-            Avaliar automação
+            Diagnóstico gratuito
           </a>
         </div>
 
@@ -104,7 +104,7 @@ export function Navbar() {
             onClick={() => setOpen(false)}
             className="mt-4 bg-accent text-surface text-sm font-bold px-5 py-3.5 rounded-[12px] text-center hover:bg-accent-soft shadow-[0_2px_10px_rgba(201,162,76,0.18),inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-200"
           >
-            Avaliar automação
+            Diagnóstico gratuito
           </a>
         </div>
       )}

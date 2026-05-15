@@ -7,7 +7,7 @@ const examples = [
   {
     title: "Relatório financeiro automático",
     before: "Alguém coleta dados manualmente, atualiza planilhas e monta o relatório toda semana.",
-    after: "O sistema consolida os dados e gera um resumo pronto para análise, sem intervenção manual.",
+    after: "Um fluxo automatizado pode consolidar os dados e gerar um resumo para análise, com menos trabalho manual.",
   },
   {
     title: "Dashboard de vendas e estoque",
@@ -17,12 +17,12 @@ const examples = [
   {
     title: "Agente para documentos internos",
     before: "A equipe perde tempo procurando informações em PDFs, manuais, contratos e arquivos antigos.",
-    after: "Um agente responde perguntas com base nos documentos da empresa, em segundos.",
+    after: "Um agente apoia respostas com base nos documentos da empresa, com mais agilidade que a busca manual.",
   },
   {
     title: "Follow-up automático",
     before: "Clientes e leads ficam sem retorno porque tudo depende de alguém lembrar de entrar em contato.",
-    after: "Alertas e mensagens automáticas garantem que nenhum acompanhamento importante seja esquecido.",
+    after: "Alertas e mensagens automáticas reduzem o risco de acompanhamentos importantes ficarem sem retorno.",
   },
   {
     title: "Resumo diário da operação",
@@ -51,10 +51,11 @@ export function Examples() {
             Na prática
           </p>
           <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4 max-w-xl leading-tight">
-            Exemplos do que podemos automatizar
+            Exemplos de automação para pequenas empresas
           </h2>
           <p className="text-muted leading-relaxed max-w-md">
-            Não teoria — exemplos concretos que podem ser aplicados em operações reais.
+            Cenários que costumam ter potencial de automação, dependendo do
+            processo e das ferramentas.
           </p>
         </motion.div>
 

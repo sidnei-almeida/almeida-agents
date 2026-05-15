@@ -37,12 +37,12 @@ export function DiagnosticOffer() {
               </div>
 
               <h3 className="text-xl sm:text-2xl font-semibold text-foreground mb-3 leading-snug">
-                Diagnóstico gratuito de automação
+                Diagnóstico inicial gratuito do processo
               </h3>
               <p className="text-muted text-sm sm:text-base leading-relaxed mb-6">
                 Em uma conversa rápida, mapeamos um processo manual da sua
-                empresa e mostramos se ele pode virar uma automação, dashboard
-                ou agente de IA.
+                empresa e indicamos se há potencial para automação, dashboard
+                ou agente de IA — o próximo passo e valores entram na proposta.
               </p>
 
               <ul className="flex flex-col gap-3">
@@ -71,7 +71,7 @@ export function DiagnosticOffer() {
           >
             <Image
               src="/photo-team.png"
-              alt="Equipe trabalhando em projeto de automação"
+              alt="Equipe trabalhando em automação e análise de dados em escritório"
               fill
               sizes="(max-width: 768px) 90vw, 45vw"
               className="object-cover brightness-110 contrast-[1.04] saturate-[1.08]"

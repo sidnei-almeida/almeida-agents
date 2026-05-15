@@ -17,8 +17,8 @@ const cards = [
   },
   {
     icon: Workflow,
-    title: "Automação ponta a ponta",
-    desc: "Desenvolvimento de fluxos que conectam ferramentas, processam dados e reduzem tarefas manuais.",
+    title: "Fluxos integrados",
+    desc: "Desenvolvimento de fluxos que conectam ferramentas, tratam dados e reduzem tarefas manuais no escopo combinado.",
   },
 ];
 
@@ -59,7 +59,8 @@ export function Authority() {
             <p className="text-muted leading-relaxed">
               A proposta não é usar tecnologia pela tecnologia. Cada solução
               nasce de uma dor operacional específica e é construída para
-              gerar clareza, reduzir trabalho repetitivo e facilitar decisões.
+              apoiar clareza, reduzir trabalho repetitivo e facilitar decisões
+              quando o processo e os dados permitem.
             </p>
           </motion.div>
 

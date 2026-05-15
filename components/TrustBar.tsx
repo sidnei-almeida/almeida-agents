@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 
 const badges = [
-  "Diagnóstico gratuito",
+  "Diagnóstico inicial gratuito",
   "Sem compromisso",
   "Comece pequeno",
   "Escopo claro",
@@ -83,7 +83,7 @@ export function TrustBar() {
             >
               <Image
                 src="/photo-team.png"
-                alt="Equipe em ambiente de trabalho colaborativo"
+                alt="Ambiente de trabalho com computadores, dados e automação para pequenas empresas"
                 fill
                 sizes="(max-width: 1024px) 92vw, 38vw"
                 className="object-cover object-center"

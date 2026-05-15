@@ -38,7 +38,7 @@ function buildProcessFromChat(
     .map((m, i) => `**Mensagem ${i + 1}:**\n${m.content}`)
     .join("\n\n");
   const lines = [
-    "## Pré-diagnóstico de automação (IA — análise inicial, não vinculante)",
+    "## Pré-diagnóstico de processo (IA — análise inicial, não vinculante)",
     "",
     "Conversa registrada pelo assistente no site. A validação técnica final depende de processo, ferramentas, dados e permissões reais.",
     "",
@@ -329,7 +329,7 @@ export function PreDiagnosticoAgent() {
         </span>
         <span className="flex min-w-0 flex-1 flex-col justify-center gap-0.5">
           <span className="text-[13px] font-semibold leading-tight tracking-tight text-foreground sm:text-sm">
-            Fazer pré-diagnóstico
+            Fazer pré-diagnóstico gratuito
           </span>
           <span className="text-[11px] font-medium leading-snug text-muted/72 sm:text-[12px] sm:leading-snug">
             com IA
@@ -376,7 +376,7 @@ export function PreDiagnosticoAgent() {
                     id={`${panelId}-title`}
                     className="truncate text-[0.95rem] font-bold text-foreground tracking-tight"
                   >
-                    Pré-diagnóstico de automação
+                    Pré-diagnóstico do processo
                   </h2>
                 </div>
                 <div className="flex shrink-0 items-center gap-1">
@@ -551,7 +551,7 @@ export function PreDiagnosticoAgent() {
                     onClick={sendToForm}
                     className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent py-3 text-sm font-bold text-surface shadow-[0_2px_14px_rgba(201,162,76,0.18)] transition-all duration-200 hover:bg-accent-soft hover:shadow-[0_4px_18px_rgba(201,162,76,0.22)] active:scale-[0.99]"
                   >
-                    Enviar diagnóstico para análise
+                    Enviar leitura inicial para o time
                     <Send className="h-4 w-4" strokeWidth={2.2} />
                   </button>
                   <button

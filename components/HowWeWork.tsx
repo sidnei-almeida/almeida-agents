@@ -50,11 +50,11 @@ export function HowWeWork() {
                 Como trabalhamos
               </p>
               <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
-                Simples, transparente, sem enrolação
+                Como funciona o diagnóstico de automação
               </h2>
               <p className="text-muted leading-relaxed max-w-md">
-                Um processo em 4 etapas para você saber exatamente o que esperar —
-                e não ter surpresas no meio do projeto.
+                Um processo em 4 etapas para alinhar expectativas e escopo antes
+                de avançar — com transparência em cada fase.
               </p>
             </motion.div>
 
@@ -100,17 +100,22 @@ export function HowWeWork() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.15 }}
-            className="relative aspect-square w-full max-w-sm mx-auto md:max-w-none md:sticky md:top-28 overflow-hidden rounded-2xl border border-white/[0.08] shadow-[0_4px_32px_rgba(0,0,0,0.35)]"
+            className="w-full max-w-sm mx-auto md:max-w-none md:sticky md:top-28"
           >
-            <Image
-              src="/photo-consulting.png"
-              alt="Profissional realizando análise consultiva"
-              fill
-              sizes="(max-width: 768px) 90vw, 45vw"
-              className="object-cover"
-              loading="lazy"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-background/30 via-transparent to-transparent pointer-events-none" />
+            <div className="relative aspect-square overflow-hidden rounded-2xl border border-white/[0.08] shadow-[0_4px_32px_rgba(0,0,0,0.35)]">
+              <Image
+                src="/photo-consulting.png"
+                alt="Profissional analisando processos e sistemas para automação empresarial"
+                fill
+                sizes="(max-width: 768px) 90vw, 45vw"
+                className="object-cover"
+                loading="lazy"
+              />
+              <div
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/30 via-transparent to-transparent"
+                aria-hidden
+              />
+            </div>
           </motion.div>
 
         </div>

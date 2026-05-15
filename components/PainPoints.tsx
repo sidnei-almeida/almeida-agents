@@ -38,14 +38,12 @@ export function PainPoints() {
               O problema
             </p>
             <h2 className="text-3xl sm:text-4xl font-bold leading-[1.2] tracking-tight mb-5">
-              Sua equipe ainda perde tempo{" "}
-              <span className="text-muted font-normal">
-                com tarefas que poderiam ser automáticas?
-              </span>
+              Tarefas manuais que travam a operação da sua empresa
             </h2>
             <p className="text-muted leading-relaxed max-w-sm mb-8">
-              Quando dados, planilhas e relatórios dependem de trabalho manual,
-              a empresa perde tempo, controle e previsibilidade.
+              Relatórios manuais, planilhas desatualizadas e processos
+              repetitivos consomem horas da equipe e dificultam decisões com
+              dados confiáveis.
             </p>
 
             {/* Bridge + CTA — visíveis só em desktop abaixo do texto */}

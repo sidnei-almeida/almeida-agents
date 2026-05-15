@@ -122,7 +122,8 @@ export function ContactForm() {
 
       <div>
         <label htmlFor="process" className={labelClass}>
-          Qual processo você quer automatizar? <span className="text-accent">*</span>
+          Qual processo ou tarefa manual você quer avaliar?{" "}
+          <span className="text-accent">*</span>
         </label>
         <textarea
           id="process"
@@ -169,7 +170,7 @@ export function ContactForm() {
           "Enviando..."
         ) : (
           <>
-            Avaliar minha automação
+            Solicitar diagnóstico inicial
             <Send
               size={16}
               className="group-hover:translate-x-0.5 transition-transform duration-200"

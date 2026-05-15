@@ -4,6 +4,7 @@ import { TrustBar } from "@/components/TrustBar";
 import { PainPoints } from "@/components/PainPoints";
 import { ForWhom } from "@/components/ForWhom";
 import { Services } from "@/components/Services";
+import { WhatCanBeAutomated } from "@/components/WhatCanBeAutomated";
 import { Examples } from "@/components/Examples";
 import { BeforeAfter } from "@/components/BeforeAfter";
 import { Authority } from "@/components/Authority";
@@ -28,6 +29,7 @@ export default function Home() {
         <PainPoints />
         <ForWhom />
         <Services />
+        <WhatCanBeAutomated />
         <Examples />
         <BeforeAfter />
         <Authority />

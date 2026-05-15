@@ -160,7 +160,7 @@ export function Credentials() {
 
           <ul
             className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-3.5 md:grid-cols-3 md:gap-3.5 lg:gap-4 xl:grid-cols-4"
-            aria-label="Instituições vinculadas a programas de formação"
+            aria-label="Programas de formação e certificação nas instituições listadas"
           >
             {credentials.map((item) => (
               <CredentialBadge key={item.slug} item={item} />

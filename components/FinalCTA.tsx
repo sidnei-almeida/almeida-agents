@@ -34,7 +34,8 @@ export function FinalCTA() {
           </h2>
           <p className="text-muted leading-relaxed max-w-xl mx-auto">
             Pode ser um relatório, uma planilha, uma rotina de follow-up, uma busca
-            recorrente em documentos ou qualquer processo que consome tempo toda semana.
+            recorrente em documentos ou outra rotina que costuma consumir tempo
+            toda semana.
           </p>
         </motion.div>
 

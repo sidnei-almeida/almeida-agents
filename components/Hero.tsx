@@ -571,9 +571,9 @@ export function Hero() {
           transition={{ duration: 0.7, delay: 0.2 }}
           className="max-w-xl mx-auto text-base sm:text-lg text-foreground/85 leading-relaxed mb-10 sm:mb-12 drop-shadow-[0_1px_12px_rgba(0,0,0,0.45)]"
         >
-          Criamos automações, agentes de IA e dashboards para reduzir
-          retrabalho, organizar informações e simplificar processos
-          repetitivos.
+          Criamos automações, agentes de IA e dashboards para pequenas
+          empresas que querem reduzir retrabalho, organizar informações e
+          simplificar processos repetitivos.
         </motion.p>
 
         <motion.div
@@ -586,7 +586,7 @@ export function Hero() {
             href="#contato"
             className="group flex items-center justify-center gap-2 w-full sm:w-auto bg-accent text-surface font-bold px-7 py-3 rounded-[12px] hover:bg-accent-soft shadow-[0_4px_22px_rgba(201,162,76,0.38),inset_0_1px_0_rgba(255,255,255,0.14)] hover:shadow-[0_4px_30px_rgba(201,162,76,0.52)] transition-all duration-200 text-base"
           >
-            Avaliar automação gratuita
+            Avaliar meu processo gratuitamente
             <ArrowRight
               size={16}
               className="group-hover:translate-x-0.5 transition-transform duration-200"

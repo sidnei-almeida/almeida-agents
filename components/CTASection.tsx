@@ -20,17 +20,17 @@ export function CTASection() {
               Pronto para começar?
             </p>
             <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
-              Agende um diagnóstico gratuito
+              Agende o diagnóstico inicial gratuito
             </h2>
             <p className="text-muted max-w-lg mx-auto mb-10 leading-relaxed">
-              Uma conversa de 30 minutos para entender seus processos e mostrar
-              como podemos ajudar. Sem compromisso, sem enrolação.
+              Uma conversa para entender seus processos e indicar caminhos
+              possíveis. Sem compromisso — duração conforme combinado.
             </p>
             <a
               href="#contato"
               className="group inline-flex w-full sm:w-auto justify-center items-center gap-2 bg-accent text-surface font-bold px-8 py-4 rounded-full hover:bg-accent-soft transition-all duration-200 text-base"
             >
-              Pedir diagnóstico gratuito
+              Solicitar diagnóstico inicial gratuito
               <ArrowRight
                 size={18}
                 className="group-hover:translate-x-1 transition-transform duration-200"

@@ -22,11 +22,11 @@ const rows = [
   },
   {
     before: "Decisões sem visibilidade clara",
-    after: "Dashboards com indicadores em tempo real",
+    after: "Dashboards com indicadores atualizados conforme a fonte de dados",
   },
   {
     before: "Dependência de uma pessoa específica",
-    after: "Processo documentado e escalável",
+    after: "Processo documentado e mais fácil de repetir",
   },
 ];
 
@@ -47,7 +47,7 @@ export function BeforeAfter() {
             A diferença na prática
           </p>
           <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-3">
-            Antes manual. Depois automatizado.
+            Menos manual onde faz sentido automatizar.
           </h2>
           <p className="text-muted leading-relaxed max-w-xl">
             Não se trata de substituir sua operação. A ideia é tirar peso das tarefas

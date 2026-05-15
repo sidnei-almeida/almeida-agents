@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
 import { Manrope, Montserrat } from "next/font/google";
 import { PreDiagnosticoAgent } from "@/components/PreDiagnosticoAgent";
+import {
+  OG_IMAGE,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+} from "@/lib/site";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -17,58 +24,52 @@ const montserrat = Montserrat({
   weight: ["500", "600", "700", "800"],
 });
 
-const SITE_URL = "https://almeidaagents.com.br";
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Almeida & Nunes Tech — Automação e Agentes de IA para PMEs",
-    template: "%s | Almeida & Nunes Tech",
+    default: SITE_TITLE,
+    template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "Criamos agentes de IA, automações, dashboards e integrações sob medida para PMEs reduzirem trabalho manual e operarem melhor.",
+  description: SITE_DESCRIPTION,
   keywords: [
-    "agentes de IA",
+    "automação de processos para pequenas empresas",
     "automação de processos",
-    "dashboards empresariais",
-    "integrações de sistemas",
-    "PMEs",
-    "automação para empresas",
-    "inteligência artificial para negócios",
-    "automação de workflows",
+    "automação de tarefas manuais",
+    "processos repetitivos",
+    "automação de relatórios",
+    "planilhas manuais",
+    "dashboards para pequenas empresas",
+    "integração de planilhas e sistemas",
+    "automação com Google Sheets",
+    "automação com Excel",
+    "automação com WhatsApp",
+    "agentes de IA para empresas",
+    "IA aplicada para pequenas empresas",
+    "consultoria em automação de processos",
   ],
-  authors: [{ name: "Almeida & Nunes Tech" }],
-  creator: "Almeida & Nunes Tech",
+  authors: [{ name: SITE_NAME }],
+  creator: SITE_NAME,
   openGraph: {
     type: "website",
     locale: "pt_BR",
     url: SITE_URL,
-    siteName: "Almeida & Nunes Tech",
-    title: "Almeida & Nunes Tech — Automação e Agentes de IA para PMEs",
-    description:
-      "Criamos agentes de IA, automações, dashboards e integrações sob medida para PMEs reduzirem trabalho manual e operarem melhor.",
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     images: [
       {
-        url: "/logo_horizontal.png",
-        width: 2172,
-        height: 226,
-        alt: "Almeida & Nunes Tech",
+        url: OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: `${SITE_NAME} — automação de processos e IA para pequenas empresas`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Almeida & Nunes Tech — Automação e Agentes de IA para PMEs",
-    description:
-      "Criamos agentes de IA, automações, dashboards e integrações sob medida para PMEs reduzirem trabalho manual e operarem melhor.",
-    images: [
-      {
-        url: "/logomagro.png",
-        width: 1254,
-        height: 1254,
-        alt: "Almeida & Nunes Tech",
-      },
-    ],
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [OG_IMAGE],
   },
   robots: {
     index: true,
@@ -89,17 +90,21 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  name: "Almeida & Nunes Tech",
+  name: SITE_NAME,
   description:
-    "Estúdio premium de automação de negócios e agentes de IA sob medida para PMEs brasileiras.",
+    "Automação de processos, dashboards, integrações e IA aplicada para pequenas empresas.",
   url: SITE_URL,
-  areaServed: "BR",
+  areaServed: {
+    "@type": "Country",
+    name: "Brazil",
+  },
   availableLanguage: "Portuguese",
   serviceType: [
-    "Agentes de IA personalizados",
     "Automação de processos",
-    "Dashboards e soluções de dados",
-    "Integrações de sistemas",
+    "Dashboards",
+    "Integração de sistemas",
+    "Agentes de IA",
+    "Automação de relatórios",
   ],
 };
 

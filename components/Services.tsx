@@ -45,12 +45,12 @@ export function Services() {
             Soluções
           </p>
           <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4 max-w-lg">
-            Soluções práticas para processos reais
+            Soluções em automação de processos, dados e IA
           </h2>
           <p className="text-muted max-w-lg leading-relaxed">
-            Nem todo problema precisa de uma grande plataforma. Muitas vezes,
-            uma automação bem feita, um dashboard claro ou um agente interno
-            já muda a rotina da equipe.
+            Consultoria e implementação em automação de processos para pequenas
+            empresas: integração de planilhas e sistemas, dashboards automáticos
+            e agentes de IA quando o caso pede.
           </p>
         </motion.div>
 
