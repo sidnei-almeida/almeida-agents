@@ -55,24 +55,10 @@ export function PainPoints() {
               {content?.title ??
                 "Tarefas manuais que travam a operação da sua empresa"}
             </h2>
-            <p className="text-muted leading-relaxed max-w-sm mb-8">
+            <p className="text-muted leading-relaxed max-w-sm">
               {content?.subtitle ??
                 "Relatórios manuais, planilhas desatualizadas e processos repetitivos consomem horas da equipe e dificultam decisões com dados confiáveis."}
             </p>
-
-            <div className="hidden md:block">
-              <p className={bridgeClassName}>{bridge}</p>
-              <a
-                href={cta.href}
-                className="inline-flex items-center gap-2 text-accent hover:text-accent-soft text-sm font-medium transition-colors group"
-              >
-                {cta.label}
-                <ArrowRight
-                  size={14}
-                  className="group-hover:translate-x-0.5 transition-transform duration-200"
-                />
-              </a>
-            </div>
           </motion.div>
 
           <div className="flex flex-col">
@@ -116,28 +102,22 @@ export function PainPoints() {
                 e dependência de uma única pessoa para tocar a rotina.
               </motion.p>
             )}
+
+            <div className="pt-6 mt-2 border-t border-white/[0.07]">
+              <p className={bridgeClassName}>{bridge}</p>
+              <a
+                href={cta.href}
+                className="inline-flex items-center gap-2 text-accent hover:text-accent-soft text-sm font-medium transition-colors group"
+              >
+                {cta.label}
+                <ArrowRight
+                  size={14}
+                  className="group-hover:translate-x-0.5 transition-transform duration-200"
+                />
+              </a>
+            </div>
           </div>
         </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.35 }}
-          className="md:hidden mt-10 pt-8 border-t border-white/[0.07]"
-        >
-          <p className={bridgeClassName}>{bridge}</p>
-          <a
-            href={cta.href}
-            className="inline-flex items-center gap-2 text-accent hover:text-accent-soft text-sm font-medium transition-colors group"
-          >
-            {cta.label}
-            <ArrowRight
-              size={14}
-              className="group-hover:translate-x-0.5 transition-transform duration-200"
-            />
-          </a>
-        </motion.div>
       </div>
     </section>
   );

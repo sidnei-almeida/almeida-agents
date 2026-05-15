@@ -395,5 +395,11 @@ export const automacaoProcessosContent: LandingContent = {
       "Envie uma descrição simples da rotina manual que você quer melhorar. Vamos avaliar se existe potencial de automação e qual caminho faz mais sentido.",
     sideDescription:
       "Diagnóstico inicial sem compromisso. Você não precisa saber qual tecnologia usar — avaliamos o processo antes de qualquer proposta.",
+    trustPoints: [
+      "Conte o que acontece hoje na rotina",
+      "Informe as ferramentas usadas, se souber",
+      "Avaliamos se existe potencial de automação",
+      "Projetos podem começar por um processo específico",
+    ],
   },
 };

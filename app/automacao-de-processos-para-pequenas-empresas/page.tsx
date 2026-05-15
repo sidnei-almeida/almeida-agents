@@ -5,8 +5,8 @@ import { OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 const PATH = "/automacao-de-processos-para-pequenas-empresas";
 const PAGE_URL = `${SITE_URL}${PATH}`;
 
-const TITLE =
-  "Automação de Processos para Pequenas Empresas | Almeida & Nunes Tech";
+const PAGE_TITLE = "Automação de Processos para Pequenas Empresas";
+const TITLE = `${PAGE_TITLE} | ${SITE_NAME}`;
 const DESCRIPTION =
   "Automatize tarefas manuais, relatórios, planilhas e processos repetitivos com soluções em automação de processos para pequenas empresas.";
 
@@ -14,7 +14,7 @@ const OG_DESCRIPTION =
   "Entenda como pequenas empresas podem reduzir tarefas manuais, organizar dados e simplificar processos repetitivos com automação.";
 
 export const metadata: Metadata = {
-  title: { absolute: TITLE },
+  title: PAGE_TITLE,
   description: DESCRIPTION,
   alternates: {
     canonical: PATH,
