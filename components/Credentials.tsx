@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { landingSectionContainerClass } from "@/components/landing/LandingSection";
+import { useMotionPrefs } from "@/lib/motion";
 
 /** Logos: Google / Google Cloud (simple-icons, MPL-2.0). IBM + universidades: Wikimedia Commons. JHU: PNG no Commons. */
 const credentials = [
@@ -107,32 +108,32 @@ function CredentialBadge({ item }: { item: (typeof credentials)[number] }) {
     : "max-h-[1.75rem] max-w-[1.75rem] sm:max-h-[1.85rem] sm:max-w-[1.85rem]";
 
   return (
-    <li className="h-full min-w-0">
-      <div className={badgeClass}>
-        <div className="flex h-full w-full items-center gap-4 px-4 py-4 sm:gap-[1.125rem] sm:px-5 sm:py-[1.1875rem]">
-          <div
-            className={`relative flex shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-black/45 ${slotClass}`}
-            aria-hidden
-          >
-            <Image
-              src={src}
-              alt=""
-              width={item.w}
-              height={item.h}
-              unoptimized
-              className={`${imgBoxClass} object-contain object-center ${item.imgClass}`}
-            />
-          </div>
-          <p className="min-w-0 flex-1 text-left text-sm font-medium leading-[1.35] tracking-tight text-pretty text-foreground/[0.92] [overflow-wrap:anywhere] sm:text-[0.9375rem]">
-            {item.label}
-          </p>
+    <div className={badgeClass}>
+      <div className="flex h-full w-full items-center gap-4 px-4 py-4 sm:gap-[1.125rem] sm:px-5 sm:py-[1.1875rem]">
+        <div
+          className={`relative flex shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-black/45 ${slotClass}`}
+          aria-hidden
+        >
+          <Image
+            src={src}
+            alt=""
+            width={item.w}
+            height={item.h}
+            unoptimized
+            className={`${imgBoxClass} object-contain object-center ${item.imgClass}`}
+          />
         </div>
+        <p className="min-w-0 flex-1 text-left text-sm font-medium leading-[1.35] tracking-tight text-pretty text-foreground/[0.92] [overflow-wrap:anywhere] sm:text-[0.9375rem]">
+          {item.label}
+        </p>
       </div>
-    </li>
+    </div>
   );
 }
 
 export function Credentials() {
+  const m = useMotionPrefs();
+
   return (
     <section
       className="relative border-t border-white/[0.06] bg-background py-20 md:py-26"
@@ -143,10 +144,8 @@ export function Credentials() {
 
       <div className={landingSectionContainerClass}>
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-32px" }}
-          transition={{ duration: 0.45 }}
+          {...m.section}
+          viewport={{ ...m.viewport, margin: "-32px" }}
           className="relative z-10"
         >
           <header className="mx-auto mb-12 max-w-3xl text-center md:mb-14">
@@ -166,8 +165,15 @@ export function Credentials() {
             className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4"
             aria-label="Programas de formação e certificação nas instituições listadas"
           >
-            {credentials.map((item) => (
-              <CredentialBadge key={item.slug} item={item} />
+            {credentials.map((item, i) => (
+              <motion.li
+                key={item.slug}
+                {...m.card(i)}
+                viewport={m.viewport}
+                className="h-full min-w-0 list-none"
+              >
+                <CredentialBadge item={item} />
+              </motion.li>
             ))}
           </ul>
 

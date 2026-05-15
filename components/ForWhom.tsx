@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useLandingContent } from "@/components/landing/LandingContentProvider";
+import { useMotionPrefs } from "@/lib/motion";
 
 const defaultChips = [
   "Processos em planilhas",
@@ -11,6 +12,7 @@ const defaultChips = [
 ];
 
 export function ForWhom() {
+  const m = useMotionPrefs();
   const content = useLandingContent()?.forWhom;
   const chips = content?.chips ?? defaultChips;
 
@@ -23,13 +25,7 @@ export function ForWhom() {
         <div className="grid md:grid-cols-[1fr_1fr] lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-16 items-start">
 
           {/* Coluna esquerda — identificação */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="min-w-0"
-          >
+          <motion.div {...m.section} viewport={m.viewport} className="min-w-0">
             <p className="text-accent text-xs type-eyebrow mb-5">
               {content?.eyebrow ?? "Para quem é"}
             </p>
@@ -49,10 +45,8 @@ export function ForWhom() {
 
           {/* Coluna direita — statement + chips */}
           <motion.div
-            initial={{ opacity: 0, x: 16 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
+            {...m.slideX(0, 12)}
+            viewport={m.viewport}
             className="flex flex-col gap-6 min-w-0 lg:pt-1"
           >
             <div className="flex gap-5 items-start">

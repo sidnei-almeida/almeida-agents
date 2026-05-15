@@ -1,8 +1,9 @@
 "use client";
 
 import { useId, useState, type ReactNode } from "react";
-import { motion } from "framer-motion";
-import { Plus, Minus } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { Plus } from "lucide-react";
+import { faqAccordionTransition, useMotionPrefs } from "@/lib/motion";
 import {
   landingSectionContainerClass,
   LandingSectionHeader,
@@ -28,6 +29,7 @@ function FAQItem({
   refined?: boolean;
 }) {
   const [open, setOpen] = useState(defaultOpen);
+  const reduced = useReducedMotion();
   const baseId = useId();
   const questionId = `${baseId}-q-${index}`;
   const panelId = `${baseId}-a-${index}`;
@@ -53,14 +55,16 @@ function FAQItem({
         >
           {faq.question}
         </span>
-        <span
-          className={`flex shrink-0 items-center justify-center rounded-full border text-muted/75 transition-colors duration-200 group-hover:border-white/20 group-hover:text-foreground/80 ${
+        <motion.span
+          animate={{ rotate: open ? 45 : 0 }}
+          transition={faqAccordionTransition(reduced)}
+          className={`flex shrink-0 items-center justify-center rounded-full border text-muted/75 transition-colors duration-200 group-hover:border-white/20 group-hover:text-foreground/80 motion-ease-premium ${
             refined ? "h-7 w-7 border-white/[0.12]" : "h-8 w-8 border-white/[0.15]"
           }`}
           aria-hidden
         >
-          {open ? <Minus size={refined ? 13 : 14} /> : <Plus size={refined ? 13 : 14} />}
-        </span>
+          <Plus size={refined ? 13 : 14} strokeWidth={2.25} />
+        </motion.span>
       </button>
 
       <motion.div
@@ -72,7 +76,7 @@ function FAQItem({
           height: open ? "auto" : 0,
           opacity: open ? 1 : 0,
         }}
-        transition={{ duration: 0.22, ease: "easeInOut" }}
+        transition={faqAccordionTransition(reduced)}
         className="overflow-hidden"
       >
         <p
@@ -112,6 +116,7 @@ export function FAQSection({
   alignStart = false,
   layout,
 }: FAQSectionProps) {
+  const m = useMotionPrefs();
   const isLanding = layout === "landing";
   const refined = isLanding;
 
@@ -185,10 +190,8 @@ export function FAQSection({
       >
         <motion.div
           className={isLanding ? faqContentWidthClass : alignStart ? "max-w-3xl" : undefined}
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          {...m.section}
+          viewport={m.viewport}
         >
           {header}
 

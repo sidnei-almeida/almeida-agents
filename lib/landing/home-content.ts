@@ -119,6 +119,11 @@ export const homeContent: LandingContent = {
     ],
   },
 
+  beforeAfter: {
+    chartDisclaimer:
+      "Exemplo ilustrativo. O impacto real depende do processo, volume de trabalho e ferramentas envolvidas.",
+  },
+
   examples: {
     eyebrow: "Na prática",
     title: "Exemplos de automação para pequenas empresas",

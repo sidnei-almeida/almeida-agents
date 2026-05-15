@@ -7,6 +7,7 @@ import { Check, Mail, MessageCircle } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
 import { CONTACT_EMAIL, WHATSAPP_URL } from "@/lib/constants";
 import { useLandingContent } from "@/components/landing/LandingContentProvider";
+import { useMotionPrefs } from "@/lib/motion";
 
 const defaultTrustPoints = [
   "Diagnóstico inicial sem compromisso",
@@ -16,6 +17,7 @@ const defaultTrustPoints = [
 ];
 
 export function FinalCTA() {
+  const m = useMotionPrefs();
   const content = useLandingContent()?.finalCta;
   const trustPoints = content?.trustPoints ?? defaultTrustPoints;
 
@@ -23,10 +25,8 @@ export function FinalCTA() {
     <section id="contato" className="relative grow overflow-hidden flex items-center">
       <div className="relative z-10 w-full max-w-6xl mx-auto px-6 py-24">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
+          {...m.section}
+          viewport={m.viewport}
           className="text-center mb-12 max-w-3xl mx-auto"
         >
           <p className="text-accent text-sm type-eyebrow mb-3">
@@ -58,10 +58,8 @@ export function FinalCTA() {
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-start">
           {/* Coluna esquerda — trust */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            {...m.sectionChild(0.08)}
+            viewport={m.viewport}
             className="lg:pt-2"
           >
             <Link
@@ -86,10 +84,8 @@ export function FinalCTA() {
               {trustPoints.map((point, i) => (
                 <motion.li
                   key={point}
-                  initial={{ opacity: 0, x: -12 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: i * 0.08 }}
+                  {...m.slideX(i, -12)}
+                  viewport={m.viewport}
                   className="flex items-start gap-3"
                 >
                   <span className="mt-0.5 w-5 h-5 rounded-full bg-accent/15 flex items-center justify-center shrink-0">
@@ -140,10 +136,8 @@ export function FinalCTA() {
 
           {/* Coluna direita — form */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
+            {...m.sectionChild(0.12)}
+            viewport={m.viewport}
             className="bg-surface border border-white/[0.10] rounded-2xl p-5 sm:p-8 shadow-[0_2px_28px_rgba(0,0,0,0.32)]"
           >
             <ContactForm />

@@ -7,6 +7,7 @@ import {
   landingSectionContainerClass,
   LandingSectionHeader,
 } from "@/components/landing/LandingSection";
+import { useMotionPrefs } from "@/lib/motion";
 
 const defaultCards = [
   {
@@ -29,6 +30,7 @@ const defaultCards = [
 const defaultIcons = defaultCards.map((card) => card.icon);
 
 export function Authority() {
+  const m = useMotionPrefs();
   const content = useLandingContent()?.authority;
   const cards = content?.cards ?? defaultCards;
 
@@ -39,10 +41,8 @@ export function Authority() {
       <div className={landingSectionContainerClass}>
         <motion.div
           className="relative z-10 grid items-start gap-10 md:grid-cols-[1fr_1fr] md:gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 xl:gap-20"
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          {...m.section}
+          viewport={m.viewport}
         >
           <div className="min-w-0">
             <LandingSectionHeader
@@ -66,10 +66,8 @@ export function Authority() {
               return (
                 <motion.div
                   key={card.title}
-                  initial={{ opacity: 0, x: 16 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.08 }}
+                  {...m.slideX(i, 12)}
+                  viewport={m.viewport}
                   className="flex gap-4 rounded-2xl border border-white/[0.07] bg-surface p-5 shadow-[0_1px_16px_rgba(0,0,0,0.16)] sm:gap-5 sm:p-6"
                 >
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/[0.08] sm:h-11 sm:w-11">

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, Bot, Zap, BarChart3, Plug } from "lucide-react";
 import { useLandingContent } from "@/components/landing/LandingContentProvider";
+import { useMotionPrefs } from "@/lib/motion";
 
 const defaultServices = [
   {
@@ -37,6 +38,7 @@ const defaultServices = [
 const defaultIcons = defaultServices.map((s) => s.icon);
 
 export function Services() {
+  const m = useMotionPrefs();
   const content = useLandingContent()?.services;
   const services = content?.services ?? defaultServices;
   const useThreeColumns = content?.gridColumns === 3;
@@ -48,10 +50,8 @@ export function Services() {
     <section id="solucoes" className="relative overflow-hidden py-20 md:py-28 bg-surface-soft">
       <div className="relative z-10 max-w-6xl mx-auto px-6">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          {...m.section}
+          viewport={m.viewport}
           className="mb-10 md:mb-12 w-full"
         >
           <p className="text-accent text-sm type-eyebrow mb-4">
@@ -72,11 +72,9 @@ export function Services() {
             return (
               <motion.div
                 key={service.title}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.08 }}
-                className="flex h-full flex-col bg-surface border border-white/[0.07] rounded-2xl p-5 shadow-[0_1px_16px_rgba(0,0,0,0.18)] hover:border-accent/25 hover:shadow-[0_4px_28px_rgba(0,0,0,0.28)] transition-all duration-300 group"
+                {...m.card(i)}
+                viewport={m.viewport}
+                className="flex h-full flex-col bg-surface border border-white/[0.07] rounded-2xl p-5 shadow-[0_1px_16px_rgba(0,0,0,0.18)] hover:border-accent/25 hover:shadow-[0_4px_28px_rgba(0,0,0,0.28)] transition-[border-color,box-shadow,transform] motion-duration-fast motion-ease-premium group"
               >
                 <div className="mb-4 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/[0.08] transition-colors duration-300 group-hover:bg-accent/[0.14]">
                   <Icon size={20} className="text-accent" strokeWidth={1.75} />

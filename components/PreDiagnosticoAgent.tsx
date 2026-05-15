@@ -2,7 +2,15 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import {
+  fadeInHidden,
+  fadeUpHidden,
+  fadeUpVisible,
+  imageHidden,
+  imageVisible,
+  motionTransition,
+} from "@/lib/motion";
 import { Sparkles, X, Loader2, Send, RotateCcw } from "lucide-react";
 import {
   PREDIAG_PREFILL_EVENT,
@@ -64,12 +72,14 @@ function sleep(ms: number) {
 }
 
 function TypingIndicator() {
+  const reduced = useReducedMotion();
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 6 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: 4 }}
-      transition={{ duration: 0.22 }}
+      initial={fadeUpHidden(reduced, 6)}
+      animate={fadeUpVisible(reduced)}
+      exit={reduced ? { opacity: 0 } : { opacity: 0, y: 4 }}
+      transition={motionTransition(reduced, { duration: 0.25 })}
       className="mr-8 flex max-w-[92%] flex-col gap-2"
       aria-live="polite"
       aria-label="Assistente está respondendo"
@@ -83,13 +93,21 @@ function TypingIndicator() {
             <motion.span
               key={i}
               className="h-1.5 w-1.5 rounded-full bg-accent/55"
-              animate={{ opacity: [0.25, 1, 0.25], scale: [0.92, 1, 0.92] }}
-              transition={{
-                duration: 1.05,
-                repeat: Infinity,
-                delay: i * 0.16,
-                ease: "easeInOut",
-              }}
+              animate={
+                reduced
+                  ? { opacity: 0.7 }
+                  : { opacity: [0.25, 1, 0.25], scale: [0.92, 1, 0.92] }
+              }
+              transition={
+                reduced
+                  ? { duration: 0 }
+                  : {
+                      duration: 1.05,
+                      repeat: Infinity,
+                      delay: i * 0.16,
+                      ease: "easeInOut",
+                    }
+              }
             />
           ))}
         </div>
@@ -102,6 +120,7 @@ const textareaClass =
   "min-h-[2.75rem] max-h-28 w-full resize-none rounded-xl border border-white/[0.10] bg-surface-soft/90 px-3 py-2.5 text-sm text-foreground placeholder:text-muted/40 focus:outline-none focus:border-accent/35 focus:bg-background/40 transition-colors";
 
 export function PreDiagnosticoAgent() {
+  const reduced = useReducedMotion();
   const panelId = useId();
   const [mounted, setMounted] = useState(false);
   const [open, setOpen] = useState(false);
@@ -343,10 +362,10 @@ export function PreDiagnosticoAgent() {
           <>
             <motion.button
               type="button"
-              initial={{ opacity: 0 }}
+              initial={fadeInHidden(reduced)}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
+              transition={motionTransition(reduced, { duration: 0.25 })}
               className="fixed inset-0 z-[65] bg-black/55 backdrop-blur-[2px]"
               aria-label="Fechar fundo"
               onClick={close}
@@ -356,10 +375,14 @@ export function PreDiagnosticoAgent() {
               role="dialog"
               aria-modal="true"
               aria-labelledby={`${panelId}-title`}
-              initial={{ opacity: 0, y: 14, scale: 0.985 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 10, scale: 0.985 }}
-              transition={{ type: "spring", stiffness: 420, damping: 34 }}
+              initial={imageHidden(reduced)}
+              animate={imageVisible(reduced)}
+              exit={
+                reduced
+                  ? { opacity: 0 }
+                  : { opacity: 0, y: 10, scale: 0.99 }
+              }
+              transition={motionTransition(reduced, { duration: 0.35 })}
               className={`
                 fixed z-[70] flex flex-col overflow-hidden
                 inset-3 sm:inset-auto sm:bottom-5 sm:right-5 sm:top-auto sm:left-auto
@@ -421,10 +444,10 @@ export function PreDiagnosticoAgent() {
                     <motion.div
                       key={m.id}
                       layout
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
+                      initial={fadeUpHidden(reduced, 8)}
+                      animate={fadeUpVisible(reduced)}
                       exit={{ opacity: 0 }}
-                      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                      transition={motionTransition(reduced, { duration: 0.25 })}
                       className={
                         m.role === "user"
                           ? "ml-7 flex justify-end"
@@ -450,9 +473,9 @@ export function PreDiagnosticoAgent() {
 
                 {diagnosis && (
                   <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.28 }}
+                    initial={fadeUpHidden(reduced, 10)}
+                    animate={fadeUpVisible(reduced)}
+                    transition={motionTransition(reduced, { duration: 0.3 })}
                     className="space-y-3 rounded-xl border border-accent/15 bg-surface-soft/40 p-3.5"
                   >
                     <p className="text-[10px] font-semibold uppercase tracking-wider text-accent/80">
@@ -543,8 +566,9 @@ export function PreDiagnosticoAgent() {
                 </div>
               ) : (
                 <motion.div
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  initial={fadeUpHidden(reduced, 6)}
+                  animate={fadeUpVisible(reduced)}
+                  transition={motionTransition(reduced, { duration: 0.25 })}
                   className="shrink-0 border-t border-white/[0.07] bg-background/95 px-3 py-3 space-y-2"
                 >
                   <button

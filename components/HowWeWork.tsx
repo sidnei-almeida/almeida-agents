@@ -7,6 +7,7 @@ import {
   landingSectionContainerClass,
   LandingSectionHeader,
 } from "@/components/landing/LandingSection";
+import { useMotionPrefs } from "@/lib/motion";
 
 const defaultSteps = [
   {
@@ -36,6 +37,7 @@ const defaultSteps = [
 ];
 
 export function HowWeWork() {
+  const m = useMotionPrefs();
   const content = useLandingContent()?.howWeWork;
   const steps = content?.steps ?? defaultSteps;
 
@@ -47,12 +49,7 @@ export function HowWeWork() {
 
           {/* Timeline */}
           <div>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-            >
+            <motion.div {...m.section} viewport={m.viewport}>
               <LandingSectionHeader
                 eyebrow={content?.eyebrow ?? "Como trabalhamos"}
                 title={
@@ -70,14 +67,12 @@ export function HowWeWork() {
 
               <div className="flex flex-col gap-10">
                 {steps.map((step, i) => (
-                  <motion.div
-                    key={step.number}
-                    initial={{ opacity: 0, x: -16 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: i * 0.1 }}
-                    className="flex gap-6"
-                  >
+                <motion.div
+                  key={step.number}
+                  {...m.slideX(i, -12)}
+                  viewport={m.viewport}
+                  className="flex gap-6"
+                >
                     <div className="relative shrink-0 w-10 flex flex-col items-center">
                       <span className="w-[14px] h-[14px] rounded-full border-2 border-accent bg-surface-soft mt-1.5" />
                     </div>
@@ -103,10 +98,8 @@ export function HowWeWork() {
 
           {/* Foto editorial */}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.15 }}
+            {...m.image(0.12)}
+            viewport={m.viewport}
             className="w-full max-w-sm mx-auto md:max-w-none md:sticky md:top-28"
           >
             <div className="relative aspect-square overflow-hidden rounded-2xl border border-white/[0.08] shadow-[0_4px_32px_rgba(0,0,0,0.35)]">

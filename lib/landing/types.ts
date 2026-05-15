@@ -106,8 +106,8 @@ export type LandingBeforeAfterRow = {
 
 export type LandingBeforeAfterContent = {
   eyebrow?: string;
-  title: string;
-  subtitle: string;
+  title?: string;
+  subtitle?: string;
   rows?: readonly LandingBeforeAfterRow[];
   chartEyebrow?: string;
   chartBeforeLabel?: string;

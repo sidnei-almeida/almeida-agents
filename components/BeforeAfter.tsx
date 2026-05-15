@@ -1,8 +1,9 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { X, Check } from "lucide-react";
 import { useLandingContent } from "@/components/landing/LandingContentProvider";
+import { chartBarTransition, useMotionPrefs } from "@/lib/motion";
 import {
   landingSectionContainerClass,
   LandingSectionHeader,
@@ -39,7 +40,7 @@ const defaultRows = [
 ];
 
 export function BeforeAfter() {
-  const reduced = useReducedMotion();
+  const m = useMotionPrefs();
   const content = useLandingContent()?.beforeAfter;
   const rows = content?.rows ?? defaultRows;
 
@@ -47,10 +48,8 @@ export function BeforeAfter() {
     <section className="relative overflow-hidden bg-surface-soft py-20 md:py-28">
       <div className={landingSectionContainerClass}>
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          {...m.section}
+          viewport={m.viewport}
           className={beforeAfterBlockClass}
         >
           <LandingSectionHeader
@@ -76,10 +75,8 @@ export function BeforeAfter() {
               {rows.map((row, i) => (
                 <motion.div
                   key={`${row.before}-${i}`}
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: i * 0.06 }}
+                  {...m.card(i)}
+                  viewport={m.viewport}
                   className="grid grid-cols-2 gap-x-4 py-4 sm:gap-x-6 sm:py-5"
                 >
                   <div className="flex min-w-0 items-start gap-2 sm:gap-2.5">
@@ -112,12 +109,8 @@ export function BeforeAfter() {
           </div>
 
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={
-              reduced ? { duration: 0 } : { duration: 0.6, delay: 0.2 }
-            }
+            {...m.sectionChild(0.12)}
+            viewport={m.viewport}
             className="mt-8 w-full rounded-2xl border border-white/[0.07] bg-surface p-6 shadow-[0_2px_20px_rgba(0,0,0,0.20)] sm:mt-10 sm:p-8"
           >
             <p className="mb-6 text-xs type-eyebrow text-muted/70">
@@ -139,11 +132,7 @@ export function BeforeAfter() {
                     initial={{ width: "0%" }}
                     whileInView={{ width: "100%" }}
                     viewport={{ once: true }}
-                    transition={
-                      reduced
-                        ? { duration: 0 }
-                        : { duration: 0.8, delay: 0.3, ease: "easeOut" }
-                    }
+                    transition={chartBarTransition(m.reduced, 0.2)}
                     className="h-full rounded-full bg-white/[0.20]"
                   />
                 </div>
@@ -163,11 +152,7 @@ export function BeforeAfter() {
                     initial={{ width: "0%" }}
                     whileInView={{ width: "25%" }}
                     viewport={{ once: true }}
-                    transition={
-                      reduced
-                        ? { duration: 0 }
-                        : { duration: 0.8, delay: 0.5, ease: "easeOut" }
-                    }
+                    transition={chartBarTransition(m.reduced, 0.32)}
                     className="h-full rounded-full bg-accent"
                   />
                 </div>

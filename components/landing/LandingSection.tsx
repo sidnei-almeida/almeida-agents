@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
+import { useMotionPrefs } from "@/lib/motion";
 
 type LandingSectionProps = {
   id?: string;
@@ -18,6 +19,8 @@ export function LandingSection({
   variant = "default",
   narrow = false,
 }: LandingSectionProps) {
+  const m = useMotionPrefs();
+
   return (
     <section
       id={id}
@@ -26,11 +29,9 @@ export function LandingSection({
       } ${className}`}
     >
       <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-48px" }}
-        transition={{ duration: 0.5 }}
-        className={`relative z-10 mx-auto px-6 ${
+        {...m.section}
+        viewport={m.viewport}
+        className={`section-reveal relative z-10 mx-auto px-6 ${
           narrow ? "max-w-3xl" : "max-w-6xl"
         }`}
       >

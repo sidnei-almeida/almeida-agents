@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 import { useLandingContent } from "@/components/landing/LandingContentProvider";
+import { useMotionPrefs } from "@/lib/motion";
 
 const defaultBadges = [
   "Diagnóstico inicial gratuito",
@@ -21,6 +22,7 @@ const defaultImageAlt =
   "Ambiente de trabalho com computadores, dados e automação para pequenas empresas";
 
 export function TrustBar() {
+  const m = useMotionPrefs();
   const content = useLandingContent()?.trustBar;
   const badges = content?.badges ?? defaultBadges;
   const caption = content?.caption ?? defaultCaption;
@@ -39,10 +41,8 @@ export function TrustBar() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.22fr)_minmax(0,1fr)] gap-12 lg:gap-14 xl:gap-16 items-start">
           {/* Coluna esquerda */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-48px" }}
-            transition={{ duration: 0.5 }}
+            {...m.section}
+            viewport={m.viewport}
             className="text-left min-w-0 lg:pr-3"
           >
             <p className="text-accent text-xs type-eyebrow mb-5">
@@ -79,10 +79,8 @@ export function TrustBar() {
 
           {/* Coluna direita — imagem editorial, sem card aninhado */}
           <motion.figure
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-48px" }}
-            transition={{ duration: 0.5, delay: 0.06 }}
+            {...m.image()}
+            viewport={m.viewport}
             className="w-full max-w-lg mx-auto lg:max-w-none lg:mx-0 shrink-0"
           >
             <div

@@ -16,6 +16,7 @@ import {
   landingSectionContainerClass,
   LandingSectionHeader,
 } from "@/components/landing/LandingSection";
+import { useMotionPrefs } from "@/lib/motion";
 
 const defaultItems = [
   {
@@ -63,6 +64,7 @@ const defaultItems = [
 const defaultIcons = defaultItems.map((item) => item.icon);
 
 export function WhatCanBeAutomated() {
+  const m = useMotionPrefs();
   const content = useLandingContent()?.whatCanBeAutomated;
   const items = content?.items ?? defaultItems;
 
@@ -72,12 +74,7 @@ export function WhatCanBeAutomated() {
       className="relative overflow-hidden py-20 md:py-28 border-y border-white/[0.06]"
     >
       <div className={landingSectionContainerClass}>
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
+        <motion.div {...m.section} viewport={m.viewport}>
           <LandingSectionHeader
             eyebrow={content?.eyebrow ?? "Escopo"}
             title={content?.title ?? "O que pode ser automatizado"}
@@ -94,10 +91,8 @@ export function WhatCanBeAutomated() {
             return (
               <motion.li
                 key={item.title}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: i * 0.05 }}
+                {...m.card(i)}
+                viewport={m.viewport}
                 className="flex h-full flex-col bg-surface border border-white/[0.07] rounded-2xl p-5 shadow-[0_1px_16px_rgba(0,0,0,0.16)]"
               >
                 <div

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Manrope, Montserrat } from "next/font/google";
+import { PageTransitionProvider } from "@/components/motion/PageTransitionProvider";
 import { PreDiagnosticoAgent } from "@/components/PreDiagnosticoAgent";
 import {
   OG_IMAGE,
@@ -125,7 +126,7 @@ export default function RootLayout({
             __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
           }}
         />
-        {children}
+        <PageTransitionProvider>{children}</PageTransitionProvider>
         <PreDiagnosticoAgent />
       </body>
     </html>

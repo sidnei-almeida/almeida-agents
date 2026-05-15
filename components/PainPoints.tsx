@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { useLandingContent } from "@/components/landing/LandingContentProvider";
+import { useMotionPrefs } from "@/lib/motion";
 
 const defaultPains = [
   {
@@ -23,6 +24,7 @@ const defaultPains = [
 ];
 
 export function PainPoints() {
+  const m = useMotionPrefs();
   const content = useLandingContent()?.painPoints;
   const mainPains = content?.pains ?? defaultPains;
   const bridge =
@@ -42,12 +44,7 @@ export function PainPoints() {
     <section className="relative overflow-hidden border-t border-white/[0.07] bg-surface-soft pt-20 pb-20 md:pt-28 md:pb-28">
       <div className="relative z-10 max-w-6xl mx-auto px-6">
         <div className="grid md:grid-cols-[1fr_1fr] lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-16 items-start">
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
+          <motion.div {...m.section} viewport={m.viewport}>
             <p className="text-accent text-xs type-eyebrow mb-5">
               {content?.eyebrow ?? "O problema"}
             </p>
@@ -68,14 +65,12 @@ export function PainPoints() {
               </p>
             )}
             {mainPains.map((pain, i) => (
-              <motion.div
-                key={pain.n}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.08 }}
-                className="flex gap-5 md:gap-6 py-5 md:py-6 border-t border-white/[0.07]"
-              >
+                <motion.div
+                  key={pain.n}
+                  {...m.card(i)}
+                  viewport={m.viewport}
+                  className="flex gap-5 md:gap-6 py-5 md:py-6 border-t border-white/[0.07]"
+                >
                 <span className="text-[0.7rem] font-bold tabular-nums text-accent/50 tracking-[0.16em] shrink-0 pt-0.5">
                   {pain.n}
                 </span>
@@ -92,10 +87,8 @@ export function PainPoints() {
 
             {showExtraFooter && (
               <motion.p
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.3 }}
+                {...m.sectionChild(0.24)}
+                viewport={m.viewport}
                 className="pt-5 border-t border-white/[0.07] text-muted/50 text-xs leading-relaxed"
               >
                 Também são comuns: retrabalho constante, falta de visibilidade

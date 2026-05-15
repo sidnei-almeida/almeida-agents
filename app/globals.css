@@ -64,3 +64,51 @@ body {
   .hero-glow-word { animation: heroGlowWord 4.5s ease-in-out infinite; }
   .hero-breath    { animation: heroBreath 7s ease-in-out infinite; }
 }
+
+/* ─── Sistema de animação premium (tokens CSS) ─────────────────────────── */
+@utility motion-ease-premium {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@utility motion-duration-fast {
+  transition-duration: 300ms;
+}
+
+@utility motion-duration-base {
+  transition-duration: 500ms;
+}
+
+@utility motion-duration-section {
+  transition-duration: 600ms;
+}
+
+/* Marcadores semânticos — animação principal via Framer (`lib/motion.ts`) */
+@utility animate-fade-up {
+  --motion-preset: fade-up;
+}
+
+@utility animate-fade-in {
+  --motion-preset: fade-in;
+}
+
+@utility section-reveal {
+  --motion-preset: section-reveal;
+}
+
+@utility card-reveal {
+  --motion-preset: card-reveal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

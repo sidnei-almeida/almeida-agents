@@ -14,6 +14,7 @@ import {
   landingSectionContainerClass,
   LandingSectionHeader,
 } from "@/components/landing/LandingSection";
+import { useMotionPrefs } from "@/lib/motion";
 
 const defaultChips = [
   { icon: ShieldCheck, label: "Escopo definido" },
@@ -33,6 +34,7 @@ const chipGridClass =
   "flex min-h-[3.25rem] w-full items-center gap-3 rounded-xl border border-white/[0.10] bg-surface/65 px-4 py-3.5 text-sm font-medium leading-snug text-foreground/[0.92] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] sm:min-h-[3.5rem] sm:px-[1.125rem]";
 
 export function TrustDelivery() {
+  const m = useMotionPrefs();
   const content = useLandingContent()?.trustDelivery;
   const isGrid = content?.chipLayout === "grid";
   const chips = content?.chips
@@ -45,12 +47,7 @@ export function TrustDelivery() {
   return (
     <section className="relative overflow-hidden py-20 md:py-28">
       <div className={landingSectionContainerClass}>
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
+        <motion.div {...m.section} viewport={m.viewport}>
           {isGrid ? (
             <LandingSectionHeader
               className="mb-10 md:mb-12"
@@ -91,10 +88,8 @@ export function TrustDelivery() {
             {chips.map((chip, i) => (
               <li key={chip.label} className={isGrid ? "min-w-0" : undefined}>
                 <motion.div
-                  initial={{ opacity: 0, y: 8 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: i * 0.05 }}
+                  {...m.card(i)}
+                  viewport={m.viewport}
                   className={isGrid ? chipGridClass : chipWrapClass}
                 >
                   <span

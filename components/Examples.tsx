@@ -7,6 +7,7 @@ import {
   landingSectionContainerClass,
   LandingSectionHeader,
 } from "@/components/landing/LandingSection";
+import { useMotionPrefs } from "@/lib/motion";
 
 const defaultExamples = [
   {
@@ -42,6 +43,7 @@ const defaultExamples = [
 ];
 
 export function Examples() {
+  const m = useMotionPrefs();
   const content = useLandingContent()?.examples;
   const examples = content?.examples ?? defaultExamples;
   const footerCta = content?.cta ?? {
@@ -52,12 +54,7 @@ export function Examples() {
   return (
     <section id="exemplos" className="relative overflow-hidden py-20 md:py-28">
       <div className={landingSectionContainerClass}>
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
+        <motion.div {...m.section} viewport={m.viewport}>
           <LandingSectionHeader
             eyebrow={content?.eyebrow ?? "Na prática"}
             title={
@@ -74,10 +71,8 @@ export function Examples() {
           {examples.map((ex, i) => (
             <motion.div
               key={ex.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.07 }}
+              {...m.card(i)}
+              viewport={m.viewport}
               className="flex h-full flex-col bg-surface border border-white/[0.07] rounded-2xl p-6 shadow-[0_1px_16px_rgba(0,0,0,0.16)]"
             >
               <h3 className="mb-4 min-h-[2.25rem] text-sm font-semibold text-foreground leading-snug text-pretty">
@@ -107,10 +102,8 @@ export function Examples() {
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.3 }}
+          {...m.sectionChild(0.24)}
+          viewport={m.viewport}
           className="mt-10 text-center"
         >
           <p className="text-muted text-sm mb-4">

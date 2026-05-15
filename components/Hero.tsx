@@ -2,10 +2,11 @@
 
 import type { ReactNode } from "react";
 import { useEffect, useRef } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { useLandingContent } from "@/components/landing/LandingContentProvider";
 import type { LandingHeroContent } from "@/lib/landing/types";
+import { heroEnterProps } from "@/lib/motion";
 
 /* ─── Rede neural animada em canvas ──────────────────────────────────────── */
 /*
@@ -544,6 +545,8 @@ export function HeroShell({
   children,
   showScrollIndicator = true,
 }: HeroShellProps) {
+  const reduced = useReducedMotion();
+
   return (
     <section
       className={`relative flex flex-col overflow-hidden bg-background ${
@@ -554,9 +557,7 @@ export function HeroShell({
       {children}
       {showScrollIndicator && (
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.6, duration: 0.8 }}
+          {...heroEnterProps(reduced, "scrollHint")}
           className="absolute bottom-6 left-0 right-0 flex justify-center pointer-events-none z-[12]"
         >
           <div className="w-px h-10 bg-gradient-to-b from-transparent via-white/8 to-transparent" />
@@ -613,6 +614,7 @@ function renderHeroTitle(hero?: LandingHeroContent) {
 
 export function Hero() {
   const hero = useLandingContent()?.hero;
+  const reduced = useReducedMotion();
 
   return (
     <HeroShell>
@@ -620,9 +622,7 @@ export function Hero() {
       <div className="relative z-10 flex flex-1 flex-col items-center justify-center w-full min-h-0 px-6 py-24 sm:py-28">
         <div className="max-w-2xl mx-auto w-full text-center lg:-translate-y-8">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
+          {...heroEnterProps(reduced, "badge")}
           className="type-eyebrow inline-flex items-center gap-2 bg-surface/80 border border-white/[0.08] text-muted text-xs px-4 py-2 rounded-full mb-8 backdrop-blur-sm"
         >
           <span className="w-1.5 h-1.5 rounded-full bg-accent hero-pulse" />
@@ -630,18 +630,14 @@ export function Hero() {
         </motion.div>
 
         <motion.h1
-          initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.1 }}
+          {...heroEnterProps(reduced, "title")}
           className="text-[2rem] sm:text-5xl lg:text-[3.14rem] font-extrabold text-foreground leading-[1.1] sm:leading-[1.11] lg:leading-[1.12] tracking-[-0.03em] sm:tracking-[-0.035em] mb-7 sm:mb-8 drop-shadow-[0_2px_24px_rgba(0,0,0,0.5)]"
         >
           {renderHeroTitle(hero)}
         </motion.h1>
 
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
+          {...heroEnterProps(reduced, "subtitle")}
           className="max-w-xl mx-auto text-base sm:text-lg text-foreground/85 leading-relaxed mb-10 sm:mb-12 drop-shadow-[0_1px_12px_rgba(0,0,0,0.45)]"
         >
           {hero?.subtitle ??
@@ -649,9 +645,7 @@ export function Hero() {
         </motion.p>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.3 }}
+          {...heroEnterProps(reduced, "actions")}
           className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center mb-7"
         >
           <a
@@ -677,9 +671,7 @@ export function Hero() {
         </motion.div>
 
         <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.45 }}
+          {...heroEnterProps(reduced, "microcopy")}
           className="text-muted/85 text-sm"
         >
           {hero?.microcopy ?? "Diagnóstico inicial sem compromisso."}
