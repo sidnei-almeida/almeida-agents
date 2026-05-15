@@ -2,8 +2,13 @@
 
 import { motion } from "framer-motion";
 import { X, Check } from "lucide-react";
+import { useLandingContent } from "@/components/landing/LandingContentProvider";
+import {
+  landingSectionContainerClass,
+  LandingSectionHeader,
+} from "@/components/landing/LandingSection";
 
-const examples = [
+const defaultExamples = [
   {
     title: "Relatório financeiro automático",
     before: "Alguém coleta dados manualmente, atualiza planilhas e monta o relatório toda semana.",
@@ -37,29 +42,35 @@ const examples = [
 ];
 
 export function Examples() {
+  const content = useLandingContent()?.examples;
+  const examples = content?.examples ?? defaultExamples;
+  const footerCta = content?.cta ?? {
+    label: "Descreva seu processo e veja o que é possível →",
+    href: "#contato",
+  };
+
   return (
-    <section id="exemplos" className="relative overflow-hidden py-24 md:py-32">
-      <div className="relative z-10 max-w-6xl mx-auto px-6">
+    <section id="exemplos" className="relative overflow-hidden py-20 md:py-28">
+      <div className={landingSectionContainerClass}>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mb-12"
         >
-          <p className="text-accent text-sm type-eyebrow mb-4">
-            Na prática
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4 max-w-xl leading-tight">
-            Exemplos de automação para pequenas empresas
-          </h2>
-          <p className="text-muted leading-relaxed max-w-md">
-            Cenários que costumam ter potencial de automação, dependendo do
-            processo e das ferramentas.
-          </p>
+          <LandingSectionHeader
+            eyebrow={content?.eyebrow ?? "Na prática"}
+            title={
+              content?.title ?? "Exemplos de automação para pequenas empresas"
+            }
+            description={
+              content?.subtitle ??
+              "Cenários que costumam ter potencial de automação, dependendo do processo e das ferramentas."
+            }
+          />
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
           {examples.map((ex, i) => (
             <motion.div
               key={ex.title}
@@ -67,26 +78,26 @@ export function Examples() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.07 }}
-              className="bg-surface border border-white/[0.07] rounded-2xl p-6 shadow-[0_1px_16px_rgba(0,0,0,0.16)] flex flex-col gap-4"
+              className="flex h-full flex-col bg-surface border border-white/[0.07] rounded-2xl p-6 shadow-[0_1px_16px_rgba(0,0,0,0.16)]"
             >
-              <h3 className="text-sm font-semibold text-foreground leading-snug">
+              <h3 className="mb-4 min-h-[2.25rem] text-sm font-semibold text-foreground leading-snug text-pretty">
                 {ex.title}
               </h3>
 
-              <div className="flex flex-col gap-3">
+              <div className="flex flex-1 flex-col gap-3">
                 <div className="flex items-start gap-2.5">
-                  <span className="mt-0.5 w-4 h-4 rounded-full border border-white/[0.14] flex items-center justify-center shrink-0">
-                    <X size={8} className="text-muted/50" strokeWidth={2.5} />
+                  <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-white/[0.14]">
+                    <X size={8} className="text-muted/65" strokeWidth={2.5} />
                   </span>
-                  <p className="text-muted/70 text-xs leading-relaxed line-through decoration-white/15">
+                  <p className="text-xs leading-relaxed text-foreground/[0.58] line-through decoration-foreground/25 text-pretty">
                     {ex.before}
                   </p>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <span className="mt-0.5 w-4 h-4 rounded-full bg-accent/15 flex items-center justify-center shrink-0">
+                  <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-accent/15">
                     <Check size={8} className="text-accent" strokeWidth={2.5} />
                   </span>
-                  <p className="text-foreground/90 text-xs leading-relaxed">
+                  <p className="text-xs leading-relaxed text-foreground/[0.82] text-pretty">
                     {ex.after}
                   </p>
                 </div>
@@ -103,13 +114,14 @@ export function Examples() {
           className="mt-10 text-center"
         >
           <p className="text-muted text-sm mb-4">
-            Esses são só exemplos. Cada empresa tem um processo diferente.
+            {content?.footer ??
+              "Esses são só exemplos. Cada empresa tem um processo diferente."}
           </p>
           <a
-            href="#contato"
-            className="inline-flex items-center gap-2 text-accent hover:text-accent-soft text-sm font-medium underline underline-offset-4 transition-colors"
+            href={footerCta.href}
+            className="inline-flex items-center gap-2 text-accent hover:text-accent-soft text-sm font-semibold underline underline-offset-4 decoration-accent/40 transition-colors"
           >
-            Descreva seu processo e veja o que é possível →
+            {footerCta.label}
           </a>
         </motion.div>
       </div>

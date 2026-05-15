@@ -2,8 +2,13 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { useLandingContent } from "@/components/landing/LandingContentProvider";
+import {
+  landingSectionContainerClass,
+  LandingSectionHeader,
+} from "@/components/landing/LandingSection";
 
-const steps = [
+const defaultSteps = [
   {
     number: "01",
     title: "Mapeamos o processo",
@@ -31,9 +36,12 @@ const steps = [
 ];
 
 export function HowWeWork() {
+  const content = useLandingContent()?.howWeWork;
+  const steps = content?.steps ?? defaultSteps;
+
   return (
-    <section id="como-funciona" className="relative overflow-hidden py-24 md:py-32 bg-surface-soft">
-      <div className="relative z-10 max-w-6xl mx-auto px-6">
+    <section id="como-funciona" className="relative overflow-hidden py-20 md:py-28 bg-surface-soft">
+      <div className={landingSectionContainerClass}>
 
         <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-start">
 
@@ -44,18 +52,17 @@ export function HowWeWork() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="mb-10"
             >
-              <p className="text-accent text-sm type-eyebrow mb-4">
-                Como trabalhamos
-              </p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
-                Como funciona o diagnóstico de automação
-              </h2>
-              <p className="text-muted leading-relaxed max-w-md">
-                Um processo em 4 etapas para alinhar expectativas e escopo antes
-                de avançar — com transparência em cada fase.
-              </p>
+              <LandingSectionHeader
+                eyebrow={content?.eyebrow ?? "Como trabalhamos"}
+                title={
+                  content?.title ?? "Como funciona o diagnóstico de automação"
+                }
+                description={
+                  content?.subtitle ??
+                  "Um processo em 4 etapas para alinhar expectativas e escopo antes de avançar — com transparência em cada fase."
+                }
+              />
             </motion.div>
 
             <div className="relative">

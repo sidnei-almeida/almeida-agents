@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { landingSectionContainerClass } from "@/components/landing/LandingSection";
 
 /** Logos: Google / Google Cloud (simple-icons, MPL-2.0). IBM + universidades: Wikimedia Commons. JHU: PNG no Commons. */
 const credentials = [
@@ -80,12 +81,13 @@ const credentials = [
 ] as const;
 
 const badgeClass = `
-  group flex min-h-[4.5rem] w-full cursor-default select-none
-  rounded-xl border border-white/[0.09] bg-surface/55
-  shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]
+  group flex h-full min-h-[5.25rem] w-full cursor-default select-none
+  rounded-xl border border-white/[0.10] bg-surface/65
+  shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]
   transition-[border-color,background-color,box-shadow,transform] duration-300 ease-out
-  hover:-translate-y-0.5 hover:border-accent/22 hover:bg-surface/70
-  hover:shadow-[0_10px_28px_-8px_rgba(0,0,0,0.5),0_0_0_1px_rgba(201,162,76,0.07)]
+  hover:-translate-y-0.5 hover:border-accent/18 hover:bg-surface/78
+  hover:shadow-[0_8px_22px_-10px_rgba(0,0,0,0.42),0_0_0_1px_rgba(201,162,76,0.05)]
+  sm:min-h-[5.5rem]
 `;
 
 function CredentialBadge({ item }: { item: (typeof credentials)[number] }) {
@@ -97,19 +99,19 @@ function CredentialBadge({ item }: { item: (typeof credentials)[number] }) {
     item.slug === "johns-hopkins";
 
   const slotClass = wideMark
-    ? "h-10 min-w-[2.75rem] w-[3.15rem] sm:min-w-[3.25rem] sm:w-[3.5rem]"
-    : "h-10 w-10";
+    ? "h-12 w-[3.75rem] sm:w-[4rem]"
+    : "h-12 w-12";
 
   const imgBoxClass = wideMark
-    ? "max-h-[1.35rem] max-w-[3rem] sm:max-h-[1.45rem] sm:max-w-[3.15rem]"
-    : "max-h-[1.65rem] max-w-[1.65rem] sm:max-h-[1.75rem] sm:max-w-[1.75rem]";
+    ? "max-h-[1.25rem] w-full max-w-[3.35rem] sm:max-h-[1.35rem] sm:max-w-[3.5rem]"
+    : "max-h-[1.75rem] max-w-[1.75rem] sm:max-h-[1.85rem] sm:max-w-[1.85rem]";
 
   return (
-    <li className="min-w-0">
+    <li className="h-full min-w-0">
       <div className={badgeClass}>
-        <div className="flex w-full items-center gap-3.5 sm:gap-4 px-4 py-3.5 sm:px-5 sm:py-4">
+        <div className="flex h-full w-full items-center gap-4 px-4 py-4 sm:gap-[1.125rem] sm:px-5 sm:py-[1.1875rem]">
           <div
-            className={`relative flex shrink-0 items-center justify-center rounded-lg border border-white/[0.07] bg-black/40 ${slotClass}`}
+            className={`relative flex shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-black/45 ${slotClass}`}
             aria-hidden
           >
             <Image
@@ -121,7 +123,7 @@ function CredentialBadge({ item }: { item: (typeof credentials)[number] }) {
               className={`${imgBoxClass} object-contain object-center ${item.imgClass}`}
             />
           </div>
-          <p className="min-w-0 flex-1 text-left text-[0.8125rem] sm:text-sm font-medium text-foreground/92 leading-snug tracking-tight">
+          <p className="min-w-0 flex-1 text-left text-sm font-medium leading-[1.35] tracking-tight text-pretty text-foreground/[0.92] [overflow-wrap:anywhere] sm:text-[0.9375rem]">
             {item.label}
           </p>
         </div>
@@ -133,33 +135,35 @@ function CredentialBadge({ item }: { item: (typeof credentials)[number] }) {
 export function Credentials() {
   return (
     <section
-      className="relative border-t border-white/[0.06] bg-background py-14 md:py-18"
+      className="relative border-t border-white/[0.06] bg-background py-20 md:py-26"
       aria-labelledby="credentials-heading"
     >
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_40%,rgba(201,162,76,0.022)_0%,transparent_70%)]" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/12 to-transparent" />
 
-      <div className="relative max-w-6xl mx-auto px-6">
+      <div className={landingSectionContainerClass}>
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-32px" }}
           transition={{ duration: 0.45 }}
+          className="relative z-10"
         >
-          <div className="mx-auto mb-10 max-w-3xl text-center md:mb-11">
+          <header className="mx-auto mb-12 max-w-3xl text-center md:mb-14">
             <h2
               id="credentials-heading"
-              className="text-xl sm:text-2xl md:text-[1.65rem] font-bold text-foreground leading-snug tracking-tight"
+              className="text-balance text-2xl font-bold leading-[1.25] tracking-tight text-foreground sm:text-[1.7rem] md:text-[1.875rem]"
             >
               Formação e certificações em dados, IA, cloud e negócios
             </h2>
-            <p className="mt-3 text-muted text-sm sm:text-[0.9375rem] leading-relaxed">
+            <p className="mx-auto mt-4 max-w-2xl text-balance text-sm leading-relaxed text-pretty text-foreground/[0.68] sm:mt-5 sm:text-[0.9375rem]">
               Base técnica construída em programas de instituições reconhecidas
               internacionalmente.
             </p>
-          </div>
+          </header>
 
           <ul
-            className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-3.5 md:grid-cols-3 md:gap-3.5 lg:gap-4 xl:grid-cols-4"
+            className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4"
             aria-label="Programas de formação e certificação nas instituições listadas"
           >
             {credentials.map((item) => (
@@ -167,7 +171,7 @@ export function Credentials() {
             ))}
           </ul>
 
-          <p className="mx-auto mt-9 max-w-2xl text-center text-[10px] sm:text-[11px] leading-relaxed text-muted/70 tracking-wide md:mt-10">
+          <p className="mx-auto mt-10 max-w-2xl text-center text-xs leading-relaxed tracking-wide text-pretty text-foreground/[0.56] sm:mt-12 sm:text-[0.8125rem]">
             Credenciais individuais obtidas em programas de formação e
             certificação. As instituições citadas não representam parceria ou
             endosso oficial.

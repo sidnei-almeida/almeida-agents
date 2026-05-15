@@ -299,15 +299,16 @@ export function PreDiagnosticoAgent() {
         onClick={() => setOpen(true)}
         className={`
           group fixed bottom-5 right-5 z-[60]
-          flex w-[min(calc(100vw-2rem),17.75rem)] min-h-[4.75rem] max-h-[5.5rem] items-center gap-3
-          rounded-xl border border-white/[0.07]
-          bg-[#0e0e0e]/90 backdrop-blur-sm
+          hidden lg:flex
+          w-[min(calc(100vw-2rem),17.75rem)] min-h-[4.75rem] max-h-[5.5rem] items-center gap-3
+          rounded-xl border border-white/[0.06]
+          bg-[#0e0e0e]/82 backdrop-blur-sm
           px-3.5 py-2.5 text-left
-          shadow-[0_2px_16px_rgba(0,0,0,0.28)]
+          shadow-[0_2px_12px_rgba(0,0,0,0.22)]
           transition-[border-color,box-shadow,background-color] duration-200 ease-out
-          hover:border-accent/22 hover:bg-[#111]/92
-          hover:shadow-[0_6px_22px_rgba(0,0,0,0.38)]
-          focus:outline-none focus-visible:ring-1 focus-visible:ring-accent/25
+          hover:border-white/[0.12] hover:bg-[#111]/88
+          hover:shadow-[0_4px_18px_rgba(0,0,0,0.28)]
+          focus:outline-none focus-visible:ring-1 focus-visible:ring-accent/20
           focus-visible:ring-offset-2 focus-visible:ring-offset-background
         `}
         aria-expanded={open}
@@ -316,22 +317,22 @@ export function PreDiagnosticoAgent() {
         <span
           className="
             flex h-10 w-10 shrink-0 items-center justify-center rounded-lg
-            border border-accent/15 bg-accent/[0.04]
+            border border-white/[0.10] bg-white/[0.03]
             transition-[border-color,background-color] duration-200
-            group-hover:border-accent/25 group-hover:bg-accent/[0.07]
+            group-hover:border-white/[0.14] group-hover:bg-white/[0.05]
           "
           aria-hidden
         >
           <Sparkles
-            className="h-[18px] w-[18px] text-accent/85 group-hover:text-accent transition-colors duration-200"
+            className="h-[18px] w-[18px] text-accent/70 group-hover:text-accent/85 transition-colors duration-200"
             strokeWidth={1.65}
           />
         </span>
         <span className="flex min-w-0 flex-1 flex-col justify-center gap-0.5">
-          <span className="text-[13px] font-semibold leading-tight tracking-tight text-foreground sm:text-sm">
+          <span className="text-[13px] font-medium leading-tight tracking-tight text-foreground/90 sm:text-sm">
             Fazer pré-diagnóstico gratuito
           </span>
-          <span className="text-[11px] font-medium leading-snug text-muted/72 sm:text-[12px] sm:leading-snug">
+          <span className="text-[11px] font-medium leading-snug text-muted/65 sm:text-[12px] sm:leading-snug">
             com IA
           </span>
         </span>

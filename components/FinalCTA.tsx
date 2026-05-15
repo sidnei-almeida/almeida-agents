@@ -6,8 +6,9 @@ import { motion } from "framer-motion";
 import { Check, Mail, MessageCircle } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
 import { CONTACT_EMAIL, WHATSAPP_URL } from "@/lib/constants";
+import { useLandingContent } from "@/components/landing/LandingContentProvider";
 
-const trustPoints = [
+const defaultTrustPoints = [
   "Diagnóstico inicial sem compromisso",
   "Você não precisa saber qual tecnologia usar",
   "Avaliamos se a automação faz sentido antes de qualquer proposta",
@@ -15,6 +16,9 @@ const trustPoints = [
 ];
 
 export function FinalCTA() {
+  const content = useLandingContent()?.finalCta;
+  const trustPoints = content?.trustPoints ?? defaultTrustPoints;
+
   return (
     <section id="contato" className="relative grow overflow-hidden flex items-center">
       <div className="relative z-10 w-full max-w-6xl mx-auto px-6 py-24">
@@ -26,16 +30,28 @@ export function FinalCTA() {
           className="text-center mb-12 max-w-3xl mx-auto"
         >
           <p className="text-accent text-sm type-eyebrow mb-3">
-            Vamos começar
+            {content?.eyebrow ?? "Vamos começar"}
           </p>
           <h2 className="text-3xl sm:text-4xl font-bold text-foreground leading-tight mb-4">
-            Descreva uma tarefa manual.{" "}
-            <span className="text-muted font-normal">Nós avaliamos se vale automatizar.</span>
+            {content?.title ? (
+              <>
+                {content.title}{" "}
+                {content.titleMuted && (
+                  <span className="text-muted font-normal">{content.titleMuted}</span>
+                )}
+              </>
+            ) : (
+              <>
+                Descreva uma tarefa manual.{" "}
+                <span className="text-muted font-normal">
+                  Nós avaliamos se vale automatizar.
+                </span>
+              </>
+            )}
           </h2>
           <p className="text-muted leading-relaxed max-w-xl mx-auto">
-            Pode ser um relatório, uma planilha, uma rotina de follow-up, uma busca
-            recorrente em documentos ou outra rotina que costuma consumir tempo
-            toda semana.
+            {content?.description ??
+              "Pode ser um relatório, uma planilha, uma rotina de follow-up, uma busca recorrente em documentos ou outra rotina que costuma consumir tempo toda semana."}
           </p>
         </motion.div>
 
@@ -62,8 +78,8 @@ export function FinalCTA() {
               />
             </Link>
             <p className="text-muted leading-relaxed mb-10">
-              Envie um processo que toma tempo na sua empresa. Nós avaliamos o que é
-              viável e qual seria o melhor caminho para começar pequeno.
+              {content?.sideDescription ??
+                "Envie um processo que toma tempo na sua empresa. Nós avaliamos o que é viável e qual seria o melhor caminho para começar pequeno."}
             </p>
 
             <ul className="space-y-5 mb-10">

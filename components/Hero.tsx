@@ -1,8 +1,11 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, ChevronDown } from "lucide-react";
+import { useLandingContent } from "@/components/landing/LandingContentProvider";
+import type { LandingHeroContent } from "@/lib/landing/types";
 
 /* ─── Rede neural animada em canvas ──────────────────────────────────────── */
 /*
@@ -488,12 +491,10 @@ function HeroAmbientChrome() {
   );
 }
 
-/* ─── Hero ───────────────────────────────────────────────────────────────── */
-export function Hero() {
+/* ─── Fundo reutilizável (home + páginas internas) ───────────────────────── */
+function HeroBackground() {
   return (
-    <section className="relative min-h-screen flex flex-col overflow-hidden bg-background">
-      {/* Background ─ camadas atmosféricas */}
-      <div className="absolute inset-0 z-0" aria-hidden="true">
+    <motion.div className="absolute inset-0 z-0" aria-hidden>
         {/* Brain wave: glow central pulsando lentamente */}
         <div
           className="hero-breath absolute inset-0"
@@ -527,12 +528,97 @@ export function Hero() {
         />
 
         {/* Fade final para próxima seção */}
-        <div className="absolute bottom-0 left-0 right-0 h-[35%] bg-gradient-to-b from-transparent to-background" />
-      </div>
+        <motion.div className="absolute bottom-0 left-0 right-0 h-[35%] bg-gradient-to-b from-transparent to-background" />
+    </motion.div>
+  );
+}
 
+type HeroShellProps = {
+  compact?: boolean;
+  children: ReactNode;
+  showScrollIndicator?: boolean;
+};
+
+export function HeroShell({
+  compact = false,
+  children,
+  showScrollIndicator = true,
+}: HeroShellProps) {
+  return (
+    <section
+      className={`relative flex flex-col overflow-hidden bg-background ${
+        compact ? "min-h-[70vh]" : "min-h-svh min-h-screen"
+      }`}
+    >
+      <HeroBackground />
+      {children}
+      {showScrollIndicator && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.6, duration: 0.8 }}
+          className="absolute bottom-6 left-0 right-0 flex justify-center pointer-events-none z-[12]"
+        >
+          <div className="w-px h-10 bg-gradient-to-b from-transparent via-white/8 to-transparent" />
+        </motion.div>
+      )}
+    </section>
+  );
+}
+
+function HeroAccentWord({ children }: { children: ReactNode }) {
+  return (
+    <span className="relative inline-block">
+      <span className="relative z-10 text-accent">{children}</span>
+      <span
+        aria-hidden="true"
+        className="hero-glow-word absolute left-0 right-0 -bottom-2 h-3 rounded-full"
+        style={{
+          background:
+            "radial-gradient(ellipse 70% 100% at 50% 50%, rgba(201,162,76,0.5) 0%, transparent 75%)",
+          filter: "blur(6px)",
+        }}
+      />
+    </span>
+  );
+}
+
+function heroTitleWithHighlight(title: string, highlight: string) {
+  const index = title.indexOf(highlight);
+  if (index === -1) {
+    return title;
+  }
+
+  return (
+    <>
+      {title.slice(0, index)}
+      <HeroAccentWord>{highlight}</HeroAccentWord>
+      {title.slice(index + highlight.length)}
+    </>
+  );
+}
+
+function renderHeroTitle(hero?: LandingHeroContent) {
+  if (hero?.titleHighlight) {
+    return heroTitleWithHighlight(hero.title, hero.titleHighlight);
+  }
+
+  return (
+    <>
+      Automatize tarefas manuais e tenha mais{" "}
+      <HeroAccentWord>controle</HeroAccentWord> sobre sua operação.
+    </>
+  );
+}
+
+export function Hero() {
+  const hero = useLandingContent()?.hero;
+
+  return (
+    <HeroShell>
       {/* Conteúdo principal */}
       <div className="relative z-10 flex flex-1 flex-col items-center justify-center w-full min-h-0 px-6 py-24 sm:py-28">
-        <div className="max-w-2xl mx-auto w-full text-center">
+        <div className="max-w-2xl mx-auto w-full text-center lg:-translate-y-8">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -540,7 +626,7 @@ export function Hero() {
           className="type-eyebrow inline-flex items-center gap-2 bg-surface/80 border border-white/[0.08] text-muted text-xs px-4 py-2 rounded-full mb-8 backdrop-blur-sm"
         >
           <span className="w-1.5 h-1.5 rounded-full bg-accent hero-pulse" />
-          Automação e IA sob medida para pequenas empresas
+          {hero?.badge ?? "Automação e IA sob medida para pequenas empresas"}
         </motion.div>
 
         <motion.h1
@@ -549,20 +635,7 @@ export function Hero() {
           transition={{ duration: 0.7, delay: 0.1 }}
           className="text-[2rem] sm:text-5xl lg:text-[3.14rem] font-extrabold text-foreground leading-[1.1] sm:leading-[1.11] lg:leading-[1.12] tracking-[-0.03em] sm:tracking-[-0.035em] mb-7 sm:mb-8 drop-shadow-[0_2px_24px_rgba(0,0,0,0.5)]"
         >
-          Automatize tarefas manuais e tenha mais{" "}
-          <span className="relative inline-block">
-            <span className="relative z-10 text-accent">controle</span>
-            <span
-              aria-hidden="true"
-              className="hero-glow-word absolute left-0 right-0 -bottom-2 h-3 rounded-full"
-              style={{
-                background:
-                  "radial-gradient(ellipse 70% 100% at 50% 50%, rgba(201,162,76,0.5) 0%, transparent 75%)",
-                filter: "blur(6px)",
-              }}
-            />
-          </span>{" "}
-          sobre sua operação.
+          {renderHeroTitle(hero)}
         </motion.h1>
 
         <motion.p
@@ -571,9 +644,8 @@ export function Hero() {
           transition={{ duration: 0.7, delay: 0.2 }}
           className="max-w-xl mx-auto text-base sm:text-lg text-foreground/85 leading-relaxed mb-10 sm:mb-12 drop-shadow-[0_1px_12px_rgba(0,0,0,0.45)]"
         >
-          Criamos automações, agentes de IA e dashboards para pequenas
-          empresas que querem reduzir retrabalho, organizar informações e
-          simplificar processos repetitivos.
+          {hero?.subtitle ??
+            "Criamos automações, agentes de IA e dashboards para pequenas empresas que querem reduzir retrabalho, organizar informações e simplificar processos repetitivos."}
         </motion.p>
 
         <motion.div
@@ -583,21 +655,24 @@ export function Hero() {
           className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center mb-7"
         >
           <a
-            href="#contato"
+            href={hero?.primaryCta.href ?? "#contato"}
             className="group flex items-center justify-center gap-2 w-full sm:w-auto bg-accent text-surface font-bold px-7 py-3 rounded-[12px] hover:bg-accent-soft shadow-[0_4px_22px_rgba(201,162,76,0.38),inset_0_1px_0_rgba(255,255,255,0.14)] hover:shadow-[0_4px_30px_rgba(201,162,76,0.52)] transition-all duration-200 text-base"
           >
-            Avaliar meu processo gratuitamente
+            {hero?.primaryCta.label ?? "Avaliar meu processo gratuitamente"}
             <ArrowRight
               size={16}
               className="group-hover:translate-x-0.5 transition-transform duration-200"
             />
           </a>
           <a
-            href="#exemplos"
-            className="flex items-center gap-2 text-foreground/80 hover:text-foreground transition-colors text-base"
+            href={hero?.secondaryCta.href ?? "#exemplos"}
+            className="group/link flex items-center gap-2 rounded-lg px-2 py-1.5 -mx-2 text-foreground/90 hover:text-foreground hover:bg-white/[0.05] transition-all duration-200 text-base"
           >
-            Ver exemplos práticos
-            <ChevronDown size={18} />
+            {hero?.secondaryCta.label ?? "Ver exemplos práticos"}
+            <ChevronDown
+              size={18}
+              className="text-foreground/75 transition-transform duration-200 group-hover/link:translate-y-0.5 group-hover/link:text-foreground/95"
+            />
           </a>
         </motion.div>
 
@@ -605,21 +680,13 @@ export function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.45 }}
-          className="text-muted/70 text-sm"
+          className="text-muted/85 text-sm"
         >
-          Diagnóstico inicial sem compromisso.
+          {hero?.microcopy ?? "Diagnóstico inicial sem compromisso."}
         </motion.p>
         </div>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.6, duration: 0.8 }}
-        className="absolute bottom-6 left-0 right-0 flex justify-center pointer-events-none z-[12]"
-      >
-        <div className="w-px h-10 bg-gradient-to-b from-transparent via-white/8 to-transparent" />
-      </motion.div>
-    </section>
+    </HeroShell>
   );
 }
