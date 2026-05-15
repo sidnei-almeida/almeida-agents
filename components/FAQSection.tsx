@@ -145,6 +145,8 @@ export function FAQSection({
       eyebrow={eyebrow}
       title={title}
       description={description}
+      className="max-w-none"
+      titleClassName="text-2xl sm:text-[1.65rem] md:text-[1.75rem] lg:text-[1.875rem] lg:whitespace-nowrap"
     />
   ) : (
     <header className="mb-10 text-center md:mb-12">

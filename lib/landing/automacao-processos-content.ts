@@ -56,8 +56,6 @@ export const automacaoProcessosContent: LandingContent = {
     title: "Sua equipe ainda perde tempo com processos manuais e repetitivos?",
     subtitle:
       "Quando tarefas manuais se repetem toda semana, a operação perde velocidade, aumenta o risco de erros e fica dependente de conferências.",
-    painsIntro:
-      "Sinais comuns em operações que ainda dependem do manual:",
     pains: [
       {
         n: "01",
@@ -254,12 +252,12 @@ export const automacaoProcessosContent: LandingContent = {
           "Fluxo organizado, dados atualizados, alertas automáticos e acompanhamento mais claro do status do processo.",
       },
     ],
-    chartEyebrow: "Benchmark de rotina operacional",
+    chartEyebrow: "Exemplo de rotina operacional",
     chartBeforeLabel: "Antes manual",
     chartAfterLabel: "Com automação",
     chartBadge: "Rotina de relatório simplificada",
     chartDisclaimer:
-      "Dados de benchmark. O impacto real depende do processo, volume de trabalho e ferramentas envolvidas.",
+      "Exemplo ilustrativo. O impacto real depende do processo, volume de trabalho e ferramentas envolvidas.",
   },
 
   authority: {

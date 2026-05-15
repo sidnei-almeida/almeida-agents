@@ -30,7 +30,10 @@ export function Navbar() {
           : ""
       }`}
     >
-      <nav className="max-w-[76rem] mx-auto px-6 py-2.5 md:py-3 flex items-center justify-between gap-3">
+      <nav
+        aria-label="Navegação principal"
+        className="max-w-[76rem] mx-auto px-6 py-2.5 md:py-3 flex items-center justify-between gap-3"
+      >
         <Link
           href="/"
           className="relative flex shrink-0 items-center min-w-0"

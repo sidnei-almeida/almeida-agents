@@ -14,7 +14,7 @@ const OG_DESCRIPTION =
   "Entenda como pequenas empresas podem reduzir tarefas manuais, organizar dados e simplificar processos repetitivos com automação.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: {
     canonical: PATH,

@@ -180,7 +180,7 @@ export function ContactForm() {
       </button>
 
       <p className="text-center text-xs text-muted/50">
-        Diagnóstico inicial sem compromisso. Resposta em até 24h.
+        Diagnóstico inicial sem compromisso. Normalmente respondemos em até 24h úteis.
       </p>
     </form>
   );

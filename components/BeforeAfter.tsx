@@ -121,7 +121,7 @@ export function BeforeAfter() {
             className="mt-8 w-full rounded-2xl border border-white/[0.07] bg-surface p-6 shadow-[0_2px_20px_rgba(0,0,0,0.20)] sm:mt-10 sm:p-8"
           >
             <p className="mb-6 text-xs type-eyebrow text-muted/70">
-              {content?.chartEyebrow ?? "Benchmark de rotina operacional"}
+              {content?.chartEyebrow ?? "Exemplo de rotina operacional"}
             </p>
 
             <div className="flex flex-col gap-5">
@@ -184,7 +184,7 @@ export function BeforeAfter() {
 
             <p className="mt-4 text-xs leading-relaxed text-muted/60">
               {content?.chartDisclaimer ??
-                "Dados de benchmark. O impacto real depende do processo e do volume de trabalho."}
+                "Exemplo ilustrativo. O impacto real depende do processo e do volume de trabalho."}
             </p>
           </motion.div>
         </motion.div>

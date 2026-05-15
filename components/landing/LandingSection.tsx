@@ -52,18 +52,22 @@ export function LandingSectionHeader({
   title,
   description,
   className = "",
+  titleClassName = "",
 }: {
   eyebrow?: string;
   title: string;
   description?: ReactNode;
   className?: string;
+  titleClassName?: string;
 }) {
   return (
     <header className={`${landingSectionHeaderClass} ${className}`}>
       {eyebrow && (
         <p className="text-accent text-sm type-eyebrow mb-4">{eyebrow}</p>
       )}
-      <h2 className="text-3xl sm:text-4xl font-bold text-foreground leading-[1.2] tracking-tight mb-4 text-pretty">
+      <h2
+        className={`text-3xl sm:text-4xl font-bold text-foreground leading-[1.2] tracking-tight mb-4 text-pretty ${titleClassName}`}
+      >
         {title}
       </h2>
       {description && (
