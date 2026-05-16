@@ -22,7 +22,7 @@ export const integracaoPlanilhasContent: LandingContent = {
     subtitle:
       "Conecte planilhas, e-mails, formulários, sistemas internos e APIs para reduzir retrabalho, evitar dados espalhados e acompanhar informações com mais clareza.",
     primaryCta: {
-      label: "Avaliar minhas ferramentas gratuitamente",
+      label: "Avaliar minhas planilhas e sistemas",
       href: "#contato",
     },
     secondaryCta: {
@@ -389,10 +389,11 @@ export const integracaoPlanilhasContent: LandingContent = {
   },
 
   finalCta: {
-    title: "Quer saber se suas ferramentas podem ser integradas?",
+    title: "Quer saber se suas planilhas e sistemas podem ser integrados?",
     description:
       "Envie uma descrição simples das planilhas, sistemas ou ferramentas que sua empresa usa hoje. Vamos avaliar se existe potencial de integração e qual caminho faz mais sentido.",
     sideDescription: "Diagnóstico inicial sem compromisso.",
+    submitLabel: "Avaliar minhas planilhas e sistemas",
     trustPoints: [
       "Conte onde os dados estão hoje",
       "Informe as ferramentas usadas, se souber",

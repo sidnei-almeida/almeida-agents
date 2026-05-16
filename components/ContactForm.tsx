@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useRef } from "react";
 import { Send, CheckCircle2, AlertCircle } from "lucide-react";
 import { submitContact, type ContactFormState } from "@/app/actions/contact";
+import { useLandingContent } from "@/components/landing/LandingContentProvider";
 import {
   PREDIAG_PREFILL_EVENT,
   PREDIAG_STORAGE_KEY,
@@ -17,6 +18,8 @@ const inputClass =
   "w-full bg-surface-soft border border-white/[0.08] rounded-xl px-4 py-3.5 text-foreground placeholder:text-muted/45 focus:outline-none focus:border-accent/45 focus:bg-background/60 transition-all duration-200 text-base sm:text-sm";
 
 export function ContactForm() {
+  const submitLabel =
+    useLandingContent()?.finalCta?.submitLabel ?? "Solicitar diagnóstico inicial";
   const [state, formAction, pending] = useActionState(
     submitContact,
     initialState
@@ -170,7 +173,7 @@ export function ContactForm() {
           "Enviando..."
         ) : (
           <>
-            Solicitar diagnóstico inicial
+            {submitLabel}
             <Send
               size={16}
               className="group-hover:translate-x-0.5 transition-transform duration-200"

@@ -173,6 +173,8 @@ export type LandingFinalCtaContent = {
   description: string;
   trustPoints?: readonly string[];
   sideDescription?: string;
+  /** Rótulo do botão de envio do formulário (padrão: Solicitar diagnóstico inicial) */
+  submitLabel?: string;
 };
 
 export type LandingContent = {
