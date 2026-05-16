@@ -46,6 +46,7 @@ export const metadata: Metadata = {
 const pageJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebPage",
+  "@id": `${PAGE_URL}#webpage`,
   name: TITLE,
   description: DESCRIPTION,
   url: PAGE_URL,

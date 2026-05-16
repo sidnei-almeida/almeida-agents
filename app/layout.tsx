@@ -6,6 +6,7 @@ import {
   OG_IMAGE,
   SITE_DESCRIPTION,
   SITE_NAME,
+  SITE_HOME_URL,
   SITE_TITLE,
   SITE_URL,
 } from "@/lib/site";
@@ -53,7 +54,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "pt_BR",
-    url: SITE_URL,
+    url: SITE_HOME_URL,
     siteName: SITE_NAME,
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
@@ -84,17 +85,18 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: SITE_URL,
+    canonical: SITE_HOME_URL,
   },
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
+  "@id": `${SITE_URL}/#professional-service`,
   name: SITE_NAME,
   description:
     "Automação de processos, dashboards, integrações e IA aplicada para pequenas empresas.",
-  url: SITE_URL,
+  url: SITE_HOME_URL,
   areaServed: {
     "@type": "Country",
     name: "Brazil",

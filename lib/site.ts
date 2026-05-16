@@ -1,5 +1,8 @@
-/** URL canônica do site — atualize aqui se o domínio mudar. */
-export const SITE_URL = "https://almeidaagents.com.br";
+/** Origem do site (sem barra final). */
+export const SITE_URL = "https://www.almeidaenunes.app";
+
+/** Home — canonical com barra final. */
+export const SITE_HOME_URL = `${SITE_URL}/`;
 
 export const SITE_NAME = "Almeida & Nunes Tech";
 
