@@ -35,12 +35,16 @@ export type LandingPainPointsContent = {
   eyebrow?: string;
   title: string;
   subtitle: string;
+  /** Microfrase discreta abaixo do subtítulo (coluna esquerda) */
+  subtitleNote?: string;
   /** Frase discreta acima da lista numerada (coluna direita) */
   painsIntro?: string;
   pains: readonly LandingPainPoint[];
   bridge?: string;
   /** Destaque sutil na frase de ponte (borda lateral, sem card) */
   bridgeHighlight?: boolean;
+  /** Legibilidade e equilíbrio entre colunas (sem alterar outras landings) */
+  refinedLayout?: boolean;
   closing?: string;
   cta?: { label: string; href: string };
 };

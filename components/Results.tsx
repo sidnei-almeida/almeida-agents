@@ -96,7 +96,7 @@ export function Results() {
           </div>
 
           <p className="mt-6 text-xs text-muted/60 leading-relaxed">
-            Números baseados em benchmarks de mercado. O impacto real depende do processo, volume e qualidade dos dados.
+            O ganho real depende do processo, volume de trabalho, qualidade dos dados e ferramentas envolvidas.
           </p>
         </motion.div>
 

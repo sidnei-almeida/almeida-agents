@@ -115,13 +115,15 @@ export const homeContent: LandingContent = {
         title: "Integrações e relatórios",
         description:
           "Conexão entre planilhas, APIs, bancos de dados e ferramentas para gerar relatórios automáticos e dados mais confiáveis.",
+        href: "/integracao-de-planilhas-e-sistemas",
+        linkLabel: "Entender integração de ferramentas",
       },
     ],
   },
 
   beforeAfter: {
     chartDisclaimer:
-      "Exemplo ilustrativo. O impacto real depende do processo, volume de trabalho e ferramentas envolvidas.",
+      "O ganho real depende do processo, volume de trabalho, qualidade dos dados e ferramentas envolvidas.",
   },
 
   examples: {

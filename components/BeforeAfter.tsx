@@ -169,7 +169,7 @@ export function BeforeAfter() {
 
             <p className="mt-4 text-xs leading-relaxed text-muted/60">
               {content?.chartDisclaimer ??
-                "Exemplo ilustrativo. O impacto real depende do processo, volume de trabalho e ferramentas envolvidas."}
+                "O ganho real depende do processo, volume de trabalho, qualidade dos dados e ferramentas envolvidas."}
             </p>
           </motion.div>
         </motion.div>

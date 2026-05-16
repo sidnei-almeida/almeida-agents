@@ -257,7 +257,7 @@ export const automacaoProcessosContent: LandingContent = {
     chartAfterLabel: "Com automação",
     chartBadge: "Rotina de relatório simplificada",
     chartDisclaimer:
-      "Exemplo ilustrativo. O impacto real depende do processo, volume de trabalho e ferramentas envolvidas.",
+      "O ganho real depende do processo, volume de trabalho, qualidade dos dados e ferramentas envolvidas.",
   },
 
   authority: {

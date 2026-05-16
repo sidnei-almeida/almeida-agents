@@ -36,26 +36,60 @@ export function PainPoints() {
   };
   const showExtraFooter = !content?.pains;
   const bridgeHighlight = content?.bridgeHighlight ?? false;
+  const refined = content?.refinedLayout ?? false;
   const bridgeClassName = bridgeHighlight
-    ? "text-sm leading-relaxed mb-5 max-md:mb-4 max-w-sm border-l border-accent/35 pl-4 text-foreground/[0.72]"
+    ? refined
+      ? "text-sm leading-relaxed mb-5 max-md:mb-4 max-w-md border-l-2 border-accent/45 pl-4 py-0.5 text-foreground/[0.78]"
+      : "text-sm leading-relaxed mb-5 max-md:mb-4 max-w-sm border-l border-accent/35 pl-4 text-foreground/[0.72]"
     : "text-muted/60 text-sm leading-relaxed mb-5 max-md:mb-4 max-w-xs";
+
+  const gridClassName = refined
+    ? "grid md:grid-cols-[1fr_1fr] lg:grid-cols-[1.18fr_0.82fr] gap-10 lg:gap-14 items-start"
+    : "grid md:grid-cols-[1fr_1fr] lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-16 items-start";
+
+  const titleClassName = refined
+    ? "text-3xl sm:text-4xl font-bold leading-[1.2] tracking-tight mb-5 text-balance max-w-[34rem]"
+    : "text-3xl sm:text-4xl font-bold leading-[1.2] tracking-tight mb-5";
+
+  const subtitleClassName = refined
+    ? "text-foreground/[0.74] leading-relaxed max-w-md"
+    : "text-muted leading-relaxed max-w-sm";
+
+  const painDescClassName = refined
+    ? "text-foreground/[0.64] text-sm leading-[1.65]"
+    : "text-foreground/[0.58] text-sm leading-[1.65]";
+
+  const painNumberClassName = refined
+    ? "text-[0.7rem] font-bold tabular-nums text-accent/58 tracking-[0.16em] shrink-0 pt-0.5"
+    : "text-[0.7rem] font-bold tabular-nums text-accent/50 tracking-[0.16em] shrink-0 pt-0.5";
 
   return (
     <section className="relative overflow-hidden border-t border-white/[0.07] bg-surface-soft pt-20 pb-20 md:pt-28 md:pb-28">
       <div className="relative z-10 max-w-6xl mx-auto px-6">
-        <div className="grid md:grid-cols-[1fr_1fr] lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-16 items-start">
+        <div className={gridClassName}>
           <motion.div {...m.section} viewport={m.viewport}>
             <p className="text-accent text-xs type-eyebrow mb-5">
               {content?.eyebrow ?? "O problema"}
             </p>
-            <h2 className="text-3xl sm:text-4xl font-bold leading-[1.2] tracking-tight mb-5">
+            <h2 className={titleClassName}>
               {content?.title ??
                 "Tarefas manuais que travam a operação da sua empresa"}
             </h2>
-            <p className="text-muted leading-relaxed max-w-sm">
+            <p className={subtitleClassName}>
               {content?.subtitle ??
                 "Relatórios manuais, planilhas desatualizadas e processos repetitivos consomem horas da equipe e dificultam decisões com dados confiáveis."}
             </p>
+            {content?.subtitleNote && (
+              <p
+                className={
+                  refined
+                    ? "mt-4 text-xs leading-relaxed text-foreground/[0.62] max-w-md"
+                    : "mt-4 text-xs leading-relaxed text-muted/60 max-w-sm"
+                }
+              >
+                {content.subtitleNote}
+              </p>
+            )}
           </motion.div>
 
           <div className="flex flex-col">
@@ -65,22 +99,18 @@ export function PainPoints() {
               </p>
             )}
             {mainPains.map((pain, i) => (
-                <motion.div
-                  key={pain.n}
-                  {...m.card(i)}
-                  viewport={m.viewport}
-                  className="flex gap-5 md:gap-6 py-5 md:py-6 border-t border-white/[0.07]"
-                >
-                <span className="text-[0.7rem] font-bold tabular-nums text-accent/50 tracking-[0.16em] shrink-0 pt-0.5">
-                  {pain.n}
-                </span>
+              <motion.div
+                key={pain.n}
+                {...m.card(i)}
+                viewport={m.viewport}
+                className="flex gap-5 md:gap-6 py-5 md:py-6 border-t border-white/[0.07]"
+              >
+                <span className={painNumberClassName}>{pain.n}</span>
                 <div className="min-w-0 flex-1">
                   <p className="text-foreground text-sm font-semibold leading-snug mb-1.5">
                     {pain.title}
                   </p>
-                  <p className="text-foreground/[0.58] text-sm leading-[1.65]">
-                    {pain.desc}
-                  </p>
+                  <p className={painDescClassName}>{pain.desc}</p>
                 </div>
               </motion.div>
             ))}
