@@ -244,9 +244,9 @@ export const agentesIaContent: LandingContent = {
 
   beforeAfter: {
     eyebrow: "Impacto",
-    title: "Antes disperso. Depois apoiado por IA.",
+    title: "Antes procurando. Depois apoiado pela Ana.",
     subtitle:
-      "Um bom agente de IA não precisa substituir a operação. Ele pode começar apoiando consultas, resumos e tarefas repetitivas que hoje tomam tempo da equipe.",
+      "Um agente de IA pode apoiar consultas, resumos e triagens quando as informações estão organizadas e há revisão humana quando necessário.",
     rows: [
       {
         before:
@@ -255,12 +255,15 @@ export const agentesIaContent: LandingContent = {
           "Agente apoiando consultas, resumos e respostas com informações organizadas e revisão humana.",
       },
     ],
-    chartEyebrow: "Exemplo de rotina operacional",
-    chartBeforeLabel: "Antes disperso",
-    chartAfterLabel: "Depois apoiado",
-    chartBadge: "Rotina de consulta simplificada",
+    chartEyebrow: "Cenário de consulta assistida",
+    chartBeforeLabel: "Informações buscadas em documentos e mensagens",
+    chartAfterLabel: "Consultas apoiadas por agente de IA",
+    chartBeforeValue: "30 consultas manuais",
+    chartAfterValue: "1 base consultável",
+    chartAfterBarWidthPercent: 100 / 30,
+    chartBadge: "Consulta interna assistida",
     chartDisclaimer:
-      "O ganho real depende do processo, volume de trabalho, qualidade dos dados e ferramentas envolvidas.",
+      "O ganho real depende da qualidade das informações, escopo do agente, volume de consultas e revisão humana disponível.",
   },
 
   authority: {

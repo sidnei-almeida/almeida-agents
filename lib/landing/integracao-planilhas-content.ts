@@ -242,9 +242,9 @@ export const integracaoPlanilhasContent: LandingContent = {
 
   beforeAfter: {
     eyebrow: "Impacto",
-    title: "Antes espalhado. Depois conectado.",
+    title: "Antes disperso. Depois consolidado.",
     subtitle:
-      "Uma boa integração não precisa trocar toda a operação. Ela pode começar conectando dados que hoje exigem cópia manual, conferência e atualização constante.",
+      "Conectar planilhas e sistemas pode reduzir cópias manuais e facilitar o acompanhamento das informações importantes.",
     rows: [
       {
         before:
@@ -253,12 +253,15 @@ export const integracaoPlanilhasContent: LandingContent = {
           "Fluxo conectado, dados mais consistentes, menos retrabalho e acompanhamento mais claro das informações.",
       },
     ],
-    chartEyebrow: "Exemplo de rotina operacional",
-    chartBeforeLabel: "Antes espalhado",
-    chartAfterLabel: "Depois conectado",
-    chartBadge: "Rotina de consolidação simplificada",
+    chartEyebrow: "Cenário de consolidação de dados",
+    chartBeforeLabel: "Dados conferidos em fontes separadas",
+    chartAfterLabel: "Informações reunidas para acompanhamento",
+    chartBeforeValue: "5 fontes",
+    chartAfterValue: "1 fluxo consolidado",
+    chartAfterBarWidthPercent: 20,
+    chartBadge: "Dados conectados com rastreabilidade",
     chartDisclaimer:
-      "O ganho real depende do processo, volume de trabalho, qualidade dos dados e ferramentas envolvidas.",
+      "O ganho real depende das ferramentas usadas, permissões disponíveis, qualidade dos dados e frequência de atualização.",
   },
 
   authority: {

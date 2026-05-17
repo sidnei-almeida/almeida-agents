@@ -114,7 +114,7 @@ export function BeforeAfter() {
             className="mt-8 w-full rounded-2xl border border-white/[0.07] bg-surface p-6 shadow-[0_2px_20px_rgba(0,0,0,0.20)] sm:mt-10 sm:p-8"
           >
             <p className="mb-6 text-xs type-eyebrow text-muted/70">
-              {content?.chartEyebrow ?? "Exemplo de rotina operacional"}
+              {content?.chartEyebrow ?? "Cenário operacional de referência"}
             </p>
 
             <div className="flex flex-col gap-5">
@@ -124,7 +124,7 @@ export function BeforeAfter() {
                     {content?.chartBeforeLabel ?? "Antes manual"}
                   </span>
                   <span className="shrink-0 text-sm font-medium tabular-nums text-muted">
-                    8h / semana
+                    {content?.chartBeforeValue ?? "8h / semana"}
                   </span>
                 </div>
                 <div className="h-2 overflow-hidden rounded-full bg-white/[0.06]">
@@ -144,13 +144,15 @@ export function BeforeAfter() {
                     {content?.chartAfterLabel ?? "Com automação"}
                   </span>
                   <span className="shrink-0 text-sm font-semibold tabular-nums text-accent">
-                    2h / semana
+                    {content?.chartAfterValue ?? "2h / semana"}
                   </span>
                 </div>
                 <div className="h-2 overflow-hidden rounded-full bg-white/[0.06]">
                   <motion.div
                     initial={{ width: "0%" }}
-                    whileInView={{ width: "25%" }}
+                    whileInView={{
+                      width: `${content?.chartAfterBarWidthPercent ?? 25}%`,
+                    }}
                     viewport={{ once: true }}
                     transition={chartBarTransition(m.reduced, 0.32)}
                     className="h-full rounded-full bg-accent"

@@ -241,9 +241,9 @@ export const automacaoProcessosContent: LandingContent = {
 
   beforeAfter: {
     eyebrow: "A diferença na prática",
-    title: "Antes manual. Depois automatizado.",
+    title: "Antes manual. Depois automatizado com controle.",
     subtitle:
-      "Uma boa automação não precisa substituir toda a operação. Ela pode começar reduzindo uma tarefa repetitiva que consome tempo toda semana.",
+      "Uma automação bem definida pode reduzir etapas repetitivas, mantendo validações e pontos de conferência quando necessário.",
     rows: [
       {
         before:
@@ -252,12 +252,15 @@ export const automacaoProcessosContent: LandingContent = {
           "Fluxo organizado, dados atualizados, alertas automáticos e acompanhamento mais claro do status do processo.",
       },
     ],
-    chartEyebrow: "Exemplo de rotina operacional",
-    chartBeforeLabel: "Antes manual",
-    chartAfterLabel: "Com automação",
-    chartBadge: "Rotina de relatório simplificada",
+    chartEyebrow: "Cenário de rotina automatizável",
+    chartBeforeLabel: "Tarefas manuais recorrentes",
+    chartAfterLabel: "Rotina automatizada com validação",
+    chartBeforeValue: "10h / semana",
+    chartAfterValue: "3h / semana",
+    chartAfterBarWidthPercent: 30,
+    chartBadge: "Processo repetitivo simplificado",
     chartDisclaimer:
-      "O ganho real depende do processo, volume de trabalho, qualidade dos dados e ferramentas envolvidas.",
+      "O ganho real depende da frequência da tarefa, regras do processo, exceções e ferramentas envolvidas.",
   },
 
   authority: {

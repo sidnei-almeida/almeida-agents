@@ -124,6 +124,44 @@ export const homeContent: LandingContent = {
   },
 
   beforeAfter: {
+    eyebrow: "A diferença na prática",
+    title: "Antes espalhado. Depois conectado.",
+    subtitle:
+      "Não se trata de substituir sua operação. A ideia é tirar peso das tarefas repetitivas e dar mais clareza para quem precisa decidir.",
+    rows: [
+      {
+        before:
+          "Planilhas atualizadas manualmente",
+        after: "Fluxos automatizados e recorrentes",
+      },
+      {
+        before: "Informações espalhadas em sistemas diferentes",
+        after: "Dados centralizados em um único painel",
+      },
+      {
+        before: "Relatórios demorados e propensos a erro",
+        after: "Relatórios gerados automaticamente",
+      },
+      {
+        before: "Follow-ups esquecidos",
+        after: "Alertas e acompanhamentos automáticos",
+      },
+      {
+        before: "Decisões sem visibilidade clara",
+        after: "Dashboards com indicadores atualizados conforme a fonte de dados",
+      },
+      {
+        before: "Dependência de uma pessoa específica",
+        after: "Processo documentado e mais fácil de repetir",
+      },
+    ],
+    chartEyebrow: "Cenário operacional de referência",
+    chartBeforeLabel: "Antes espalhado",
+    chartAfterLabel: "Depois conectado",
+    chartBeforeValue: "8h / semana",
+    chartAfterValue: "2h / semana",
+    chartAfterBarWidthPercent: 25,
+    chartBadge: "Rotina operacional simplificada",
     chartDisclaimer:
       "O ganho real depende do processo, volume de trabalho, qualidade dos dados e ferramentas envolvidas.",
   },

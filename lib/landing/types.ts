@@ -116,6 +116,12 @@ export type LandingBeforeAfterContent = {
   chartEyebrow?: string;
   chartBeforeLabel?: string;
   chartAfterLabel?: string;
+  /** Valor exibido ao lado da barra “Antes” (ex.: “8h / semana”, “5 fontes”) */
+  chartBeforeValue?: string;
+  /** Valor exibido ao lado da barra “Depois” */
+  chartAfterValue?: string;
+  /** Largura da barra “Depois” em % da primeira (ex.: 25 para 2h de 8h) */
+  chartAfterBarWidthPercent?: number;
   chartBadge?: string;
   chartDisclaimer?: string;
 };
