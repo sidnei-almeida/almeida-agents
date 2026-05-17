@@ -1,7 +1,12 @@
 "use server";
 
 import { postToFormspree } from "@/lib/formspree";
-import type { ChatDiagnosis, DiagnosisNeedType } from "@/lib/pre-diagnostico-types";
+import { privacyRequestCategoryLabel } from "@/lib/pre-diagnostico-labels";
+import type {
+  ChatDiagnosis,
+  DiagnosisNeedType,
+  PrivacyRequestLead,
+} from "@/lib/pre-diagnostico-types";
 
 export type PreDiagnosticoSubmitPayload = {
   lead: ChatDiagnosis["lead"];
@@ -68,6 +73,87 @@ function buildProcessMessage(
     "### Leitura sugerida (pré-diagnóstico)",
     aiSummary,
   ].join("\n");
+}
+
+export type PrivacyRequestSubmitPayload = {
+  lead: PrivacyRequestLead;
+  sourcePage: string;
+  conversationSummary?: string;
+};
+
+export async function submitPrivacyRequestAI(
+  payload: PrivacyRequestSubmitPayload
+): Promise<{ ok: boolean; message: string }> {
+  const { lead, sourcePage, conversationSummary } = payload;
+
+  if (!lead.nome?.trim() || !lead.contato?.trim() || !lead.descricao?.trim()) {
+    return {
+      ok: false,
+      message:
+        "Dados incompletos. Volte à conversa e informe nome, contato e descrição do pedido.",
+    };
+  }
+
+  if (!isValidContact(lead.contato)) {
+    return {
+      ok: false,
+      message: "Informe um e-mail válido ou WhatsApp com DDD para retorno.",
+    };
+  }
+
+  const categoryLabel = privacyRequestCategoryLabel(lead.categoria);
+  const aiSummary = [
+    `Tipo: ${categoryLabel}`,
+    `Descrição: ${lead.descricao.trim()}`,
+    conversationSummary?.trim()
+      ? `\nResumo da conversa:\n${conversationSummary.trim()}`
+      : "",
+  ]
+    .join("\n")
+    .trim();
+
+  const processMessage = [
+    "## Solicitação de privacidade / dados pessoais (Ana — assistente virtual)",
+    "",
+    "Encaminhado pela Ana no site para análise da equipe Almeida & Nunes.",
+    "",
+    `**Tipo de solicitação:** ${categoryLabel}`,
+    "",
+    "### Descrição do pedido",
+    lead.descricao.trim(),
+    "",
+    "### Resumo",
+    aiSummary,
+  ].join("\n");
+
+  const body: Record<string, string> = {
+    name: lead.nome.trim(),
+    email: lead.contato.trim(),
+    contact: lead.contato.trim(),
+    company: "—",
+    tools: "—",
+    processo: processMessage,
+    message: lead.descricao.trim(),
+    requestType: "privacy_request",
+    privacyRequestCategory: categoryLabel,
+    sourcePage: sourcePage || "/",
+    diagnosisType: categoryLabel,
+    aiSummary,
+    submittedVia: "ana-privacy-request",
+    _subject: `Solicitação privacidade (Ana) — ${lead.nome.trim()}`,
+    _replyto: lead.contato.includes("@")
+      ? lead.contato.trim()
+      : "contato@almeidaenunes.app",
+  };
+
+  const result = await postToFormspree(body);
+  if (!result.ok) return result;
+
+  return {
+    ok: true,
+    message:
+      "Registrei sua solicitação e encaminhei para a equipe Almeida & Nunes analisar. Normalmente retornamos em até 24h úteis pelo contato informado.",
+  };
 }
 
 export async function submitPreDiagnosticoAI(

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { PrivacyAnaLink } from "@/components/PrivacyAnaLink";
 
 export const metadata: Metadata = {
   title: "Política de Privacidade",
@@ -76,9 +77,10 @@ export default function PrivacidadePage() {
                 transparente.
               </p>
               <p className={p}>
-                Ao utilizar este site ou enviar informações pelo formulário de
-                contato ou diagnóstico, você declara ciência desta política e do
-                tratamento dos dados aqui descrito.
+                Ao utilizar este site, enviar informações pelo formulário de
+                contato, conversar com a <strong>Ana</strong> (assistente
+                virtual) ou participar de um pré-diagnóstico, você declara
+                ciência desta política e do tratamento dos dados aqui descrito.
               </p>
             </section>
 
@@ -205,8 +207,8 @@ export default function PrivacidadePage() {
               </ul>
               <p className={p}>
                 Para exercer direitos, utilize o canal indicado na seção{" "}
-                <a href="#contato-dados" className={linkClass}>
-                  Contato
+                <a href="#contato-privacidade" className={linkClass}>
+                  Contato sobre privacidade
                 </a>{" "}
                 abaixo.
               </p>
@@ -248,26 +250,27 @@ export default function PrivacidadePage() {
               </p>
             </section>
 
-            <section className="space-y-4" id="contato-dados">
-              <h2 className={h2}>11. Contato</h2>
+            <section className="space-y-4" id="contato-privacidade">
+              <h2 className={h2}>11. Contato sobre privacidade</h2>
               <p className={p}>
-                Para dúvidas, solicitações ou exercício de direitos relacionados
-                a dados pessoais, entre em contato pelo e-mail:
+                Para dúvidas, solicitações ou reclamações relacionadas ao
+                tratamento de dados pessoais, utilize a{" "}
+                <strong>Ana</strong>, assistente virtual disponível neste site.
+                Ela coletará as informações necessárias e encaminhará a
+                solicitação para análise da equipe Almeida &amp; Nunes.
               </p>
-              <p
-                className={`${p} font-mono text-sm md:text-[0.9375rem] text-foreground/80 bg-surface/60 border border-white/[0.06] rounded-lg px-4 py-3`}
-              >
-                [INSERIR E-MAIL DE CONTATO]
+              <p className={p}>
+                Ao enviar uma solicitação pela Ana, informe seu nome, meio de
+                contato e uma breve descrição do pedido para que possamos
+                analisar e retornar adequadamente.
               </p>
+              <PrivacyAnaLink />
             </section>
 
             <section className="space-y-4 pt-2 border-t border-white/[0.06]">
               <h2 className={h2}>12. Última atualização</h2>
               <p className={`${p} text-muted/80`}>
-                Última atualização:{" "}
-                <span className="text-foreground/75 font-medium tabular-nums">
-                  [INSERIR DATA]
-                </span>
+                Última atualização: maio de 2026.
               </p>
             </section>
           </div>

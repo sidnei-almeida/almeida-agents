@@ -12,24 +12,41 @@ import {
   motionTransition,
 } from "@/lib/motion";
 import { Sparkles, X, Loader2, Send, RotateCcw } from "lucide-react";
-import { submitPreDiagnosticoAI } from "@/app/actions/pre-diagnostico";
+import {
+  submitPreDiagnosticoAI,
+  submitPrivacyRequestAI,
+} from "@/app/actions/pre-diagnostico";
 import {
   diagnosisNeedTypeLabel,
   potencialLabel,
+  privacyRequestCategoryLabel,
 } from "@/lib/pre-diagnostico-labels";
 import {
   PREDIAG_OPEN_EVENT,
   PREDIAG_OPEN_MANUAL_FORM_EVENT,
+  PREDIAG_OPEN_PRIVACY_EVENT,
   PREDIAG_STORAGE_KEY,
   type PreDiagnosticoPrefill,
 } from "@/lib/pre-diagnostico-storage";
-import type { ChatDiagnosis } from "@/lib/pre-diagnostico-types";
+import type {
+  ChatDiagnosis,
+  ChatPrivacyRequest,
+} from "@/lib/pre-diagnostico-types";
 
 type ChatMsg = { id: string; role: "user" | "assistant"; content: string };
 
 const MIN_ASSISTANT_MS = 980;
 const ANA_OPENING =
   "Oi! Eu sou a Ana, assistente virtual da Almeida & Nunes 😊\n\nVou te ajudar com um pré-diagnóstico rápido.\n\nPara começar, qual é o seu nome?";
+
+const ANA_OPENING_PRIVACY =
+  "Oi! Eu sou a Ana, assistente virtual da Almeida & Nunes 😊\n\nVou registrar sua solicitação sobre privacidade para a equipe analisar.\n\nPara começar, qual é o seu nome?";
+
+type ChatMode = "diagnosis" | "privacy";
+
+type ReadyPayload =
+  | { kind: "pre_diagnosis"; data: ChatDiagnosis }
+  | { kind: "privacy_request"; data: ChatPrivacyRequest };
 
 function genId(): string {
   if (typeof crypto !== "undefined" && crypto.randomUUID)
@@ -129,7 +146,9 @@ export function PreDiagnosticoAgent() {
   const [messages, setMessages] = useState<ChatMsg[]>([]);
   const [draft, setDraft] = useState("");
   const [awaiting, setAwaiting] = useState(false);
-  const [diagnosis, setDiagnosis] = useState<ChatDiagnosis | null>(null);
+  const [readyPayload, setReadyPayload] = useState<ReadyPayload | null>(null);
+  const [chatMode, setChatMode] = useState<ChatMode>("diagnosis");
+  const chatModeRef = useRef<ChatMode>("diagnosis");
   const [phase, setPhase] = useState<FlowPhase>("chat");
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
@@ -175,6 +194,13 @@ export function PreDiagnosticoAgent() {
 
   useEffect(() => {
     function onOpenRequest() {
+      chatModeRef.current = "diagnosis";
+      setChatMode("diagnosis");
+      setOpen(true);
+    }
+    function onPrivacyOpenRequest() {
+      chatModeRef.current = "privacy";
+      setChatMode("privacy");
       setOpen(true);
     }
     function onHashOpen() {
@@ -183,32 +209,38 @@ export function PreDiagnosticoAgent() {
       }
     }
     window.addEventListener(PREDIAG_OPEN_EVENT, onOpenRequest);
+    window.addEventListener(PREDIAG_OPEN_PRIVACY_EVENT, onPrivacyOpenRequest);
     onHashOpen();
     window.addEventListener("hashchange", onHashOpen);
     return () => {
       window.removeEventListener(PREDIAG_OPEN_EVENT, onOpenRequest);
+      window.removeEventListener(
+        PREDIAG_OPEN_PRIVACY_EVENT,
+        onPrivacyOpenRequest
+      );
       window.removeEventListener("hashchange", onHashOpen);
     };
   }, []);
 
   useEffect(() => {
     scrollToBottom();
-  }, [messages, awaiting, diagnosis, scrollToBottom]);
+  }, [messages, awaiting, readyPayload, scrollToBottom]);
 
-  const playOpeningGreeting = useCallback(() => {
-    setMessages([{ id: genId(), role: "assistant", content: ANA_OPENING }]);
+  const playOpeningGreeting = useCallback((mode: ChatMode = "diagnosis") => {
+    const content = mode === "privacy" ? ANA_OPENING_PRIVACY : ANA_OPENING;
+    setMessages([{ id: genId(), role: "assistant", content }]);
   }, []);
 
   useEffect(() => {
     if (open && !prevOpen.current) {
-      setDiagnosis(null);
+      setReadyPayload(null);
       setPhase("chat");
       setSubmitError(null);
       setSuccessMessage(null);
       setPendingSubmit(false);
       setErrorBanner(null);
       setDraft("");
-      playOpeningGreeting();
+      playOpeningGreeting(chatModeRef.current);
     }
     prevOpen.current = open;
   }, [open, playOpeningGreeting]);
@@ -223,7 +255,7 @@ export function PreDiagnosticoAgent() {
   }, [open]);
 
   const resetConversation = useCallback(() => {
-    setDiagnosis(null);
+    setReadyPayload(null);
     setPhase("chat");
     setSubmitError(null);
     setSuccessMessage(null);
@@ -231,14 +263,16 @@ export function PreDiagnosticoAgent() {
     setErrorBanner(null);
     setDraft("");
     setAwaiting(false);
-    playOpeningGreeting();
+    playOpeningGreeting(chatModeRef.current);
   }, [playOpeningGreeting]);
 
   const close = useCallback(() => {
     setOpen(false);
     setTimeout(() => {
       setMessages([]);
-      setDiagnosis(null);
+      setReadyPayload(null);
+      chatModeRef.current = "diagnosis";
+      setChatMode("diagnosis");
       setPhase("chat");
       setSubmitError(null);
       setSuccessMessage(null);
@@ -280,7 +314,9 @@ export function PreDiagnosticoAgent() {
       const data = (await res.json()) as {
         reply?: string;
         ready?: boolean;
+        intent?: "pre_diagnosis" | "privacy_request";
         diagnosis?: ChatDiagnosis | null;
+        privacyRequest?: ChatPrivacyRequest | null;
         error?: string;
       };
 
@@ -306,9 +342,17 @@ export function PreDiagnosticoAgent() {
         { id: genId(), role: "assistant", content: replyText },
       ]);
 
-      if (data.ready && data.diagnosis) {
-        setDiagnosis(data.diagnosis);
-        setPhase("confirm");
+      if (data.ready) {
+        if (data.intent === "privacy_request" && data.privacyRequest) {
+          setReadyPayload({
+            kind: "privacy_request",
+            data: data.privacyRequest,
+          });
+          setPhase("confirm");
+        } else if (data.diagnosis) {
+          setReadyPayload({ kind: "pre_diagnosis", data: data.diagnosis });
+          setPhase("confirm");
+        }
       }
     } catch {
       setMessages((prev) => [
@@ -326,23 +370,33 @@ export function PreDiagnosticoAgent() {
   };
 
   const confirmAndSubmit = async () => {
-    if (!diagnosis || pendingSubmit) return;
+    if (!readyPayload || pendingSubmit) return;
     setPendingSubmit(true);
     setSubmitError(null);
-    const { lead, ...diagRest } = diagnosis;
     const conversationSummary = messages
       .filter((m) => m.role === "user")
       .map((m) => m.content)
       .join("\n---\n");
+    const sourcePage =
+      typeof window !== "undefined" ? window.location.pathname : "/";
 
     try {
-      const result = await submitPreDiagnosticoAI({
-        lead,
-        diagnosis: diagRest,
-        sourcePage:
-          typeof window !== "undefined" ? window.location.pathname : "/",
-        conversationSummary,
-      });
+      const result =
+        readyPayload.kind === "privacy_request"
+          ? await submitPrivacyRequestAI({
+              lead: readyPayload.data.lead,
+              sourcePage,
+              conversationSummary,
+            })
+          : await (() => {
+              const { lead, ...diagRest } = readyPayload.data;
+              return submitPreDiagnosticoAI({
+                lead,
+                diagnosis: diagRest,
+                sourcePage,
+                conversationSummary,
+              });
+            })();
 
       if (result.ok) {
         setSuccessMessage(result.message);
@@ -353,7 +407,9 @@ export function PreDiagnosticoAgent() {
       }
     } catch {
       setSubmitError(
-        "Não consegui enviar automaticamente agora. Você pode tentar novamente ou abrir o formulário manual."
+        readyPayload.kind === "privacy_request"
+          ? "Não consegui enviar automaticamente agora. Tente novamente em instantes."
+          : "Não consegui enviar automaticamente agora. Você pode tentar novamente ou abrir o formulário manual."
       );
       setPhase("error");
     } finally {
@@ -362,7 +418,8 @@ export function PreDiagnosticoAgent() {
   };
 
   const openManualFormWithPrefill = () => {
-    if (!diagnosis) return;
+    if (!readyPayload || readyPayload.kind !== "pre_diagnosis") return;
+    const diagnosis = readyPayload.data;
     const { lead } = diagnosis;
     const process = buildProcessFromChat(messages, diagnosis);
     const payload: PreDiagnosticoPrefill = {
@@ -388,12 +445,26 @@ export function PreDiagnosticoAgent() {
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
+  const diagnosisData =
+    readyPayload?.kind === "pre_diagnosis" ? readyPayload.data : null;
+  const privacyData =
+    readyPayload?.kind === "privacy_request" ? readyPayload.data : null;
+
   const potencialTone =
-    diagnosis?.potencial === "alto"
+    diagnosisData?.potencial === "alto"
       ? "text-accent border-accent/35 bg-accent/[0.08]"
-      : diagnosis?.potencial === "medio"
+      : diagnosisData?.potencial === "medio"
         ? "text-accent-soft border-accent/25 bg-accent/[0.06]"
         : "text-muted border-white/[0.12] bg-surface-soft";
+
+  const panelTitle =
+    chatMode === "privacy" || readyPayload?.kind === "privacy_request"
+      ? "Ana — privacidade"
+      : "Ana — pré-diagnóstico";
+  const confirmButtonLabel =
+    readyPayload?.kind === "privacy_request"
+      ? "Confirmar e enviar solicitação"
+      : "Confirmar e enviar pré-diagnóstico";
 
   const canSend =
     draft.trim().length > 0 &&
@@ -406,7 +477,11 @@ export function PreDiagnosticoAgent() {
       {/* Desktop — atalho global com texto */}
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          chatModeRef.current = "diagnosis";
+          setChatMode("diagnosis");
+          setOpen(true);
+        }}
         className={`
           group fixed bottom-5 right-5 z-[60]
           hidden lg:flex
@@ -452,7 +527,11 @@ export function PreDiagnosticoAgent() {
       {/* Mobile — ícone compacto após sair do hero */}
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          chatModeRef.current = "diagnosis";
+          setChatMode("diagnosis");
+          setOpen(true);
+        }}
         aria-label="Abrir pré-diagnóstico com a Ana"
         aria-expanded={open}
         aria-controls={panelId}
@@ -519,7 +598,7 @@ export function PreDiagnosticoAgent() {
                     id={`${panelId}-title`}
                     className="truncate text-[0.95rem] font-bold text-foreground tracking-tight"
                   >
-                    Ana — pré-diagnóstico
+                    {panelTitle}
                   </h2>
                 </div>
                 <div className="flex shrink-0 items-center gap-1">
@@ -590,7 +669,7 @@ export function PreDiagnosticoAgent() {
                   {awaiting && <TypingIndicator key="typing" />}
                 </AnimatePresence>
 
-                {diagnosis && phase === "confirm" && (
+                {readyPayload && phase === "confirm" && (
                   <motion.div
                     initial={fadeUpHidden(reduced, 10)}
                     animate={fadeUpVisible(reduced)}
@@ -600,45 +679,71 @@ export function PreDiagnosticoAgent() {
                     <p className="text-[11px] font-semibold text-foreground/90">
                       Antes de enviar, confirme se está tudo certo:
                     </p>
-                    <ul className="space-y-2 text-[13px] leading-relaxed text-muted/88">
-                      <li>
-                        <span className="text-muted/55">Nome: </span>
-                        {diagnosis.lead.nome}
-                      </li>
-                      <li>
-                        <span className="text-muted/55">Empresa: </span>
-                        {diagnosis.lead.empresa || "—"}
-                      </li>
-                      <li>
-                        <span className="text-muted/55">Contato: </span>
-                        {diagnosis.lead.contato}
-                      </li>
-                      <li>
-                        <span className="text-muted/55">Principal necessidade: </span>
-                        {diagnosis.lead.necessidade_principal}
-                      </li>
-                      <li>
-                        <span className="text-muted/55">
-                          Ferramentas ou dados usados hoje:{" "}
-                        </span>
-                        {diagnosis.lead.ferramentas ||
-                          diagnosis.ferramentas_resumo ||
-                          "—"}
-                      </li>
-                      <li>
-                        <span className="text-muted/55">Possível caminho inicial: </span>
-                        {diagnosisNeedTypeLabel(diagnosis.lead.tipo_necessidade)}
-                      </li>
-                    </ul>
-                    <div
-                      className={`inline-flex rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${potencialTone}`}
-                    >
-                      Potencial estimado: {potencialLabel(diagnosis.potencial)}
-                    </div>
+                    {privacyData ? (
+                      <ul className="space-y-2 text-[13px] leading-relaxed text-muted/88">
+                        <li>
+                          <span className="text-muted/55">Nome: </span>
+                          {privacyData.lead.nome}
+                        </li>
+                        <li>
+                          <span className="text-muted/55">Contato: </span>
+                          {privacyData.lead.contato}
+                        </li>
+                        <li>
+                          <span className="text-muted/55">Tipo de solicitação: </span>
+                          {privacyRequestCategoryLabel(privacyData.lead.categoria)}
+                        </li>
+                        <li>
+                          <span className="text-muted/55">Descrição: </span>
+                          {privacyData.lead.descricao}
+                        </li>
+                      </ul>
+                    ) : diagnosisData ? (
+                      <>
+                        <ul className="space-y-2 text-[13px] leading-relaxed text-muted/88">
+                          <li>
+                            <span className="text-muted/55">Nome: </span>
+                            {diagnosisData.lead.nome}
+                          </li>
+                          <li>
+                            <span className="text-muted/55">Empresa: </span>
+                            {diagnosisData.lead.empresa || "—"}
+                          </li>
+                          <li>
+                            <span className="text-muted/55">Contato: </span>
+                            {diagnosisData.lead.contato}
+                          </li>
+                          <li>
+                            <span className="text-muted/55">Principal necessidade: </span>
+                            {diagnosisData.lead.necessidade_principal}
+                          </li>
+                          <li>
+                            <span className="text-muted/55">
+                              Ferramentas ou dados usados hoje:{" "}
+                            </span>
+                            {diagnosisData.lead.ferramentas ||
+                              diagnosisData.ferramentas_resumo ||
+                              "—"}
+                          </li>
+                          <li>
+                            <span className="text-muted/55">Possível caminho inicial: </span>
+                            {diagnosisNeedTypeLabel(
+                              diagnosisData.lead.tipo_necessidade
+                            )}
+                          </li>
+                        </ul>
+                        <div
+                          className={`inline-flex rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${potencialTone}`}
+                        >
+                          Potencial estimado:{" "}
+                          {potencialLabel(diagnosisData.potencial)}
+                        </div>
+                      </>
+                    ) : null}
                     <p className="text-[11px] leading-relaxed text-muted/58 border-t border-white/[0.06] pt-2.5">
-                      Ao confirmar, a Ana encaminha estes dados para a equipe
-                      Almeida &amp; Nunes analisar e retornar pelo contato informado.
-                      Leitura preliminar, sem garantia de resultado.
+                      {privacyData
+                        ? "Ao confirmar, a Ana encaminha esta solicitação para a equipe Almeida & Nunes analisar e retornar pelo contato informado."
+                        : "Ao confirmar, a Ana encaminha estes dados para a equipe Almeida & Nunes analisar e retornar pelo contato informado. Leitura preliminar, sem garantia de resultado."}
                     </p>
                   </motion.div>
                 )}
@@ -729,7 +834,7 @@ export function PreDiagnosticoAgent() {
                       </>
                     ) : (
                       <>
-                        Confirmar e enviar pré-diagnóstico
+                        {confirmButtonLabel}
                         <Send className="h-4 w-4" strokeWidth={2.2} />
                       </>
                     )}
@@ -775,13 +880,15 @@ export function PreDiagnosticoAgent() {
                       "Tentar enviar novamente"
                     )}
                   </button>
-                  <button
-                    type="button"
-                    onClick={openManualFormWithPrefill}
-                    className="w-full rounded-xl border border-white/[0.08] py-2.5 text-xs font-medium text-muted/90 transition-colors hover:border-white/[0.14] hover:bg-white/[0.04] hover:text-foreground"
-                  >
-                    Abrir formulário manual
-                  </button>
+                  {readyPayload?.kind === "pre_diagnosis" && (
+                    <button
+                      type="button"
+                      onClick={openManualFormWithPrefill}
+                      className="w-full rounded-xl border border-white/[0.08] py-2.5 text-xs font-medium text-muted/90 transition-colors hover:border-white/[0.14] hover:bg-white/[0.04] hover:text-foreground"
+                    >
+                      Abrir formulário manual
+                    </button>
+                  )}
                 </motion.div>
               ) : null}
             </motion.div>

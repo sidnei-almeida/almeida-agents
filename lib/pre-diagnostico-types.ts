@@ -23,3 +23,24 @@ export type ChatDiagnosis = {
   ferramentas_resumo?: string;
   lead: PreDiagnosticoLead;
 };
+
+export type PrivacyRequestCategory =
+  | "duvida_privacidade"
+  | "acesso_dados"
+  | "correcao_dados"
+  | "exclusao_dados"
+  | "reclamacao"
+  | "outro";
+
+export type PrivacyRequestLead = {
+  nome: string;
+  contato: string;
+  categoria: PrivacyRequestCategory;
+  descricao: string;
+};
+
+export type ChatPrivacyRequest = {
+  lead: PrivacyRequestLead;
+};
+
+export type ChatIntent = "pre_diagnosis" | "privacy_request";

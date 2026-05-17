@@ -2,8 +2,12 @@ import { NextResponse } from "next/server";
 import { PRE_DIAGNOSTICO_CHAT_SYSTEM } from "@/lib/pre-diagnostico-chat-prompt";
 import type {
   ChatDiagnosis,
+  ChatIntent,
+  ChatPrivacyRequest,
   DiagnosisNeedType,
   PreDiagnosticoLead,
+  PrivacyRequestCategory,
+  PrivacyRequestLead,
 } from "@/lib/pre-diagnostico-types";
 
 const NEED_TYPES: DiagnosisNeedType[] = [
@@ -12,6 +16,15 @@ const NEED_TYPES: DiagnosisNeedType[] = [
   "agente_ia",
   "dashboard",
   "indefinido",
+];
+
+const PRIVACY_CATEGORIES: PrivacyRequestCategory[] = [
+  "duvida_privacidade",
+  "acesso_dados",
+  "correcao_dados",
+  "exclusao_dados",
+  "reclamacao",
+  "outro",
 ];
 
 function parseLead(raw: unknown): PreDiagnosticoLead | null {
@@ -81,11 +94,71 @@ function extractJsonObject(raw: string): string | null {
   return null;
 }
 
-function parseChatPayload(raw: string): {
+function parsePrivacyLead(raw: unknown): PrivacyRequestLead | null {
+  if (!raw || typeof raw !== "object") return null;
+  const rec = raw as Record<string, unknown>;
+  const categoria = rec.categoria;
+  if (
+    typeof categoria !== "string" ||
+    !PRIVACY_CATEGORIES.includes(categoria as PrivacyRequestCategory)
+  )
+    return null;
+  if (typeof rec.nome !== "string" || !rec.nome.trim()) return null;
+  if (typeof rec.contato !== "string" || !rec.contato.trim()) return null;
+  if (typeof rec.descricao !== "string" || !rec.descricao.trim()) return null;
+  return {
+    nome: rec.nome.trim(),
+    contato: rec.contato.trim(),
+    categoria: categoria as PrivacyRequestCategory,
+    descricao: rec.descricao.trim(),
+  };
+}
+
+function parsePrivacyRequest(raw: unknown): ChatPrivacyRequest | null {
+  if (!raw || typeof raw !== "object") return null;
+  const lead = parsePrivacyLead((raw as Record<string, unknown>).lead);
+  if (!lead) return null;
+  return { lead };
+}
+
+function parseDiagnosis(raw: unknown): ChatDiagnosis | null {
+  if (!raw || typeof raw !== "object") return null;
+  const rec = raw as Record<string, unknown>;
+  const pot = rec.potencial;
+  if (pot !== "baixo" && pot !== "medio" && pot !== "alto") return null;
+  if (typeof rec.tipo_solucao !== "string" || !rec.tipo_solucao.trim())
+    return null;
+  if (typeof rec.por_que_faz_sentido !== "string") return null;
+  if (!Array.isArray(rec.pontos_validar)) return null;
+  const pts = rec.pontos_validar.filter((x) => typeof x === "string") as string[];
+  if (pts.length < 2) return null;
+  if (typeof rec.proximo_passo !== "string") return null;
+  const ferr =
+    typeof rec.ferramentas_resumo === "string"
+      ? rec.ferramentas_resumo.trim()
+      : "";
+  const lead = parseLead(rec.lead);
+  if (!lead) return null;
+  return {
+    potencial: pot,
+    tipo_solucao: rec.tipo_solucao.trim(),
+    por_que_faz_sentido: rec.por_que_faz_sentido.trim(),
+    pontos_validar: pts.map((s) => s.trim()).filter(Boolean),
+    proximo_passo: rec.proximo_passo.trim(),
+    ferramentas_resumo: ferr,
+    lead,
+  };
+}
+
+export type ChatApiPayload = {
   reply: string;
   ready: boolean;
+  intent: ChatIntent;
   diagnosis: ChatDiagnosis | null;
-} | null {
+  privacyRequest: ChatPrivacyRequest | null;
+};
+
+function parseChatPayload(raw: string): ChatApiPayload | null {
   const jsonStr = extractJsonObject(raw);
   if (!jsonStr) return null;
   try {
@@ -94,40 +167,41 @@ function parseChatPayload(raw: string): {
     if (typeof o.ready !== "boolean") return null;
     const reply = o.reply.trim();
     const ready = o.ready;
+    const intentRaw = o.intent;
+    const intent: ChatIntent =
+      intentRaw === "privacy_request" ? "privacy_request" : "pre_diagnosis";
+
     if (!ready) {
-      if (o.diagnosis != null) return null;
-      return { reply, ready: false, diagnosis: null };
+      if (o.diagnosis != null || o.privacyRequest != null) return null;
+      return {
+        reply,
+        ready: false,
+        intent,
+        diagnosis: null,
+        privacyRequest: null,
+      };
     }
-    const d = o.diagnosis;
-    if (!d || typeof d !== "object") return null;
-    const rec = d as Record<string, unknown>;
-    const pot = rec.potencial;
-    if (pot !== "baixo" && pot !== "medio" && pot !== "alto") return null;
-    if (typeof rec.tipo_solucao !== "string" || !rec.tipo_solucao.trim())
-      return null;
-    if (typeof rec.por_que_faz_sentido !== "string") return null;
-    if (!Array.isArray(rec.pontos_validar)) return null;
-    const pts = rec.pontos_validar.filter((x) => typeof x === "string") as string[];
-    if (pts.length < 2) return null;
-    if (typeof rec.proximo_passo !== "string") return null;
-    const ferr =
-      typeof rec.ferramentas_resumo === "string"
-        ? rec.ferramentas_resumo.trim()
-        : "";
-    const lead = parseLead(rec.lead);
-    if (!lead) return null;
+
+    if (intent === "privacy_request") {
+      const privacyRequest = parsePrivacyRequest(o.privacyRequest);
+      if (!privacyRequest || o.diagnosis != null) return null;
+      return {
+        reply,
+        ready: true,
+        intent: "privacy_request",
+        diagnosis: null,
+        privacyRequest,
+      };
+    }
+
+    const diagnosis = parseDiagnosis(o.diagnosis);
+    if (!diagnosis || o.privacyRequest != null) return null;
     return {
       reply,
       ready: true,
-      diagnosis: {
-        potencial: pot,
-        tipo_solucao: rec.tipo_solucao.trim(),
-        por_que_faz_sentido: rec.por_que_faz_sentido.trim(),
-        pontos_validar: pts.map((s) => s.trim()).filter(Boolean),
-        proximo_passo: rec.proximo_passo.trim(),
-        ferramentas_resumo: ferr,
-        lead,
-      },
+      intent: "pre_diagnosis",
+      diagnosis,
+      privacyRequest: null,
     };
   } catch {
     return null;
