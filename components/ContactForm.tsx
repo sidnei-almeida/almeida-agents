@@ -12,23 +12,37 @@ import {
 
 const initialState: ContactFormState = { status: "idle" };
 
-const labelClass = "block text-xs font-medium text-muted/80 mb-2 tracking-wide";
+const labelClass =
+  "block text-[13px] font-medium text-foreground/75 mb-2 tracking-wide";
 
 const inputClass =
-  "w-full bg-surface-soft border border-white/[0.08] rounded-xl px-4 py-3.5 text-foreground placeholder:text-muted/45 focus:outline-none focus:border-accent/45 focus:bg-background/60 transition-all duration-200 text-base sm:text-sm";
+  "w-full min-h-[3rem] bg-background/35 border border-white/[0.07] rounded-xl px-4 py-3 text-sm text-foreground placeholder:text-muted/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.02)] focus:outline-none focus:border-accent/40 focus:ring-1 focus:ring-accent/15 focus:bg-background/50 transition-all duration-200";
+
+const defaultProcessPlaceholder =
+  "Ex: toda semana preciso juntar dados, conferir informações ou enviar relatórios manualmente.";
 
 export function ContactForm() {
+  const finalCta = useLandingContent()?.finalCta;
   const submitLabel =
-    useLandingContent()?.finalCta?.submitLabel ?? "Solicitar diagnóstico inicial";
+    finalCta?.submitLabel ?? "Solicitar diagnóstico inicial";
+  const processPlaceholder =
+    finalCta?.processPlaceholder ?? defaultProcessPlaceholder;
   const [state, formAction, pending] = useActionState(
     submitContact,
     initialState
   );
+  const nameRef = useRef<HTMLInputElement>(null);
+  const companyRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
   const processRef = useRef<HTMLTextAreaElement>(null);
   const toolsRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     function apply(d: PreDiagnosticoPrefill) {
+      if (nameRef.current && d.name) nameRef.current.value = d.name;
+      if (companyRef.current && d.company)
+        companyRef.current.value = d.company;
+      if (emailRef.current && d.email) emailRef.current.value = d.email;
       if (processRef.current && d.process) {
         processRef.current.value = d.process;
         processRef.current.focus();
@@ -50,17 +64,6 @@ export function ContactForm() {
 
     window.addEventListener(PREDIAG_PREFILL_EVENT, onPrefill);
 
-    try {
-      const raw = sessionStorage.getItem(PREDIAG_STORAGE_KEY);
-      if (raw) {
-        const d = JSON.parse(raw) as PreDiagnosticoPrefill;
-        if (d?.process) apply(d);
-        sessionStorage.removeItem(PREDIAG_STORAGE_KEY);
-      }
-    } catch {
-      /* ignore */
-    }
-
     return () =>
       window.removeEventListener(PREDIAG_PREFILL_EVENT, onPrefill);
   }, []);
@@ -80,7 +83,7 @@ export function ContactForm() {
   }
 
   return (
-    <form action={formAction} className="space-y-5" noValidate>
+    <form action={formAction} className="space-y-4 sm:space-y-5" noValidate>
       <div className="grid sm:grid-cols-2 gap-5">
         <div>
           <label htmlFor="name" className={labelClass}>
@@ -89,6 +92,7 @@ export function ContactForm() {
           <input
             id="name"
             name="name"
+            ref={nameRef}
             type="text"
             required
             placeholder="Seu nome"
@@ -102,6 +106,7 @@ export function ContactForm() {
           <input
             id="company"
             name="company"
+            ref={companyRef}
             type="text"
             placeholder="Nome da empresa"
             className={inputClass}
@@ -116,16 +121,17 @@ export function ContactForm() {
         <input
           id="email"
           name="email"
+          ref={emailRef}
           type="email"
           required
-          placeholder="seu@email.com"
+          placeholder="seu@email.com ou WhatsApp"
           className={inputClass}
         />
       </div>
 
       <div>
         <label htmlFor="process" className={labelClass}>
-          Qual processo ou tarefa manual você quer avaliar?{" "}
+          Qual processo, rotina ou tarefa você quer avaliar?{" "}
           <span className="text-accent">*</span>
         </label>
         <textarea
@@ -133,15 +139,15 @@ export function ContactForm() {
           name="process"
           ref={processRef}
           required
-          rows={4}
-          placeholder="Ex.: toda sexta preciso juntar dados de vendas de várias planilhas e mandar um resumo para o gestor."
-          className={`${inputClass} resize-none`}
+          rows={5}
+          placeholder={processPlaceholder}
+          className={`${inputClass} min-h-[7.5rem] resize-none py-3.5`}
         />
       </div>
 
       <div>
         <label htmlFor="tools" className={labelClass}>
-          Ferramentas que você usa hoje{" "}
+          Ferramentas ou sistemas que você usa hoje{" "}
           <span className="text-muted/50">(opcional)</span>
         </label>
         <input
@@ -149,7 +155,7 @@ export function ContactForm() {
           name="tools"
           ref={toolsRef}
           type="text"
-          placeholder="Ex.: Excel, Google Sheets, WhatsApp, sistema interno..."
+          placeholder="Ex: Excel, Google Sheets, WhatsApp, sistema interno, CRM, ERP..."
           className={inputClass}
         />
       </div>

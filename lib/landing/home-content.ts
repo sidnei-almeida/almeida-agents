@@ -103,6 +103,8 @@ export const homeContent: LandingContent = {
         title: "Agentes de IA",
         description:
           "Assistentes internos para consultar documentos, responder dúvidas, resumir informações e apoiar tarefas operacionais.",
+        href: "/agentes-de-ia-para-empresas",
+        linkLabel: "Entender agentes de IA",
       },
       {
         icon: BarChart3,
@@ -215,11 +217,11 @@ export const homeContent: LandingContent = {
     ],
   },
 
-  trustDelivery: {
+  safetyControl: {
     eyebrow: "Segurança e controle",
-    title: "Automação com controle, não com caixa-preta",
-    subtitle:
-      "As soluções são pensadas para apoiar sua equipe, não para criar dependência de uma tecnologia que ninguém entende. Priorizamos escopo claro, validação, rastreabilidade e controle humano em cada etapa.",
+    title: "Automação com clareza, não com caixa-preta",
+    description:
+      "As soluções são pensadas para apoiar sua equipe, não para criar dependência de uma tecnologia que ninguém entende. Priorizamos escopo claro, validação, rastreabilidade e controle humano quando necessário.",
     chips: [
       "Escopo definido",
       "Validação em etapas",
@@ -229,7 +231,7 @@ export const homeContent: LandingContent = {
       "Soluções sob medida",
     ],
     closing:
-      "Quando há IA envolvida em decisões críticas, a automação alerta em vez de decidir sozinha. Você mantém o controle do processo.",
+      "Quando uma automação envolve decisões importantes, ela deve apoiar o processo, não decidir sozinha.",
   },
 
   faq: {
@@ -292,15 +294,17 @@ export const homeContent: LandingContent = {
 
   finalCta: {
     eyebrow: "Vamos começar",
-    title: "Descreva uma tarefa manual.",
-    titleMuted: "Nós avaliamos se vale automatizar.",
+    title: "Quer entender onde sua operação pode ganhar eficiência?",
     description:
-      "Pode ser um relatório, uma planilha, uma rotina de follow-up, uma busca recorrente em documentos ou outra rotina que costuma consumir tempo toda semana.",
+      "Envie uma descrição simples da sua rotina, processo ou necessidade. Vamos avaliar onde automação, dados ou IA podem ajudar com mais clareza.",
+    sideDescription: "Diagnóstico inicial sem compromisso.",
+    processPlaceholder:
+      "Ex: toda semana preciso juntar dados, conferir informações ou enviar relatórios manualmente.",
     trustPoints: [
-      "Diagnóstico inicial sem compromisso",
-      "Você não precisa saber qual tecnologia usar",
-      "Avaliamos se a automação faz sentido antes de qualquer proposta",
-      "Projetos podem começar pequenos, por um processo específico",
+      "Entendemos sua rotina atual",
+      "Identificamos gargalos e oportunidades",
+      "Indicamos caminhos simples antes de soluções complexas",
+      "Projetos podem começar por um escopo específico",
     ],
   },
 };

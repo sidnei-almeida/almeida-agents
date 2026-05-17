@@ -12,8 +12,14 @@ import {
   motionTransition,
 } from "@/lib/motion";
 import { Sparkles, X, Loader2, Send, RotateCcw } from "lucide-react";
+import { submitPreDiagnosticoAI } from "@/app/actions/pre-diagnostico";
 import {
-  PREDIAG_PREFILL_EVENT,
+  diagnosisNeedTypeLabel,
+  potencialLabel,
+} from "@/lib/pre-diagnostico-labels";
+import {
+  PREDIAG_OPEN_EVENT,
+  PREDIAG_OPEN_MANUAL_FORM_EVENT,
   PREDIAG_STORAGE_KEY,
   type PreDiagnosticoPrefill,
 } from "@/lib/pre-diagnostico-storage";
@@ -22,8 +28,8 @@ import type { ChatDiagnosis } from "@/lib/pre-diagnostico-types";
 type ChatMsg = { id: string; role: "user" | "assistant"; content: string };
 
 const MIN_ASSISTANT_MS = 980;
-const GREETING_FOLLOW =
-  "Sou a assistente de pré-diagnóstico da Almeida & Nunes Tech. Estou aqui para entender, em poucas trocas de mensagem, se faz sentido pensar em automação, dados ou IA para o que você faz hoje na mão.\n\nPara começar: qual tarefa manual ou repetitiva mais consome tempo (ou gera erro) na sua rotina? Pode ser em uma ou duas frases.";
+const ANA_OPENING =
+  "Oi! Eu sou a Ana, assistente virtual da Almeida & Nunes 😊\n\nVou te ajudar com um pré-diagnóstico rápido.\n\nPara começar, qual é o seu nome?";
 
 function genId(): string {
   if (typeof crypto !== "undefined" && crypto.randomUUID)
@@ -31,11 +37,7 @@ function genId(): string {
   return `m-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
 }
 
-function potencialLabel(p: ChatDiagnosis["potencial"]): string {
-  if (p === "baixo") return "Baixo";
-  if (p === "medio") return "Médio";
-  return "Alto";
-}
+type FlowPhase = "chat" | "confirm" | "success" | "error";
 
 function buildProcessFromChat(
   messages: ChatMsg[],
@@ -48,7 +50,7 @@ function buildProcessFromChat(
   const lines = [
     "## Pré-diagnóstico de processo (IA — análise inicial, não vinculante)",
     "",
-    "Conversa registrada pelo assistente no site. A validação técnica final depende de processo, ferramentas, dados e permissões reais.",
+    "Conversa registrada pela Ana (assistente virtual) no site. A validação técnica final depende de processo, ferramentas, dados e permissões reais.",
     "",
     "### Transcrição resumida (visitante)",
     userBlocks || "_(sem mensagens do visitante)_",
@@ -86,7 +88,7 @@ function TypingIndicator() {
     >
       <div className="rounded-2xl rounded-bl-md border border-white/[0.07] bg-surface-soft/90 px-3.5 py-3">
         <p className="text-[11px] font-medium tracking-wide text-muted/55 mb-2">
-          Lendo o que você enviou…
+          Ana está respondendo…
         </p>
         <div className="flex items-center gap-1">
           {[0, 1, 2].map((i) => (
@@ -128,10 +130,13 @@ export function PreDiagnosticoAgent() {
   const [draft, setDraft] = useState("");
   const [awaiting, setAwaiting] = useState(false);
   const [diagnosis, setDiagnosis] = useState<ChatDiagnosis | null>(null);
+  const [phase, setPhase] = useState<FlowPhase>("chat");
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const [pendingSubmit, setPendingSubmit] = useState(false);
   const [errorBanner, setErrorBanner] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const prevOpen = useRef(false);
-  const greetingTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   const scrollToBottom = useCallback(() => {
     const el = scrollRef.current;
@@ -143,38 +148,68 @@ export function PreDiagnosticoAgent() {
 
   useEffect(() => setMounted(true), []);
 
+  const [mobileFabVisible, setMobileFabVisible] = useState(false);
+
+  useEffect(() => {
+    if (!mounted) return;
+
+    function updateMobileFabVisibility() {
+      const heroEl = document.getElementById("hero");
+      if (heroEl) {
+        const rect = heroEl.getBoundingClientRect();
+        setMobileFabVisible(rect.bottom < window.innerHeight * 0.42);
+        return;
+      }
+      setMobileFabVisible(window.scrollY >= window.innerHeight * 0.4);
+    }
+
+    updateMobileFabVisibility();
+    window.addEventListener("scroll", updateMobileFabVisibility, { passive: true });
+    window.addEventListener("resize", updateMobileFabVisibility);
+
+    return () => {
+      window.removeEventListener("scroll", updateMobileFabVisibility);
+      window.removeEventListener("resize", updateMobileFabVisibility);
+    };
+  }, [mounted]);
+
+  useEffect(() => {
+    function onOpenRequest() {
+      setOpen(true);
+    }
+    function onHashOpen() {
+      if (window.location.hash === "#pre-diagnostico") {
+        setOpen(true);
+      }
+    }
+    window.addEventListener(PREDIAG_OPEN_EVENT, onOpenRequest);
+    onHashOpen();
+    window.addEventListener("hashchange", onHashOpen);
+    return () => {
+      window.removeEventListener(PREDIAG_OPEN_EVENT, onOpenRequest);
+      window.removeEventListener("hashchange", onHashOpen);
+    };
+  }, []);
+
   useEffect(() => {
     scrollToBottom();
   }, [messages, awaiting, diagnosis, scrollToBottom]);
 
-  const clearGreetingTimers = () => {
-    greetingTimers.current.forEach(clearTimeout);
-    greetingTimers.current = [];
-  };
-
   const playOpeningGreeting = useCallback(() => {
-    clearGreetingTimers();
-    setMessages([]);
-    const t1 = setTimeout(() => {
-      setMessages([{ id: genId(), role: "assistant", content: "Olá!" }]);
-    }, 100);
-    const t2 = setTimeout(() => {
-      setMessages((prev) => [
-        ...prev,
-        { id: genId(), role: "assistant", content: GREETING_FOLLOW },
-      ]);
-    }, 480);
-    greetingTimers.current.push(t1, t2);
+    setMessages([{ id: genId(), role: "assistant", content: ANA_OPENING }]);
   }, []);
 
   useEffect(() => {
     if (open && !prevOpen.current) {
       setDiagnosis(null);
+      setPhase("chat");
+      setSubmitError(null);
+      setSuccessMessage(null);
+      setPendingSubmit(false);
       setErrorBanner(null);
       setDraft("");
       playOpeningGreeting();
     }
-    if (!open) clearGreetingTimers();
     prevOpen.current = open;
   }, [open, playOpeningGreeting]);
 
@@ -189,6 +224,10 @@ export function PreDiagnosticoAgent() {
 
   const resetConversation = useCallback(() => {
     setDiagnosis(null);
+    setPhase("chat");
+    setSubmitError(null);
+    setSuccessMessage(null);
+    setPendingSubmit(false);
     setErrorBanner(null);
     setDraft("");
     setAwaiting(false);
@@ -198,9 +237,12 @@ export function PreDiagnosticoAgent() {
   const close = useCallback(() => {
     setOpen(false);
     setTimeout(() => {
-      clearGreetingTimers();
       setMessages([]);
       setDiagnosis(null);
+      setPhase("chat");
+      setSubmitError(null);
+      setSuccessMessage(null);
+      setPendingSubmit(false);
       setDraft("");
       setAwaiting(false);
       setErrorBanner(null);
@@ -209,7 +251,7 @@ export function PreDiagnosticoAgent() {
 
   const sendChat = async () => {
     const text = draft.trim();
-    if (!text || awaiting || diagnosis) return;
+    if (!text || awaiting || phase !== "chat") return;
     if (text.length > 3500) {
       setErrorBanner("Mensagem longa demais. Resuma em partes menores.");
       return;
@@ -266,6 +308,7 @@ export function PreDiagnosticoAgent() {
 
       if (data.ready && data.diagnosis) {
         setDiagnosis(data.diagnosis);
+        setPhase("confirm");
       }
     } catch {
       setMessages((prev) => [
@@ -282,23 +325,67 @@ export function PreDiagnosticoAgent() {
     }
   };
 
-  const sendToForm = () => {
+  const confirmAndSubmit = async () => {
+    if (!diagnosis || pendingSubmit) return;
+    setPendingSubmit(true);
+    setSubmitError(null);
+    const { lead, ...diagRest } = diagnosis;
+    const conversationSummary = messages
+      .filter((m) => m.role === "user")
+      .map((m) => m.content)
+      .join("\n---\n");
+
+    try {
+      const result = await submitPreDiagnosticoAI({
+        lead,
+        diagnosis: diagRest,
+        sourcePage:
+          typeof window !== "undefined" ? window.location.pathname : "/",
+        conversationSummary,
+      });
+
+      if (result.ok) {
+        setSuccessMessage(result.message);
+        setPhase("success");
+      } else {
+        setSubmitError(result.message);
+        setPhase("error");
+      }
+    } catch {
+      setSubmitError(
+        "Não consegui enviar automaticamente agora. Você pode tentar novamente ou abrir o formulário manual."
+      );
+      setPhase("error");
+    } finally {
+      setPendingSubmit(false);
+    }
+  };
+
+  const openManualFormWithPrefill = () => {
     if (!diagnosis) return;
+    const { lead } = diagnosis;
     const process = buildProcessFromChat(messages, diagnosis);
-    const tools = (diagnosis.ferramentas_resumo ?? "").slice(0, 800);
-    const payload: PreDiagnosticoPrefill = { process, tools };
+    const payload: PreDiagnosticoPrefill = {
+      process,
+      tools: (lead.ferramentas || diagnosis.ferramentas_resumo || "").slice(
+        0,
+        800
+      ),
+      name: lead.nome,
+      company: lead.empresa,
+      email: lead.contato,
+    };
     try {
       sessionStorage.setItem(PREDIAG_STORAGE_KEY, JSON.stringify(payload));
     } catch {
       /* ignore */
     }
     window.dispatchEvent(
-      new CustomEvent(PREDIAG_PREFILL_EVENT, { detail: payload })
+      new CustomEvent(PREDIAG_OPEN_MANUAL_FORM_EVENT, { detail: payload })
     );
     close();
     const el = document.getElementById("contato");
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-    else window.location.assign("/#contato");
   };
 
   const potencialTone =
@@ -309,10 +396,14 @@ export function PreDiagnosticoAgent() {
         : "text-muted border-white/[0.12] bg-surface-soft";
 
   const canSend =
-    draft.trim().length > 0 && !awaiting && !diagnosis && draft.length <= 3500;
+    draft.trim().length > 0 &&
+    !awaiting &&
+    phase === "chat" &&
+    draft.length <= 3500;
 
   const ui = (
     <>
+      {/* Desktop — atalho global com texto */}
       <button
         type="button"
         onClick={() => setOpen(true)}
@@ -330,6 +421,7 @@ export function PreDiagnosticoAgent() {
           focus:outline-none focus-visible:ring-1 focus-visible:ring-accent/20
           focus-visible:ring-offset-2 focus-visible:ring-offset-background
         `}
+        aria-label="Falar com a Ana — pré-diagnóstico gratuito"
         aria-expanded={open}
         aria-controls={panelId}
       >
@@ -349,12 +441,39 @@ export function PreDiagnosticoAgent() {
         </span>
         <span className="flex min-w-0 flex-1 flex-col justify-center gap-0.5">
           <span className="text-[13px] font-medium leading-tight tracking-tight text-foreground/90 sm:text-sm">
-            Fazer pré-diagnóstico gratuito
+            Falar com a Ana
           </span>
           <span className="text-[11px] font-medium leading-snug text-muted/65 sm:text-[12px] sm:leading-snug">
-            com IA
+            Pré-diagnóstico gratuito
           </span>
         </span>
+      </button>
+
+      {/* Mobile — ícone compacto após sair do hero */}
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        aria-label="Abrir pré-diagnóstico com a Ana"
+        aria-expanded={open}
+        aria-controls={panelId}
+        className={[
+          "lg:hidden fixed z-[60] flex h-12 w-12 items-center justify-center rounded-full",
+          "border border-white/[0.10] bg-[#0e0e0e]/90 backdrop-blur-sm",
+          "shadow-[0_2px_14px_rgba(0,0,0,0.28)]",
+          "transition-[opacity,transform,border-color,box-shadow] duration-300 ease-out",
+          "focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/30",
+          "focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          "bottom-[max(1rem,env(safe-area-inset-bottom))] right-4",
+          mobileFabVisible && !open
+            ? "pointer-events-auto translate-y-0 opacity-100"
+            : "pointer-events-none translate-y-2 opacity-0",
+        ].join(" ")}
+      >
+        <Sparkles
+          className="h-5 w-5 text-accent prediag-fab-icon-pulse"
+          strokeWidth={1.65}
+          aria-hidden
+        />
       </button>
 
       <AnimatePresence>
@@ -400,11 +519,11 @@ export function PreDiagnosticoAgent() {
                     id={`${panelId}-title`}
                     className="truncate text-[0.95rem] font-bold text-foreground tracking-tight"
                   >
-                    Pré-diagnóstico do processo
+                    Ana — pré-diagnóstico
                   </h2>
                 </div>
                 <div className="flex shrink-0 items-center gap-1">
-                  {messages.length > 0 && !diagnosis && (
+                  {messages.length > 0 && phase === "chat" && (
                     <button
                       type="button"
                       onClick={resetConversation}
@@ -471,64 +590,90 @@ export function PreDiagnosticoAgent() {
                   {awaiting && <TypingIndicator key="typing" />}
                 </AnimatePresence>
 
-                {diagnosis && (
+                {diagnosis && phase === "confirm" && (
                   <motion.div
                     initial={fadeUpHidden(reduced, 10)}
                     animate={fadeUpVisible(reduced)}
                     transition={motionTransition(reduced, { duration: 0.3 })}
                     className="space-y-3 rounded-xl border border-accent/15 bg-surface-soft/40 p-3.5"
                   >
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-accent/80">
-                      Leitura inicial
+                    <p className="text-[11px] font-semibold text-foreground/90">
+                      Antes de enviar, confirme se está tudo certo:
                     </p>
+                    <ul className="space-y-2 text-[13px] leading-relaxed text-muted/88">
+                      <li>
+                        <span className="text-muted/55">Nome: </span>
+                        {diagnosis.lead.nome}
+                      </li>
+                      <li>
+                        <span className="text-muted/55">Empresa: </span>
+                        {diagnosis.lead.empresa || "—"}
+                      </li>
+                      <li>
+                        <span className="text-muted/55">Contato: </span>
+                        {diagnosis.lead.contato}
+                      </li>
+                      <li>
+                        <span className="text-muted/55">Principal necessidade: </span>
+                        {diagnosis.lead.necessidade_principal}
+                      </li>
+                      <li>
+                        <span className="text-muted/55">
+                          Ferramentas ou dados usados hoje:{" "}
+                        </span>
+                        {diagnosis.lead.ferramentas ||
+                          diagnosis.ferramentas_resumo ||
+                          "—"}
+                      </li>
+                      <li>
+                        <span className="text-muted/55">Possível caminho inicial: </span>
+                        {diagnosisNeedTypeLabel(diagnosis.lead.tipo_necessidade)}
+                      </li>
+                    </ul>
                     <div
                       className={`inline-flex rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${potencialTone}`}
                     >
                       Potencial estimado: {potencialLabel(diagnosis.potencial)}
                     </div>
-                    <div>
-                      <p className="text-[10px] uppercase tracking-wider text-muted/50 mb-0.5">
-                        Tipo de solução indicada
-                      </p>
-                      <p className="text-sm font-medium text-foreground leading-snug">
-                        {diagnosis.tipo_solucao}
-                      </p>
-                    </div>
-                    <div>
-                      <p className="text-[10px] uppercase tracking-wider text-muted/50 mb-0.5">
-                        Por que pode fazer sentido
-                      </p>
-                      <p className="text-sm leading-relaxed text-muted/88">
-                        {diagnosis.por_que_faz_sentido}
-                      </p>
-                    </div>
-                    <div>
-                      <p className="text-[10px] uppercase tracking-wider text-muted/50 mb-1">
-                        Validar depois
-                      </p>
-                      <ul className="list-disc space-y-1 pl-4 text-[13px] text-muted/85">
-                        {diagnosis.pontos_validar.map((p) => (
-                          <li key={p}>{p}</li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div className="rounded-lg border border-white/[0.06] bg-background/40 px-3 py-2">
-                      <p className="text-[10px] uppercase tracking-wider text-muted/50 mb-0.5">
-                        Próximo passo sugerido
-                      </p>
-                      <p className="text-sm text-foreground/90 leading-relaxed">
-                        {diagnosis.proximo_passo}
-                      </p>
-                    </div>
                     <p className="text-[11px] leading-relaxed text-muted/58 border-t border-white/[0.06] pt-2.5">
-                      Esta leitura é preliminar e não substitui avaliação técnica com
-                      acesso a sistemas e dados reais.
+                      Ao confirmar, a Ana encaminha estes dados para a equipe
+                      Almeida &amp; Nunes analisar e retornar pelo contato informado.
+                      Leitura preliminar, sem garantia de resultado.
+                    </p>
+                  </motion.div>
+                )}
+
+                {phase === "success" && (
+                  <motion.div
+                    initial={fadeUpHidden(reduced, 8)}
+                    animate={fadeUpVisible(reduced)}
+                    className="rounded-xl border border-accent/20 bg-accent/[0.06] p-4 text-center"
+                  >
+                    <p className="text-sm font-medium text-foreground mb-2">
+                      {successMessage}
+                    </p>
+                    <p className="text-xs leading-relaxed text-muted/75">
+                      A equipe Almeida &amp; Nunes vai analisar as informações e
+                      retornar pelo contato informado.
+                    </p>
+                  </motion.div>
+                )}
+
+                {phase === "error" && submitError && (
+                  <motion.div
+                    role="alert"
+                    initial={fadeUpHidden(reduced, 8)}
+                    animate={fadeUpVisible(reduced)}
+                    className="rounded-xl border border-red-500/25 bg-red-500/10 p-3.5"
+                  >
+                    <p className="text-sm text-red-200/95 leading-relaxed">
+                      {submitError}
                     </p>
                   </motion.div>
                 )}
               </div>
 
-              {!diagnosis ? (
+              {phase === "chat" ? (
                 <div className="shrink-0 border-t border-white/[0.06] bg-background/95 p-3">
                   <div className="flex items-end gap-2">
                     <textarea
@@ -544,7 +689,7 @@ export function PreDiagnosticoAgent() {
                           void sendChat();
                         }
                       }}
-                      aria-label="Mensagem para o assistente"
+                      aria-label="Mensagem para a Ana"
                     />
                     <button
                       type="button"
@@ -564,7 +709,7 @@ export function PreDiagnosticoAgent() {
                     Enter envia · Shift+Enter nova linha
                   </p>
                 </div>
-              ) : (
+              ) : phase === "confirm" ? (
                 <motion.div
                   initial={fadeUpHidden(reduced, 6)}
                   animate={fadeUpVisible(reduced)}
@@ -573,12 +718,37 @@ export function PreDiagnosticoAgent() {
                 >
                   <button
                     type="button"
-                    onClick={sendToForm}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent py-3 text-sm font-bold text-surface shadow-[0_2px_14px_rgba(201,162,76,0.18)] transition-all duration-200 hover:bg-accent-soft hover:shadow-[0_4px_18px_rgba(201,162,76,0.22)] active:scale-[0.99]"
+                    disabled={pendingSubmit}
+                    onClick={() => void confirmAndSubmit()}
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent py-3 text-sm font-bold text-surface shadow-[0_2px_14px_rgba(201,162,76,0.18)] transition-all duration-200 hover:bg-accent-soft disabled:opacity-60"
                   >
-                    Enviar leitura inicial para o time
-                    <Send className="h-4 w-4" strokeWidth={2.2} />
+                    {pendingSubmit ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                        Enviando…
+                      </>
+                    ) : (
+                      <>
+                        Confirmar e enviar pré-diagnóstico
+                        <Send className="h-4 w-4" strokeWidth={2.2} />
+                      </>
+                    )}
                   </button>
+                  <button
+                    type="button"
+                    disabled={pendingSubmit}
+                    onClick={resetConversation}
+                    className="w-full rounded-xl border border-white/[0.08] py-2.5 text-xs font-medium text-muted/90 transition-colors hover:border-white/[0.14] hover:bg-white/[0.04] hover:text-foreground disabled:opacity-50"
+                  >
+                    Ajustar informações
+                  </button>
+                </motion.div>
+              ) : phase === "success" ? (
+                <motion.div
+                  initial={fadeUpHidden(reduced, 6)}
+                  animate={fadeUpVisible(reduced)}
+                  className="shrink-0 border-t border-white/[0.07] bg-background/95 px-3 py-3"
+                >
                   <button
                     type="button"
                     onClick={resetConversation}
@@ -587,7 +757,33 @@ export function PreDiagnosticoAgent() {
                     Nova conversa
                   </button>
                 </motion.div>
-              )}
+              ) : phase === "error" ? (
+                <motion.div
+                  initial={fadeUpHidden(reduced, 6)}
+                  animate={fadeUpVisible(reduced)}
+                  className="shrink-0 border-t border-white/[0.07] bg-background/95 px-3 py-3 space-y-2"
+                >
+                  <button
+                    type="button"
+                    disabled={pendingSubmit}
+                    onClick={() => void confirmAndSubmit()}
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent py-3 text-sm font-bold text-surface disabled:opacity-60"
+                  >
+                    {pendingSubmit ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      "Tentar enviar novamente"
+                    )}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={openManualFormWithPrefill}
+                    className="w-full rounded-xl border border-white/[0.08] py-2.5 text-xs font-medium text-muted/90 transition-colors hover:border-white/[0.14] hover:bg-white/[0.04] hover:text-foreground"
+                  >
+                    Abrir formulário manual
+                  </button>
+                </motion.div>
+              ) : null}
             </motion.div>
           </>
         )}

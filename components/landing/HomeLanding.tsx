@@ -12,6 +12,7 @@ import { BeforeAfter } from "@/components/BeforeAfter";
 import { Authority } from "@/components/Authority";
 import { Credentials } from "@/components/Credentials";
 import { HowWeWork } from "@/components/HowWeWork";
+import { SafetyControlSection } from "@/components/SafetyControlSection";
 import { TrustDelivery } from "@/components/TrustDelivery";
 import { FAQ } from "@/components/FAQ";
 import { FinalCTA } from "@/components/FinalCTA";
@@ -38,6 +39,7 @@ export function HomeLanding() {
         <Authority />
         <Credentials />
         <HowWeWork />
+        <SafetyControlSection />
         <TrustDelivery />
         <FAQ />
       </main>

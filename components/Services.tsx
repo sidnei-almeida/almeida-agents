@@ -20,6 +20,8 @@ const defaultServices = [
     title: "Agentes de IA",
     description:
       "Assistentes internos para consultar documentos, responder dúvidas, resumir informações e apoiar tarefas operacionais.",
+    href: "/agentes-de-ia-para-empresas",
+    linkLabel: "Entender agentes de IA",
   },
   {
     icon: BarChart3,

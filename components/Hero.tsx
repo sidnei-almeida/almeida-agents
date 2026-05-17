@@ -549,6 +549,7 @@ export function HeroShell({
 
   return (
     <section
+      id={compact ? undefined : "hero"}
       className={`relative flex flex-col overflow-hidden bg-background ${
         compact ? "min-h-[70vh]" : "min-h-svh min-h-screen"
       }`}

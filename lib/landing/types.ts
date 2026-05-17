@@ -147,14 +147,22 @@ export type LandingHowWeWorkContent = {
   steps: readonly LandingHowWeWorkStep[];
 };
 
+export type LandingSafetyControlContent = {
+  eyebrow?: string;
+  title: string;
+  description: string;
+  chips: readonly string[];
+  closing?: string;
+};
+
 export type LandingTrustDeliveryContent = {
   eyebrow?: string;
   title: string;
   subtitle: string;
   chips: readonly string[];
   closing?: string;
-  /** `grid` — benefícios em colunas (ex.: seção Resultados na landing de automação) */
-  chipLayout?: "grid" | "wrap";
+  /** `grid` — benefícios em colunas (seção Resultados) */
+  chipLayout: "grid";
 };
 
 export type LandingFaqContent = {
@@ -173,6 +181,8 @@ export type LandingFinalCtaContent = {
   description: string;
   trustPoints?: readonly string[];
   sideDescription?: string;
+  /** Placeholder do campo de processo/rotina (varia por página) */
+  processPlaceholder?: string;
   /** Rótulo do botão de envio do formulário (padrão: Solicitar diagnóstico inicial) */
   submitLabel?: string;
 };
@@ -188,6 +198,7 @@ export type LandingContent = {
   beforeAfter?: LandingBeforeAfterContent;
   authority?: LandingAuthorityContent;
   howWeWork?: LandingHowWeWorkContent;
+  safetyControl?: LandingSafetyControlContent;
   trustDelivery?: LandingTrustDeliveryContent;
   faq?: LandingFaqContent;
   finalCta?: LandingFinalCtaContent;

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Check, Mail, MessageCircle } from "lucide-react";
-import { ContactForm } from "@/components/ContactForm";
+import { DiagnosisContactCard } from "@/components/DiagnosisContactCard";
 import { CONTACT_EMAIL, WHATSAPP_URL } from "@/lib/constants";
 import { useLandingContent } from "@/components/landing/LandingContentProvider";
 import { useMotionPrefs } from "@/lib/motion";
@@ -22,7 +22,14 @@ export function FinalCTA() {
   const trustPoints = content?.trustPoints ?? defaultTrustPoints;
 
   return (
-    <section id="contato" className="relative grow overflow-hidden flex items-center">
+    <section
+      id="contato"
+      className="relative grow overflow-hidden flex items-center"
+    >
+      <div
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_50%_100%,rgba(201,162,76,0.04)_0%,transparent_65%)]"
+        aria-hidden
+      />
       <div className="relative z-10 w-full max-w-6xl mx-auto px-6 py-24">
         <motion.div
           {...m.section}
@@ -75,9 +82,8 @@ export function FinalCTA() {
                 className="h-auto w-full object-contain object-left"
               />
             </Link>
-            <p className="text-muted leading-relaxed mb-10">
-              {content?.sideDescription ??
-                "Envie um processo que toma tempo na sua empresa. Nós avaliamos o que é viável e qual seria o melhor caminho para começar pequeno."}
+            <p className="mb-10 inline-flex rounded-lg border border-white/[0.06] bg-surface-soft/40 px-3.5 py-2 text-sm font-medium text-foreground/85">
+              {content?.sideDescription ?? "Diagnóstico inicial sem compromisso."}
             </p>
 
             <ul className="space-y-5 mb-10">
@@ -134,13 +140,9 @@ export function FinalCTA() {
             </div>
           </motion.div>
 
-          {/* Coluna direita — form */}
-          <motion.div
-            {...m.sectionChild(0.12)}
-            viewport={m.viewport}
-            className="bg-surface border border-white/[0.10] rounded-2xl p-5 sm:p-8 shadow-[0_2px_28px_rgba(0,0,0,0.32)]"
-          >
-            <ContactForm />
+          {/* Coluna direita — pré-diagnóstico + formulário */}
+          <motion.div {...m.sectionChild(0.12)} viewport={m.viewport}>
+            <DiagnosisContactCard />
           </motion.div>
         </div>
       </div>

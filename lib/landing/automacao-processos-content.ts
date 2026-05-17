@@ -319,6 +319,23 @@ export const automacaoProcessosContent: LandingContent = {
     ],
   },
 
+  safetyControl: {
+    eyebrow: "Segurança e controle",
+    title: "Automação com controle, não com improviso",
+    description:
+      "Automatizar não significa perder controle da operação. O objetivo é reduzir tarefas manuais mantendo clareza sobre regras, etapas, responsáveis e pontos de validação.",
+    chips: [
+      "Regras claras",
+      "Validação em etapas",
+      "Alertas quando necessário",
+      "Controle humano",
+      "Histórico do processo",
+      "Escopo definido",
+    ],
+    closing:
+      "Processos críticos podem ser automatizados com pontos de conferência, alertas e revisão humana quando necessário.",
+  },
+
   trustDelivery: {
     eyebrow: "Resultados",
     title: "O que a automação pode melhorar na prática",
@@ -389,17 +406,17 @@ export const automacaoProcessosContent: LandingContent = {
 
   finalCta: {
     eyebrow: "Vamos começar",
-    title: "Quer saber se um processo da sua empresa pode ser automatizado?",
-    titleMuted: undefined,
+    title: "Quer saber quais tarefas podem ser automatizadas?",
     description:
-      "Envie uma descrição simples da rotina manual que você quer melhorar. Vamos avaliar se existe potencial de automação e qual caminho faz mais sentido.",
-    sideDescription:
-      "Diagnóstico inicial sem compromisso. Você não precisa saber qual tecnologia usar — avaliamos o processo antes de qualquer proposta.",
+      "Envie uma descrição simples das tarefas manuais que consomem tempo hoje. Vamos avaliar se existe potencial de automação e qual caminho faz mais sentido.",
+    sideDescription: "Diagnóstico inicial sem compromisso.",
+    processPlaceholder:
+      "Ex: preciso copiar dados, enviar mensagens, atualizar planilhas ou conferir informações manualmente.",
     trustPoints: [
-      "Conte o que acontece hoje na rotina",
-      "Informe as ferramentas usadas, se souber",
-      "Avaliamos se existe potencial de automação",
-      "Projetos podem começar por um processo específico",
+      "Mapeamos tarefas manuais e repetitivas",
+      "Avaliamos regras, exceções e pontos de validação",
+      "Indicamos o que vale automatizar primeiro",
+      "Projetos podem começar por uma rotina específica",
     ],
   },
 };

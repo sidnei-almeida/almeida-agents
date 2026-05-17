@@ -320,6 +320,23 @@ export const integracaoPlanilhasContent: LandingContent = {
     ],
   },
 
+  safetyControl: {
+    eyebrow: "Segurança e controle",
+    title: "Dados conectados sem perder rastreabilidade",
+    description:
+      "Integrar ferramentas não significa perder visibilidade sobre a origem das informações. O objetivo é conectar dados com clareza, reduzir cópias manuais e manter acompanhamento sobre o que foi atualizado.",
+    chips: [
+      "Origem dos dados",
+      "Menos cópia manual",
+      "Atualizações rastreáveis",
+      "Validação de informações",
+      "Integração gradual",
+      "Controle da operação",
+    ],
+    closing:
+      "Quando os dados vêm de lugares diferentes, a integração precisa facilitar o acompanhamento, não criar mais confusão.",
+  },
+
   trustDelivery: {
     eyebrow: "Resultados",
     title: "O que muda quando os dados ficam conectados",
@@ -389,16 +406,18 @@ export const integracaoPlanilhasContent: LandingContent = {
   },
 
   finalCta: {
-    title: "Quer saber se suas planilhas e sistemas podem ser integrados?",
+    eyebrow: "Vamos começar",
+    title: "Quer saber se suas ferramentas podem ser integradas?",
     description:
       "Envie uma descrição simples das planilhas, sistemas ou ferramentas que sua empresa usa hoje. Vamos avaliar se existe potencial de integração e qual caminho faz mais sentido.",
     sideDescription: "Diagnóstico inicial sem compromisso.",
-    submitLabel: "Avaliar minhas planilhas e sistemas",
+    processPlaceholder:
+      "Ex: uso planilhas, sistemas ou formulários separados e preciso juntar informações manualmente.",
     trustPoints: [
-      "Conte onde os dados estão hoje",
-      "Informe as ferramentas usadas, se souber",
+      "Entendemos onde os dados estão hoje",
+      "Mapeamos planilhas, sistemas e ferramentas usadas",
       "Avaliamos se existe potencial de integração",
-      "Projetos podem começar por um fluxo específico",
+      "Projetos podem começar por uma conexão específica",
     ],
   },
 };

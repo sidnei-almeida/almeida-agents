@@ -1,6 +1,43 @@
 import { NextResponse } from "next/server";
 import { PRE_DIAGNOSTICO_CHAT_SYSTEM } from "@/lib/pre-diagnostico-chat-prompt";
-import type { ChatDiagnosis } from "@/lib/pre-diagnostico-types";
+import type {
+  ChatDiagnosis,
+  DiagnosisNeedType,
+  PreDiagnosticoLead,
+} from "@/lib/pre-diagnostico-types";
+
+const NEED_TYPES: DiagnosisNeedType[] = [
+  "automacao",
+  "integracao",
+  "agente_ia",
+  "dashboard",
+  "indefinido",
+];
+
+function parseLead(raw: unknown): PreDiagnosticoLead | null {
+  if (!raw || typeof raw !== "object") return null;
+  const rec = raw as Record<string, unknown>;
+  const tipo = rec.tipo_necessidade;
+  if (typeof tipo !== "string" || !NEED_TYPES.includes(tipo as DiagnosisNeedType))
+    return null;
+  if (typeof rec.nome !== "string" || !rec.nome.trim()) return null;
+  if (typeof rec.contato !== "string" || !rec.contato.trim()) return null;
+  if (
+    typeof rec.necessidade_principal !== "string" ||
+    !rec.necessidade_principal.trim()
+  )
+    return null;
+  return {
+    nome: rec.nome.trim(),
+    empresa:
+      typeof rec.empresa === "string" ? rec.empresa.trim() : undefined,
+    contato: rec.contato.trim(),
+    necessidade_principal: rec.necessidade_principal.trim(),
+    ferramentas:
+      typeof rec.ferramentas === "string" ? rec.ferramentas.trim() : undefined,
+    tipo_necessidade: tipo as DiagnosisNeedType,
+  };
+}
 
 export const runtime = "nodejs";
 
@@ -77,6 +114,8 @@ function parseChatPayload(raw: string): {
       typeof rec.ferramentas_resumo === "string"
         ? rec.ferramentas_resumo.trim()
         : "";
+    const lead = parseLead(rec.lead);
+    if (!lead) return null;
     return {
       reply,
       ready: true,
@@ -87,6 +126,7 @@ function parseChatPayload(raw: string): {
         pontos_validar: pts.map((s) => s.trim()).filter(Boolean),
         proximo_passo: rec.proximo_passo.trim(),
         ferramentas_resumo: ferr,
+        lead,
       },
     };
   } catch {

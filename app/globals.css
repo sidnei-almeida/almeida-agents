@@ -59,10 +59,74 @@ body {
   50%       { opacity: 0.95; transform: scale(1.08); }
 }
 
+@keyframes agentStatusPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.42;
+  }
+  50% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@keyframes agentHaloBreath {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.28;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.5;
+  }
+}
+
+@keyframes agentCardBorderBreath {
+  0%, 100% {
+    border-color: rgba(255, 255, 255, 0.09);
+    box-shadow:
+      0 2px 32px rgba(0, 0, 0, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+  50% {
+    border-color: rgba(201, 162, 76, 0.14);
+    box-shadow:
+      0 3px 36px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .hero-pulse     { animation: heroPulse 3s ease-in-out infinite; }
   .hero-glow-word { animation: heroGlowWord 4.5s ease-in-out infinite; }
   .hero-breath    { animation: heroBreath 7s ease-in-out infinite; }
+
+  .agent-status-pulse {
+    animation: agentStatusPulse 2.6s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
+  .agent-halo-breathe {
+    animation: agentHaloBreath 3.5s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
+  .agent-card-breathe {
+    animation: agentCardBorderBreath 4.5s ease-in-out infinite;
+  }
+
+  .prediag-fab-icon-pulse {
+    animation: prediagFabIconPulse 3s ease-in-out infinite;
+  }
+}
+
+@keyframes prediagFabIconPulse {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 /* ─── Sistema de animação premium (tokens CSS) ─────────────────────────── */
