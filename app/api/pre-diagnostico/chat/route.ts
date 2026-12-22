@@ -56,6 +56,52 @@ export const runtime = "nodejs";
 
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 
+// Groq retires models on short notice; the next one answers if the first fails.
+const GROQ_MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"];
+
+async function requestChat(
+  apiKey: string,
+  messages: { role: string; content: string }[]
+): Promise<string | null> {
+  for (const model of GROQ_MODELS) {
+    try {
+      const res = await fetch(GROQ_URL, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          model,
+          temperature: 0.38,
+          // Reasoning tokens count against this budget.
+          max_completion_tokens: 2400,
+          reasoning_effort: "low",
+          response_format: { type: "json_object" },
+          messages,
+        }),
+        signal: AbortSignal.timeout(20_000),
+      });
+
+      if (!res.ok) {
+        const errText = await res.text().catch(() => "");
+        console.error("Groq chat error:", model, res.status, errText.slice(0, 400));
+        continue;
+      }
+
+      const data = (await res.json()) as {
+        choices?: Array<{ message?: { content?: string } }>;
+      };
+      const content = data.choices?.[0]?.message?.content?.trim();
+      if (content) return content;
+      console.error("Groq chat empty response:", model);
+    } catch (e) {
+      console.error("Groq chat request failed:", model, e);
+    }
+  }
+  return null;
+}
+
 type ChatMessage = { role: "user" | "assistant"; content: string };
 
 const MAX_MSG = 4000;
@@ -242,40 +288,13 @@ export async function POST(req: Request) {
   ];
 
   try {
-    const res = await fetch(GROQ_URL, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: "llama-3.3-70b-versatile",
-        temperature: 0.38,
-        max_tokens: 1400,
-        response_format: { type: "json_object" },
-        messages: apiMessages,
-      }),
-    });
-
-    if (!res.ok) {
-      const errText = await res.text().catch(() => "");
-      console.error("Groq chat error:", res.status, errText.slice(0, 400));
+    const content = await requestChat(apiKey, apiMessages);
+    if (!content) {
       return NextResponse.json(
         {
           error:
             "Não foi possível obter resposta agora. Tente novamente em instantes.",
         },
-        { status: 502 }
-      );
-    }
-
-    const data = (await res.json()) as {
-      choices?: Array<{ message?: { content?: string } }>;
-    };
-    const content = data.choices?.[0]?.message?.content?.trim();
-    if (!content) {
-      return NextResponse.json(
-        { error: "Resposta vazia do modelo." },
         { status: 502 }
       );
     }
